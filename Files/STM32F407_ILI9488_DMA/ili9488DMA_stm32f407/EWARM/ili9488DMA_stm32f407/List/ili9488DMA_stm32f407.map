@@ -1,0 +1,750 @@
+###############################################################################
+#
+# IAR ELF Linker V9.60.3.422/W64 for ARM                  09/Nov/2025  23:09:42
+# Copyright 2007-2024 IAR Systems AB.
+#
+#    Output file  =
+#        E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Exe\ili9488DMA_stm32f407.out
+#    Map file     =
+#        E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\List\ili9488DMA_stm32f407.map
+#    Command line =
+#        -f
+#        E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Exe\ili9488DMA_stm32f407.out.rsp
+#        (E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\LIB_14489651562532224302.dir\font12.o
+#        E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\LIB_14489651562532224302.dir\font16.o
+#        E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\LIB_14489651562532224302.dir\font20.o
+#        E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\LIB_14489651562532224302.dir\font24.o
+#        E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\LIB_14489651562532224302.dir\font8.o
+#        E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\Core_13247989168731456611.dir\main.o
+#        E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\EWARM_18443280873093131863.dir\startup_stm32f407xx.o
+#        E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\STM32F4xx_HAL_Driver_1244631019742807970.dir\stm32f4xx_hal.o
+#        E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\STM32F4xx_HAL_Driver_1244631019742807970.dir\stm32f4xx_hal_cortex.o
+#        E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\STM32F4xx_HAL_Driver_1244631019742807970.dir\stm32f4xx_hal_dma.o
+#        E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\STM32F4xx_HAL_Driver_1244631019742807970.dir\stm32f4xx_hal_dma_ex.o
+#        E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\STM32F4xx_HAL_Driver_1244631019742807970.dir\stm32f4xx_hal_exti.o
+#        E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\STM32F4xx_HAL_Driver_1244631019742807970.dir\stm32f4xx_hal_flash.o
+#        E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\STM32F4xx_HAL_Driver_1244631019742807970.dir\stm32f4xx_hal_flash_ex.o
+#        E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\STM32F4xx_HAL_Driver_1244631019742807970.dir\stm32f4xx_hal_flash_ramfunc.o
+#        E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\STM32F4xx_HAL_Driver_1244631019742807970.dir\stm32f4xx_hal_gpio.o
+#        E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\Core_13247989168731456611.dir\stm32f4xx_hal_msp.o
+#        E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\STM32F4xx_HAL_Driver_1244631019742807970.dir\stm32f4xx_hal_pwr.o
+#        E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\STM32F4xx_HAL_Driver_1244631019742807970.dir\stm32f4xx_hal_pwr_ex.o
+#        E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\STM32F4xx_HAL_Driver_1244631019742807970.dir\stm32f4xx_hal_rcc.o
+#        E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\STM32F4xx_HAL_Driver_1244631019742807970.dir\stm32f4xx_hal_rcc_ex.o
+#        E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\STM32F4xx_HAL_Driver_1244631019742807970.dir\stm32f4xx_hal_spi.o
+#        E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\STM32F4xx_HAL_Driver_1244631019742807970.dir\stm32f4xx_hal_tim.o
+#        E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\STM32F4xx_HAL_Driver_1244631019742807970.dir\stm32f4xx_hal_tim_ex.o
+#        E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\STM32F4xx_HAL_Driver_1244631019742807970.dir\stm32f4xx_hal_uart.o
+#        E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\Core_13247989168731456611.dir\stm32f4xx_it.o
+#        E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\CMSIS_6603591812247902717.dir\system_stm32f4xx.o
+#        E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\LIB_14489651562532224302.dir\z_displ_ILI9XXX.o
+#        E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\LIB_14489651562532224302.dir\z_displ_ILI9XXX_test.o
+#        E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\LIB_14489651562532224302.dir\z_touch_XPT2046.o
+#        E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\LIB_14489651562532224302.dir\z_touch_XPT2046_menu.o
+#        E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\LIB_14489651562532224302.dir\z_touch_XPT2046_test.o
+#        --no_out_extension -o
+#        E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Exe\ili9488DMA_stm32f407.out
+#        --redirect _Printf=_PrintfFullNoMb --redirect _Scanf=_ScanfFullNoMb
+#        --map
+#        E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\List\ili9488DMA_stm32f407.map
+#        --config
+#        E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM/stm32f407xx_flash.icf
+#        --semihosting --entry __iar_program_start --vfe --text_out locale
+#        --cpu=Cortex-M4 --fpu=VFPv4_sp) --dependencies=n
+#        E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Exe\ili9488DMA_stm32f407.out.iar_deps
+#
+###############################################################################
+
+*******************************************************************************
+*** RUNTIME MODEL ATTRIBUTES
+***
+
+CppFlavor       = *
+__CPP_Runtime   = 1
+__Heap_Handler  = Basic
+__SystemLibrary = DLib
+__dlib_version  = 6
+
+
+*******************************************************************************
+*** HEAP SELECTION
+***
+
+The basic heap was selected because --advanced_heap
+was not specified and the application did not appear to
+be primarily optimized for speed.
+
+
+*******************************************************************************
+*** PLACEMENT SUMMARY
+***
+
+"A0":  place at address 0x800'0000 { ro section .intvec };
+"P1":  place in [from 0x800'0000 to 0x80f'ffff] { ro };
+define block CSTACK with size = 1K, alignment = 8 { };
+define block HEAP with size = 2K, alignment = 8 { };
+"P2":  place in [from 0x2000'0000 to 0x2001'ffff] {
+          rw, block CSTACK, block HEAP };
+initialize by copy { rw };
+
+  Section            Kind         Address  Alignment    Size  Object
+  -------            ----         -------  ---------    ----  ------
+"A0":                                                  0x188
+  .intvec            ro code   0x800'0000          4   0x188  startup_stm32f407xx.o [3]
+                             - 0x800'0188              0x188
+
+"P1":                                                 0x53f1
+  .text              ro code   0x800'0188          4   0xece  xprintffull_nomb.o [6]
+  .text              ro code   0x800'1056          2    0x7e  lz77_init_single.o [8]
+  .text              ro code   0x800'10d4          4    0x16  strchr.o [8]
+  .text              ro code   0x800'10ea          2     0xa  xsprout.o [6]
+  .text              ro code   0x800'10f4          4    0x40  xfail_s.o [6]
+  .text              ro code   0x800'1134          4    0x14  strlen_small.o [8]
+  .text              ro code   0x800'1148          4    0x58  memchr.o [8]
+  .text              ro code   0x800'11a0          4    0x18  ABImemcpy_small.o [8]
+  .text              ro code   0x800'11b8          4    0x70  frexp.o [7]
+  .text              ro code   0x800'1228          4    0x34  DblCmpLe.o [7]
+  .text              ro code   0x800'125c          4    0x34  DblCmpGe.o [7]
+  .text              ro code   0x800'1290          4   0x13a  ldexp.o [7]
+  .rodata            const     0x800'13ca          2     0x2  xlocale_c.o [6]
+  .text              ro code   0x800'13cc          4    0x36  DblToS32.o [7]
+  .rodata            const     0x800'1402                0x1  xlocale_c.o [6]
+  .text              ro code   0x800'1404          4    0x22  S32ToDbl.o [7]
+  .text              ro code   0x800'1428          4   0x24e  DblAddSub.o [7]
+  .text              ro code   0x800'1678          4   0x246  DblDiv.o [7]
+  .text              ro code   0x800'18c0          4    0x22  DblToU32.o [7]
+  .text              ro code   0x800'18e4          4    0x1c  U32ToDbl.o [7]
+  .text              ro code   0x800'1900          4   0x1aa  DblMul.o [7]
+  .text              ro code   0x800'1aac          4     0x8  xlocale_c.o [6]
+  .text              ro code   0x800'1ab4          4   0x106  I64DivMod_small.o [8]
+  .text              ro code   0x800'1bba          2     0x6  abort.o [6]
+  .text              ro code   0x800'1bc0          4     0x2  I64DivZer.o [8]
+  .text              ro code   0x800'1bc4          4    0x14  exit.o [9]
+  .rodata            const     0x800'1bd8          4   0xbe0  font16.o [4]
+  .text              ro code   0x800'27b8          4   0x954  stm32f4xx_hal_spi.o [5]
+  .text              ro code   0x800'310c          4   0x1bc  stm32f4xx_hal_msp.o [2]
+  .text              ro code   0x800'32c8          4     0xc  stm32f4xx_hal.o [5]
+  .text              ro code   0x800'32d4          4   0x390  stm32f4xx_hal_dma.o [5]
+  .text              ro code   0x800'3664          4   0x6c4  z_displ_ILI9XXX.o [4]
+  .text              ro code   0x800'3d28          2     0x2  stm32f4xx_hal_spi.o [5]
+  .text              ro code   0x800'3d2c          4   0x3a0  main.o [2]
+  .text              ro code   0x800'40cc          4    0xf4  stm32f4xx_hal_cortex.o [5]
+  .text              ro code   0x800'41c0          4   0x214  stm32f4xx_hal_gpio.o [5]
+  .text              ro code   0x800'43d4          4    0x12  ABImemset_small.o [8]
+  .text              ro code   0x800'43e8          4    0x28  stm32f4xx_hal.o [5]
+  .text              ro code   0x800'4410          4    0x18  strcpy.o [8]
+  .text              ro code   0x800'4428          2    0x1e  strcat.o [6]
+  .text              ro code   0x800'4448          4   0x2d0  stm32f4xx_hal_uart.o [5]
+  .text              ro code   0x800'4718          4   0x1c4  z_touch_XPT2046.o [4]
+  .text              ro code   0x800'48dc          4    0x40  sprintf.o [6]
+  .text              ro code   0x800'491c          4    0x34  stm32f4xx_hal.o [5]
+  .text              ro code   0x800'4950          4     0x6  ABImemclr4.o [8]
+  .text              ro code   0x800'4958          4   0x34c  stm32f4xx_hal_tim.o [5]
+  .text              ro code   0x800'4ca4          4    0x8c  stm32f4xx_hal_tim_ex.o [5]
+  .text              ro code   0x800'4d30          4   0x310  stm32f4xx_hal_rcc.o [5]
+  .text              ro code   0x800'5040          4   0x14c  stm32f4xx_hal_rcc.o [5]
+  .text              ro code   0x800'518c          4    0x40  stm32f4xx_hal.o [5]
+  .text              ro code   0x800'51cc          4    0x32  ABImemset48.o [8]
+  .text              ro code   0x800'5200          4    0x48  stm32f4xx_hal_rcc.o [5]
+  .text              ro code   0x800'5248          2    0x38  zero_init3.o [8]
+  .text              ro code   0x800'5280          4    0x30  stm32f4xx_it.o [2]
+  .text              ro code   0x800'52b0          4    0x10  stm32f4xx_hal.o [5]
+  .text              ro code   0x800'52c0          4    0x28  data_init.o [8]
+  .text              ro code   0x800'52e8          4    0x22  fpinit_M.o [7]
+  .iar.init_table    const     0x800'530c          4    0x20  - Linker created -
+  .text              ro code   0x800'532c          4    0x20  system_stm32f4xx.o [1]
+  .text              ro code   0x800'534c          4    0x1e  cmain.o [8]
+  .text              ro code   0x800'536a          2     0x4  low_level_init.o [6]
+  .text              ro code   0x800'536e          2     0x4  exit.o [6]
+  .text              ro code   0x800'5374          4     0xa  cexit.o [8]
+  .text              ro code   0x800'5380          4    0x1c  cstartup_M.o [8]
+  .text              ro code   0x800'539c          4    0x10  startup_stm32f407xx.o [3]
+  .rodata            const     0x800'53ac          4     0x8  system_stm32f4xx.o [1]
+  .text              ro code   0x800'53b4          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'53b8          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'53bc          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'53c0          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'53c4          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'53c8          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'53cc          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'53d0          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'53d4          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'53d8          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'53dc          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'53e0          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'53e4          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'53e8          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'53ec          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'53f0          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'53f4          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'53f8          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'53fc          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'5400          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'5404          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'5408          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'540c          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'5410          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'5414          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'5418          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'541c          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'5420          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'5424          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'5428          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'542c          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'5430          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'5434          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'5438          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'543c          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'5440          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'5444          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'5448          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'544c          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'5450          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'5454          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'5458          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'545c          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'5460          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'5464          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'5468          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'546c          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'5470          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'5474          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'5478          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'547c          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'5480          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'5484          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'5488          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'548c          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'5490          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'5494          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'5498          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'549c          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'54a0          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'54a4          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'54a8          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'54ac          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'54b0          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'54b4          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'54b8          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'54bc          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'54c0          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'54c4          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'54c8          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'54cc          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'54d0          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'54d4          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'54d8          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'54dc          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'54e0          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'54e4          2     0x4  startup_stm32f407xx.o [3]
+  .text              ro code   0x800'54e8          2     0x4  startup_stm32f407xx.o [3]
+  .rodata            const     0x800'54ec                0x0  zero_init3.o [8]
+  .rodata            const     0x800'54ec                0x0  lz77_init_single.o [8]
+  Initializer bytes  const     0x800'54ec               0x8d  <for P2-1>
+                             - 0x800'5579             0x53f1
+
+"P2", part 1 of 3:                                    0x2061
+  P2-1                        0x2000'0000             0x2061  <Init block>
+    .data            inited   0x2000'0000          4     0xc  font16.o [4]
+    .data            inited   0x2000'000c          4     0xc  stm32f4xx_hal.o [5]
+    .data            inited   0x2000'0018          4     0x4  system_stm32f4xx.o [1]
+    .data            inited   0x2000'001c          4  0x200c  z_displ_ILI9XXX.o [4]
+    .data            inited   0x2000'2028          4    0x38  xlocale_c.o [6]
+    .data            inited   0x2000'2060                0x1  z_touch_XPT2046.o [4]
+                            - 0x2000'2061             0x2061
+
+"P2", part 2 of 3:                                     0x160
+  .bss               zero     0x2000'2064          4    0xa0  main.o [2]
+  .bss               zero     0x2000'2104          4    0x60  main.o [2]
+  .bss               zero     0x2000'2164          4    0x48  main.o [2]
+  .bss               zero     0x2000'21ac          4     0x8  z_touch_XPT2046.o [4]
+  .bss               zero     0x2000'21b4          2     0x5  main.o [2]
+  .bss               zero     0x2000'21b9                0x1  z_displ_ILI9XXX.o [4]
+  .bss               zero     0x2000'21bc          4     0x4  z_displ_ILI9XXX.o [4]
+  .bss               zero     0x2000'21c0          4     0x4  xfail_s.o [6]
+                            - 0x2000'21c4              0x160
+
+"P2", part 3 of 3:                                     0x400
+  CSTACK                      0x2000'21c8          8   0x400  <Block>
+    CSTACK           uninit   0x2000'21c8              0x400  <Block tail>
+                            - 0x2000'25c8              0x400
+
+Unused ranges:
+
+         From           To      Size
+         ----           --      ----
+   0x800'5579   0x80f'ffff  0xf'aa87
+  0x2000'2061  0x2000'2063       0x3
+  0x2000'21c4  0x2000'21c7       0x4
+  0x2000'25c8  0x2001'ffff  0x1'da38
+
+
+*******************************************************************************
+*** INIT TABLE
+***
+
+          Address      Size
+          -------      ----
+Zero (__iar_zero_init3)
+    1 destination range, total size 0x160:
+          0x2000'2064   0x160
+
+Copy/lz77 (__iar_lz77_init_single3)
+    1 source range, total size 0x8d (1% of destination):
+           0x800'54ec    0x8d
+    1 destination range, total size 0x2061:
+          0x2000'0000  0x2061
+
+
+
+*******************************************************************************
+*** MODULE SUMMARY
+***
+
+    Module                  ro code  ro data  rw data
+    ------                  -------  -------  -------
+command line/config:
+    -------------------------------------------------
+    Total:
+
+E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\CMSIS_6603591812247902717.dir: [1]
+    system_stm32f4xx.o           32        8        4
+    -------------------------------------------------
+    Total:                       32        8        4
+
+E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\Core_13247989168731456611.dir: [2]
+    main.o                      928               333
+    stm32f4xx_hal_msp.o         444
+    stm32f4xx_it.o               48
+    -------------------------------------------------
+    Total:                    1'420               333
+
+E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\EWARM_18443280873093131863.dir: [3]
+    startup_stm32f407xx.o       720
+    -------------------------------------------------
+    Total:                      720
+
+E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\LIB_14489651562532224302.dir: [4]
+    font16.o                           3'040       12
+    z_displ_ILI9XXX.o         1'732      140    8'209
+    z_touch_XPT2046.o           452        1        9
+    -------------------------------------------------
+    Total:                    2'184    3'181    8'230
+
+E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\STM32F4xx_HAL_Driver_1244631019742807970.dir: [5]
+    stm32f4xx_hal.o             184                12
+    stm32f4xx_hal_cortex.o      244
+    stm32f4xx_hal_dma.o         912
+    stm32f4xx_hal_gpio.o        532
+    stm32f4xx_hal_rcc.o       1'188
+    stm32f4xx_hal_spi.o       2'390
+    stm32f4xx_hal_tim.o         844
+    stm32f4xx_hal_tim_ex.o      140
+    stm32f4xx_hal_uart.o        720
+    -------------------------------------------------
+    Total:                    7'154                12
+
+dl7M_tlf.a: [6]
+    abort.o                       6
+    exit.o                        4
+    low_level_init.o              4
+    sprintf.o                    64
+    strcat.o                     30
+    xfail_s.o                    64                 4
+    xlocale_c.o                   8        3       56
+    xprintffull_nomb.o        3'790
+    xsprout.o                    10
+    -------------------------------------------------
+    Total:                    3'980        3       60
+
+m7M_tls.a: [7]
+    DblAddSub.o                 590
+    DblCmpGe.o                   52
+    DblCmpLe.o                   52
+    DblDiv.o                    582
+    DblMul.o                    426
+    DblToS32.o                   54
+    DblToU32.o                   34
+    S32ToDbl.o                   34
+    U32ToDbl.o                   28
+    fpinit_M.o                   34
+    frexp.o                     112
+    ldexp.o                     314
+    -------------------------------------------------
+    Total:                    2'312
+
+rt7M_tl.a: [8]
+    ABImemclr4.o                  6
+    ABImemcpy_small.o            24
+    ABImemset48.o                50
+    ABImemset_small.o            18
+    I64DivMod_small.o           262
+    I64DivZer.o                   2
+    cexit.o                      10
+    cmain.o                      30
+    cstartup_M.o                 28
+    data_init.o                  40
+    lz77_init_single.o          126
+    memchr.o                     88
+    strchr.o                     22
+    strcpy.o                     24
+    strlen_small.o               20
+    zero_init3.o                 56
+    -------------------------------------------------
+    Total:                      806
+
+shb_l.a: [9]
+    exit.o                       20
+    -------------------------------------------------
+    Total:                       20
+
+    Gaps                         27        2        2
+    Linker created                        32    1'024
+-----------------------------------------------------
+    Grand Total:             18'655    3'226    9'665
+
+
+*******************************************************************************
+*** ENTRY LIST
+***
+
+Entry                       Address    Size  Type      Object
+-----                       -------    ----  ----      ------
+.iar.init_table$$Base    0x800'530c           --   Gb  - Linker created -
+.iar.init_table$$Limit   0x800'532c           --   Gb  - Linker created -
+?main                    0x800'534d          Code  Gb  cmain.o [8]
+ADC_IRQHandler           0x800'53f9          Code  Wk  startup_stm32f407xx.o [3]
+AHBPrescTable            0x800'533c    0x10  Data  Gb  system_stm32f4xx.o [1]
+APBPrescTable            0x800'53ac     0x8  Data  Gb  system_stm32f4xx.o [1]
+BusFault_Handler         0x800'5287     0x2  Code  Gb  stm32f4xx_it.o [2]
+CAN1_RX0_IRQHandler      0x800'5401          Code  Wk  startup_stm32f407xx.o [3]
+CAN1_RX1_IRQHandler      0x800'5405          Code  Wk  startup_stm32f407xx.o [3]
+CAN1_SCE_IRQHandler      0x800'5409          Code  Wk  startup_stm32f407xx.o [3]
+CAN1_TX_IRQHandler       0x800'53fd          Code  Wk  startup_stm32f407xx.o [3]
+CAN2_RX0_IRQHandler      0x800'54a9          Code  Wk  startup_stm32f407xx.o [3]
+CAN2_RX1_IRQHandler      0x800'54ad          Code  Wk  startup_stm32f407xx.o [3]
+CAN2_SCE_IRQHandler      0x800'54b1          Code  Wk  startup_stm32f407xx.o [3]
+CAN2_TX_IRQHandler       0x800'54a5          Code  Wk  startup_stm32f407xx.o [3]
+CSTACK$$Base            0x2000'21c8           --   Gb  - Linker created -
+CSTACK$$Limit           0x2000'25c8           --   Gb  - Linker created -
+DCMI_IRQHandler          0x800'54e1          Code  Wk  startup_stm32f407xx.o [3]
+DMA1_Stream0_IRQHandler
+                         0x800'53dd          Code  Wk  startup_stm32f407xx.o [3]
+DMA1_Stream1_IRQHandler
+                         0x800'53e1          Code  Wk  startup_stm32f407xx.o [3]
+DMA1_Stream2_IRQHandler
+                         0x800'53e5          Code  Wk  startup_stm32f407xx.o [3]
+DMA1_Stream3_IRQHandler
+                         0x800'53e9          Code  Wk  startup_stm32f407xx.o [3]
+DMA1_Stream4_IRQHandler
+                         0x800'53ed          Code  Wk  startup_stm32f407xx.o [3]
+DMA1_Stream5_IRQHandler
+                         0x800'53f1          Code  Wk  startup_stm32f407xx.o [3]
+DMA1_Stream6_IRQHandler
+                         0x800'53f5          Code  Wk  startup_stm32f407xx.o [3]
+DMA1_Stream7_IRQHandler
+                         0x800'5469          Code  Wk  startup_stm32f407xx.o [3]
+DMA2_Stream0_IRQHandler
+                         0x800'548d          Code  Wk  startup_stm32f407xx.o [3]
+DMA2_Stream1_IRQHandler
+                         0x800'5491          Code  Wk  startup_stm32f407xx.o [3]
+DMA2_Stream2_IRQHandler
+                         0x800'5495          Code  Wk  startup_stm32f407xx.o [3]
+DMA2_Stream3_IRQHandler
+                         0x800'52a1     0x6  Code  Gb  stm32f4xx_it.o [2]
+DMA2_Stream4_IRQHandler
+                         0x800'5499          Code  Wk  startup_stm32f407xx.o [3]
+DMA2_Stream5_IRQHandler
+                         0x800'54b9          Code  Wk  startup_stm32f407xx.o [3]
+DMA2_Stream6_IRQHandler
+                         0x800'54bd          Code  Wk  startup_stm32f407xx.o [3]
+DMA2_Stream7_IRQHandler
+                         0x800'54c1          Code  Wk  startup_stm32f407xx.o [3]
+DMA_CalcBaseAndBitshift
+                         0x800'3635    0x26  Code  Lc  stm32f4xx_hal_dma.o [5]
+DMA_CalcBaseAndBitshift::flagBitshiftOffset
+                         0x800'365c     0x8  Data  Lc  stm32f4xx_hal_dma.o [5]
+DMA_SetConfig            0x800'3615    0x20  Code  Lc  stm32f4xx_hal_dma.o [5]
+DebugMon_Handler         0x800'528d     0x2  Code  Gb  stm32f4xx_it.o [2]
+Displ_CLS                0x800'39a7    0x16  Code  Gb  z_displ_ILI9XXX.o [4]
+Displ_CString            0x800'3bc7   0x13a  Code  Gb  z_displ_ILI9XXX.o [4]
+Displ_CString::cambia   0x2000'21b9     0x1  Data  Lc  z_displ_ILI9XXX.o [4]
+Displ_FillArea           0x800'38cf    0xca  Code  Gb  z_displ_ILI9XXX.o [4]
+Displ_Init               0x800'3835    0x20  Code  Gb  z_displ_ILI9XXX.o [4]
+Displ_Orientation        0x800'3855    0x56  Code  Gb  z_displ_ILI9XXX.o [4]
+Displ_Orientation::data
+                        0x2000'001e     0x1  Data  Lc  z_displ_ILI9XXX.o [4]
+Displ_Select             0x800'3665    0x3a  Code  Gb  z_displ_ILI9XXX.o [4]
+Displ_SetAddressWindow   0x800'37d7    0x56  Code  Gb  z_displ_ILI9XXX.o [4]
+Displ_SetAddressWindow::data
+                        0x2000'21bc     0x4  Data  Lc  z_displ_ILI9XXX.o [4]
+Displ_SpiAvailable      0x2000'001d     0x1  Data  Gb  z_displ_ILI9XXX.o [4]
+Displ_Transmit           0x800'369f    0xa6  Code  Gb  z_displ_ILI9XXX.o [4]
+Displ_WChar              0x800'39bd   0x18c  Code  Gb  z_displ_ILI9XXX.o [4]
+Displ_WString            0x800'3b65    0x62  Code  Gb  z_displ_ILI9XXX.o [4]
+Displ_WriteCommand       0x800'3745    0x10  Code  Gb  z_displ_ILI9XXX.o [4]
+Displ_WriteData          0x800'3755     0xe  Code  Gb  z_displ_ILI9XXX.o [4]
+ETH_IRQHandler           0x800'549d          Code  Wk  startup_stm32f407xx.o [3]
+ETH_WKUP_IRQHandler      0x800'54a1          Code  Wk  startup_stm32f407xx.o [3]
+EXTI0_IRQHandler         0x800'53cd          Code  Wk  startup_stm32f407xx.o [3]
+EXTI15_10_IRQHandler     0x800'544d          Code  Wk  startup_stm32f407xx.o [3]
+EXTI1_IRQHandler         0x800'53d1          Code  Wk  startup_stm32f407xx.o [3]
+EXTI2_IRQHandler         0x800'5295     0x6  Code  Gb  stm32f4xx_it.o [2]
+EXTI3_IRQHandler         0x800'53d5          Code  Wk  startup_stm32f407xx.o [3]
+EXTI4_IRQHandler         0x800'53d9          Code  Wk  startup_stm32f407xx.o [3]
+EXTI9_5_IRQHandler       0x800'540d          Code  Wk  startup_stm32f407xx.o [3]
+Error_Handler            0x800'40b5     0x4  Code  Gb  main.o [2]
+FLASH_IRQHandler         0x800'53c5          Code  Wk  startup_stm32f407xx.o [3]
+FPU_IRQHandler           0x800'54e9          Code  Wk  startup_stm32f407xx.o [3]
+FSMC_IRQHandler          0x800'546d          Code  Wk  startup_stm32f407xx.o [3]
+Font16                  0x2000'0000     0xc  Data  Gb  font16.o [4]
+Font16_Table             0x800'1bd8   0xbe0  Data  Gb  font16.o [4]
+HAL_DMA_Abort_IT         0x800'3451    0x24  Code  Gb  stm32f4xx_hal_dma.o [5]
+HAL_DMA_IRQHandler       0x800'3475   0x18a  Code  Gb  stm32f4xx_hal_dma.o [5]
+HAL_DMA_Init             0x800'32d5    0xe4  Code  Gb  stm32f4xx_hal_dma.o [5]
+HAL_DMA_Start_IT         0x800'33b9    0x66  Code  Gb  stm32f4xx_hal_dma.o [5]
+HAL_Delay                0x800'43e9    0x28  Code  Wk  stm32f4xx_hal.o [5]
+HAL_GPIO_EXTI_Callback   0x800'4719     0x8  Code  Gb  z_touch_XPT2046.o [4]
+HAL_GPIO_EXTI_IRQHandler
+                         0x800'4393    0x12  Code  Gb  stm32f4xx_hal_gpio.o [5]
+HAL_GPIO_Init            0x800'41c1   0x1be  Code  Gb  stm32f4xx_hal_gpio.o [5]
+HAL_GPIO_ReadPin         0x800'437f     0xc  Code  Gb  stm32f4xx_hal_gpio.o [5]
+HAL_GPIO_WritePin        0x800'438b     0x8  Code  Gb  stm32f4xx_hal_gpio.o [5]
+HAL_GetTick              0x800'32c9     0xc  Code  Wk  stm32f4xx_hal.o [5]
+HAL_IncTick              0x800'52b1    0x10  Code  Wk  stm32f4xx_hal.o [5]
+HAL_Init                 0x800'491d    0x30  Code  Gb  stm32f4xx_hal.o [5]
+HAL_InitTick             0x800'518d    0x40  Code  Wk  stm32f4xx_hal.o [5]
+HAL_MspInit              0x800'310d    0x34  Code  Gb  stm32f4xx_hal_msp.o [2]
+HAL_NVIC_ClearPendingIRQ
+                         0x800'418b    0x16  Code  Gb  stm32f4xx_hal_cortex.o [5]
+HAL_NVIC_DisableIRQ      0x800'414b    0x1e  Code  Gb  stm32f4xx_hal_cortex.o [5]
+HAL_NVIC_EnableIRQ       0x800'4135    0x16  Code  Gb  stm32f4xx_hal_cortex.o [5]
+HAL_NVIC_SetPriority     0x800'40fb    0x3a  Code  Gb  stm32f4xx_hal_cortex.o [5]
+HAL_NVIC_SetPriorityGrouping
+                         0x800'40e7    0x14  Code  Gb  stm32f4xx_hal_cortex.o [5]
+HAL_RCC_ClockConfig      0x800'5041   0x100  Code  Gb  stm32f4xx_hal_rcc.o [5]
+HAL_RCC_GetPCLK1Freq     0x800'514d    0x10  Code  Gb  stm32f4xx_hal_rcc.o [5]
+HAL_RCC_GetPCLK2Freq     0x800'515d     0xe  Code  Gb  stm32f4xx_hal_rcc.o [5]
+HAL_RCC_GetSysClockFreq
+                         0x800'5201    0x48  Code  Wk  stm32f4xx_hal_rcc.o [5]
+HAL_RCC_OscConfig        0x800'4d31   0x310  Code  Wk  stm32f4xx_hal_rcc.o [5]
+HAL_SPI_ErrorCallback    0x800'38b7     0x2  Code  Gb  z_displ_ILI9XXX.o [4]
+HAL_SPI_IRQHandler       0x800'2db1   0x104  Code  Gb  stm32f4xx_hal_spi.o [5]
+HAL_SPI_Init             0x800'27b9    0xb4  Code  Gb  stm32f4xx_hal_spi.o [5]
+HAL_SPI_MspInit          0x800'3141    0x7c  Code  Gb  stm32f4xx_hal_msp.o [2]
+HAL_SPI_Receive          0x800'2985   0x124  Code  Gb  stm32f4xx_hal_spi.o [5]
+HAL_SPI_Transmit         0x800'286d   0x118  Code  Gb  stm32f4xx_hal_spi.o [5]
+HAL_SPI_TransmitReceive
+                         0x800'2abd   0x17a  Code  Gb  stm32f4xx_hal_spi.o [5]
+HAL_SPI_Transmit_DMA     0x800'2cb9    0x72  Code  Gb  stm32f4xx_hal_spi.o [5]
+HAL_SPI_TxCpltCallback   0x800'38b9     0x2  Code  Gb  z_displ_ILI9XXX.o [4]
+HAL_SPI_TxHalfCpltCallback
+                         0x800'3d29     0x2  Code  Wk  stm32f4xx_hal_spi.o [5]
+HAL_SYSTICK_Config       0x800'4169    0x22  Code  Gb  stm32f4xx_hal_cortex.o [5]
+HAL_TIMEx_MasterConfigSynchronization
+                         0x800'4ca5    0x6e  Code  Gb  stm32f4xx_hal_tim_ex.o [5]
+HAL_TIM_MspPostInit      0x800'31e3    0x46  Code  Gb  stm32f4xx_hal_msp.o [2]
+HAL_TIM_PWM_ConfigChannel
+                         0x800'49b5    0xb6  Code  Gb  stm32f4xx_hal_tim.o [5]
+HAL_TIM_PWM_Init         0x800'4981    0x1a  Code  Gb  stm32f4xx_hal_tim.o [5]
+HAL_TIM_PWM_MspInit      0x800'31bd    0x26  Code  Gb  stm32f4xx_hal_msp.o [2]
+HAL_UART_Init            0x800'4449    0x20  Code  Gb  stm32f4xx_hal_uart.o [5]
+HAL_UART_MspInit         0x800'3235    0x3a  Code  Gb  stm32f4xx_hal_msp.o [2]
+HAL_UART_Transmit        0x800'44c1    0x9c  Code  Gb  stm32f4xx_hal_uart.o [5]
+HASH_RNG_IRQHandler      0x800'54e5          Code  Wk  startup_stm32f407xx.o [3]
+HardFault_Handler        0x800'5283     0x2  Code  Gb  stm32f4xx_it.o [2]
+I2C1_ER_IRQHandler       0x800'5431          Code  Wk  startup_stm32f407xx.o [3]
+I2C1_EV_IRQHandler       0x800'542d          Code  Wk  startup_stm32f407xx.o [3]
+I2C2_ER_IRQHandler       0x800'5439          Code  Wk  startup_stm32f407xx.o [3]
+I2C2_EV_IRQHandler       0x800'5435          Code  Wk  startup_stm32f407xx.o [3]
+I2C3_ER_IRQHandler       0x800'54cd          Code  Wk  startup_stm32f407xx.o [3]
+I2C3_EV_IRQHandler       0x800'54c9          Code  Wk  startup_stm32f407xx.o [3]
+ILI9XXX_Init             0x800'3763    0x6c  Code  Gb  z_displ_ILI9XXX.o [4]
+MemManage_Handler        0x800'5285     0x2  Code  Gb  stm32f4xx_it.o [2]
+NMI_Handler              0x800'5281     0x2  Code  Gb  stm32f4xx_it.o [2]
+OTG_FS_IRQHandler        0x800'54b5          Code  Wk  startup_stm32f407xx.o [3]
+OTG_FS_WKUP_IRQHandler   0x800'5455          Code  Wk  startup_stm32f407xx.o [3]
+OTG_HS_EP1_IN_IRQHandler
+                         0x800'54d5          Code  Wk  startup_stm32f407xx.o [3]
+OTG_HS_EP1_OUT_IRQHandler
+                         0x800'54d1          Code  Wk  startup_stm32f407xx.o [3]
+OTG_HS_IRQHandler        0x800'54dd          Code  Wk  startup_stm32f407xx.o [3]
+OTG_HS_WKUP_IRQHandler   0x800'54d9          Code  Wk  startup_stm32f407xx.o [3]
+PVD_IRQHandler           0x800'53b9          Code  Wk  startup_stm32f407xx.o [3]
+PendSV_Handler           0x800'528f     0x2  Code  Gb  stm32f4xx_it.o [2]
+RCC_IRQHandler           0x800'53c9          Code  Wk  startup_stm32f407xx.o [3]
+RTC_Alarm_IRQHandler     0x800'5451          Code  Wk  startup_stm32f407xx.o [3]
+RTC_WKUP_IRQHandler      0x800'53c1          Code  Wk  startup_stm32f407xx.o [3]
+ReadTouchIN              0x800'3d59    0x5e  Code  Gb  main.o [2]
+Region$$Table$$Base      0x800'530c           --   Gb  - Linker created -
+Region$$Table$$Limit     0x800'532c           --   Gb  - Linker created -
+Reset_Handler            0x800'539d          Code  Wk  startup_stm32f407xx.o [3]
+SDIO_IRQHandler          0x800'5471          Code  Wk  startup_stm32f407xx.o [3]
+SPI1_IRQHandler          0x800'529b     0x6  Code  Gb  stm32f4xx_it.o [2]
+SPI2_IRQHandler          0x800'543d          Code  Wk  startup_stm32f407xx.o [3]
+SPI3_IRQHandler          0x800'5479          Code  Wk  startup_stm32f407xx.o [3]
+SPI_DMAAbortOnError      0x800'2f55     0xe  Code  Lc  stm32f4xx_hal_spi.o [5]
+SPI_DMAError             0x800'2f35    0x1e  Code  Lc  stm32f4xx_hal_spi.o [5]
+SPI_DMAHalfTransmitCplt
+                         0x800'2f2d     0x6  Code  Lc  stm32f4xx_hal_spi.o [5]
+SPI_DMATransmitCplt      0x800'2eb5    0x3e  Code  Lc  stm32f4xx_hal_spi.o [5]
+SPI_EndRxTransaction     0x800'3027    0x4c  Code  Lc  stm32f4xx_hal_spi.o [5]
+SPI_EndRxTxTransaction   0x800'3073    0x62  Code  Lc  stm32f4xx_hal_spi.o [5]
+SPI_WaitFlagStateUntilTimeout
+                         0x800'2f71    0xb6  Code  Lc  stm32f4xx_hal_spi.o [5]
+SVC_Handler              0x800'528b     0x2  Code  Gb  stm32f4xx_it.o [2]
+SysTick_Handler          0x800'5291     0x4  Code  Gb  stm32f4xx_it.o [2]
+SystemClock_Config       0x800'3fe1    0x9e  Code  Gb  main.o [2]
+SystemCoreClock         0x2000'0018     0x4  Data  Gb  system_stm32f4xx.o [1]
+SystemInit               0x800'532d     0xc  Code  Gb  system_stm32f4xx.o [1]
+TAMP_STAMP_IRQHandler    0x800'53bd          Code  Wk  startup_stm32f407xx.o [3]
+TIM1_BRK_TIM9_IRQHandler
+                         0x800'5411          Code  Wk  startup_stm32f407xx.o [3]
+TIM1_CC_IRQHandler       0x800'541d          Code  Wk  startup_stm32f407xx.o [3]
+TIM1_TRG_COM_TIM11_IRQHandler
+                         0x800'5419          Code  Wk  startup_stm32f407xx.o [3]
+TIM1_UP_TIM10_IRQHandler
+                         0x800'5415          Code  Wk  startup_stm32f407xx.o [3]
+TIM2_IRQHandler          0x800'5421          Code  Wk  startup_stm32f407xx.o [3]
+TIM3_IRQHandler          0x800'5425          Code  Wk  startup_stm32f407xx.o [3]
+TIM4_IRQHandler          0x800'5429          Code  Wk  startup_stm32f407xx.o [3]
+TIM5_IRQHandler          0x800'5475          Code  Wk  startup_stm32f407xx.o [3]
+TIM6_DAC_IRQHandler      0x800'5485          Code  Wk  startup_stm32f407xx.o [3]
+TIM7_IRQHandler          0x800'5489          Code  Wk  startup_stm32f407xx.o [3]
+TIM8_BRK_TIM12_IRQHandler
+                         0x800'5459          Code  Wk  startup_stm32f407xx.o [3]
+TIM8_CC_IRQHandler       0x800'5465          Code  Wk  startup_stm32f407xx.o [3]
+TIM8_TRG_COM_TIM14_IRQHandler
+                         0x800'5461          Code  Wk  startup_stm32f407xx.o [3]
+TIM8_UP_TIM13_IRQHandler
+                         0x800'545d          Code  Wk  startup_stm32f407xx.o [3]
+TIM_Base_SetConfig       0x800'4a79    0xa4  Code  Gb  stm32f4xx_hal_tim.o [5]
+TIM_OC1_SetConfig        0x800'4b1d    0x58  Code  Lc  stm32f4xx_hal_tim.o [5]
+TIM_OC2_SetConfig        0x800'4b75    0x60  Code  Gb  stm32f4xx_hal_tim.o [5]
+TIM_OC3_SetConfig        0x800'4bd5    0x5e  Code  Lc  stm32f4xx_hal_tim.o [5]
+TIM_OC4_SetConfig        0x800'4c33    0x46  Code  Lc  stm32f4xx_hal_tim.o [5]
+Touch_GetXYtouch         0x800'47c9    0xe4  Code  Gb  z_touch_XPT2046.o [4]
+Touch_GotATouch::touchTime
+                        0x2000'21b0     0x4  Data  Lc  z_touch_XPT2046.o [4]
+Touch_Int_Enabled       0x2000'2060     0x1  Data  Gb  z_touch_XPT2046.o [4]
+Touch_PenDown           0x2000'21ac     0x1  Data  Gb  z_touch_XPT2046.o [4]
+Touch_PollAxis           0x800'4765    0x64  Code  Gb  z_touch_XPT2046.o [4]
+Touch_Select             0x800'4721    0x44  Code  Gb  z_touch_XPT2046.o [4]
+UART4_IRQHandler         0x800'547d          Code  Wk  startup_stm32f407xx.o [3]
+UART5_IRQHandler         0x800'5481          Code  Wk  startup_stm32f407xx.o [3]
+UART_EndRxTransfer       0x800'4619    0x36  Code  Lc  stm32f4xx_hal_uart.o [5]
+UART_SetConfig           0x800'4651    0xb0  Code  Lc  stm32f4xx_hal_uart.o [5]
+UART_WaitOnFlagUntilTimeout
+                         0x800'459f    0x7a  Code  Lc  stm32f4xx_hal_uart.o [5]
+USART1_IRQHandler        0x800'5441          Code  Wk  startup_stm32f407xx.o [3]
+USART2_IRQHandler        0x800'5445          Code  Wk  startup_stm32f407xx.o [3]
+USART3_IRQHandler        0x800'5449          Code  Wk  startup_stm32f407xx.o [3]
+USART6_IRQHandler        0x800'54c5          Code  Wk  startup_stm32f407xx.o [3]
+UsageFault_Handler       0x800'5289     0x2  Code  Gb  stm32f4xx_it.o [2]
+WWDG_IRQHandler          0x800'53b5          Code  Wk  startup_stm32f407xx.o [3]
+_LC                      0x800'0189     0x6  Code  Lc  xprintffull_nomb.o [6]
+_LitobFullNoMb           0x800'0e75   0x114  Code  Lc  xprintffull_nomb.o [6]
+_Locale_lconv           0x2000'2028    0x38  Data  Lc  xlocale_c.o [6]
+_PrintfFullNoMb          0x800'018f   0xcb8  Code  Gb  xprintffull_nomb.o [6]
+_PutcharsFullNoMb        0x800'0fe1    0x2e  Code  Lc  xprintffull_nomb.o [6]
+_SProut                  0x800'10eb     0xa  Code  Gb  xsprout.o [6]
+__NVIC_SetPriority       0x800'40cd    0x1a  Code  Lc  stm32f4xx_hal_cortex.o [5]
+__aeabi_cdcmple          0x800'1229          Code  Gb  DblCmpLe.o [7]
+__aeabi_cdrcmple         0x800'125d          Code  Gb  DblCmpGe.o [7]
+__aeabi_d2iz             0x800'13cd          Code  Gb  DblToS32.o [7]
+__aeabi_d2uiz            0x800'18c1          Code  Gb  DblToU32.o [7]
+__aeabi_ddiv             0x800'1679          Code  Gb  DblDiv.o [7]
+__aeabi_dmul             0x800'1901          Code  Gb  DblMul.o [7]
+__aeabi_dsub             0x800'1595          Code  Gb  DblAddSub.o [7]
+__aeabi_i2d              0x800'1405          Code  Gb  S32ToDbl.o [7]
+__aeabi_ldiv0            0x800'1bc1          Code  Gb  I64DivZer.o [8]
+__aeabi_memclr4          0x800'4951          Code  Gb  ABImemclr4.o [8]
+__aeabi_ui2d             0x800'18e5          Code  Gb  U32ToDbl.o [7]
+__cmain                  0x800'534d          Code  Gb  cmain.o [8]
+__exit                   0x800'1bc5    0x14  Code  Gb  exit.o [9]
+__iar_Fail_s             0x800'10f5    0x1c  Code  Gb  xfail_s.o [6]
+__iar_Memchr             0x800'1149          Code  Gb  memchr.o [8]
+__iar_Memset4_word       0x800'51cd          Code  Gb  ABImemset48.o [8]
+__iar_Memset8_word       0x800'51cd          Code  Gb  ABImemset48.o [8]
+__iar_Strchr             0x800'10d5          Code  Gb  strchr.o [8]
+__iar_data_init3         0x800'52c1    0x28  Code  Gb  data_init.o [8]
+__iar_frexp              0x800'11c5          Code  Gb  frexp.o [7]
+__iar_frexpl             0x800'11c5          Code  Gb  frexp.o [7]
+__iar_init_vfp           0x800'52e9          Code  Gb  fpinit_M.o [7]
+__iar_ldexp64            0x800'1291          Code  Gb  ldexp.o [7]
+__iar_lz77_init_single3
+                         0x800'1057    0x7e  Code  Gb  lz77_init_single.o [8]
+__iar_program_start      0x800'5381          Code  Gb  cstartup_M.o [8]
+__iar_scalbln64          0x800'1291          Code  Gb  ldexp.o [7]
+__iar_scalbn64           0x800'1291          Code  Gb  ldexp.o [7]
+__iar_small_Memcpy       0x800'11a5          Code  Gb  ABImemcpy_small.o [8]
+__iar_small_Memset       0x800'43d5          Code  Gb  ABImemset_small.o [8]
+__iar_small_Memset_word
+                         0x800'43d5          Code  Gb  ABImemset_small.o [8]
+__iar_small_memcpy       0x800'11a1          Code  Gb  ABImemcpy_small.o [8]
+__iar_small_memcpy4      0x800'11a1          Code  Gb  ABImemcpy_small.o [8]
+__iar_small_memcpy8      0x800'11a1          Code  Gb  ABImemcpy_small.o [8]
+__iar_small_memset       0x800'43d5          Code  Gb  ABImemset_small.o [8]
+__iar_small_strlen       0x800'1135          Code  Gb  strlen_small.o [8]
+__iar_small_uldivmod     0x800'1ab5          Code  Gb  I64DivMod_small.o [8]
+__iar_softfp___iar_frexp64
+                         0x800'11b9          Code  Gb  frexp.o [7]
+__iar_softfp_frexp       0x800'11b9          Code  Gb  frexp.o [7]
+__iar_softfp_frexpl      0x800'11b9          Code  Gb  frexp.o [7]
+__iar_zero_init3         0x800'5249    0x38  Code  Gb  zero_init3.o [8]
+__low_level_init         0x800'536b     0x4  Code  Gb  low_level_init.o [6]
+__vector_table           0x800'0000          Data  Gb  startup_stm32f407xx.o [3]
+_call_main               0x800'5359          Code  Gb  cmain.o [8]
+_exit                    0x800'5375          Code  Gb  cexit.o [8]
+_height                 0x2000'0022     0x2  Data  Gb  z_displ_ILI9XXX.o [4]
+_width                  0x2000'0020     0x2  Data  Gb  z_displ_ILI9XXX.o [4]
+abort                    0x800'1bbb     0x6  Code  Gb  abort.o [6]
+current_orientation     0x2000'001c     0x1  Data  Gb  z_displ_ILI9XXX.o [4]
+dispBuffer              0x2000'0024     0x4  Data  Lc  z_displ_ILI9XXX.o [4]
+dispBuffer1             0x2000'0028  0x1000  Data  Lc  z_displ_ILI9XXX.o [4]
+dispBuffer2             0x2000'1028  0x1000  Data  Lc  z_displ_ILI9XXX.o [4]
+exit                     0x800'536f     0x4  Code  Gb  exit.o [6]
+hdma_spi1_tx            0x2000'2104    0x60  Data  Gb  main.o [2]
+hspi1                   0x2000'2064    0x58  Data  Gb  main.o [2]
+htim3                   0x2000'20bc    0x48  Data  Gb  main.o [2]
+huart1                  0x2000'2164    0x48  Data  Gb  main.o [2]
+ldexp                    0x800'1291          Code  Gb  ldexp.o [7]
+ldexpl                   0x800'1291          Code  Gb  ldexp.o [7]
+localeconv               0x800'1aad     0x4  Code  Gb  xlocale_c.o [6]
+main                     0x800'3db9   0x216  Code  Gb  main.o [2]
+memchr                   0x800'1149          Code  Gb  memchr.o [8]
+scalbln                  0x800'1291          Code  Gb  ldexp.o [7]
+scalblnl                 0x800'1291          Code  Gb  ldexp.o [7]
+scalbn                   0x800'1291          Code  Gb  ldexp.o [7]
+scalbnl                  0x800'1291          Code  Gb  ldexp.o [7]
+scale                    0x800'0f89    0x46  Code  Lc  xprintffull_nomb.o [6]
+sec_hand                0x2000'21c0     0x4  Data  Lc  xfail_s.o [6]
+show_uart                0x800'3d2d    0x2a  Code  Gb  main.o [2]
+sprintf                  0x800'48dd    0x40  Code  Gb  sprintf.o [6]
+strcat                   0x800'4429    0x1e  Code  Gb  strcat.o [6]
+strchr                   0x800'10d5          Code  Gb  strchr.o [8]
+strcpy                   0x800'4411          Code  Gb  strcpy.o [8]
+uwTick                  0x2000'0010     0x4  Data  Gb  stm32f4xx_hal.o [5]
+uwTickFreq              0x2000'000c     0x1  Data  Gb  stm32f4xx_hal.o [5]
+uwTickPrio              0x2000'0014     0x4  Data  Gb  stm32f4xx_hal.o [5]
+x                       0x2000'21b4     0x2  Data  Gb  main.o [2]
+y                       0x2000'21b6     0x2  Data  Gb  main.o [2]
+z                       0x2000'21b8     0x1  Data  Gb  main.o [2]
+
+
+[1] = E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\CMSIS_6603591812247902717.dir
+[2] = E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\Core_13247989168731456611.dir
+[3] = E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\EWARM_18443280873093131863.dir
+[4] = E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\LIB_14489651562532224302.dir
+[5] = E:\ELECTRONIC\COD\STM32F407_ILI9488_DMA\ili9488DMA_stm32f407\EWARM\ili9488DMA_stm32f407\Obj\STM32F4xx_HAL_Driver_1244631019742807970.dir
+[6] = dl7M_tlf.a
+[7] = m7M_tls.a
+[8] = rt7M_tl.a
+[9] = shb_l.a
+
+  18'655 bytes of readonly  code memory
+   3'226 bytes of readonly  data memory
+   9'665 bytes of readwrite data memory
+
+Errors: none
+Warnings: none

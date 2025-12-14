@@ -1,0 +1,74 @@
+﻿Build1=IOT,IOT.example
+Build2=New_2,IOT.example
+Build3=PAVAN,IOT.example
+File1=Layout.bal
+FileGroup1=Default Group
+Group=Default Group
+Library1=core
+Library2=xui
+Library3=okhttputils2
+ManifestCode=AddManifestText(~\n~    <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="34"/>~\n~    <supports-screens android:largeScreens="true" ~\n~        android:normalScreens="true" ~\n~        android:smallScreens="true" ~\n~        android:anyDensity="true"/>)~\n~~\n~SetApplicationAttribute(android:icon, "@drawable/icon")~\n~SetApplicationAttribute(android:label, "$LABEL$")~\n~SetApplicationAttribute(android:usesCleartextTraffic, "true") ' ← مهم برای HTTP~\n~CreateResourceFromFile(Macro, Themes.LightTheme)~\n~
+Module1=Starter
+NumberOfFiles=1
+NumberOfLibraries=3
+NumberOfModules=1
+Version=13.1
+@EndOfDesignText@
+#Region  Project Attributes 
+	#ApplicationLabel: B4A Example
+	#VersionCode: 1
+	#VersionName: 
+	'SupportedOrientations possible values: unspecified, landscape or portrait.
+	#SupportedOrientations: unspecified
+	#CanInstallToExternalStorage: False
+#End Region
+
+#Region  Activity Attributes 
+	#FullScreen: False
+	#IncludeTitle: True
+#End Region
+
+Sub Process_Globals
+	'These global variables will be declared once when the application starts.
+	'These variables can be accessed from all modules.
+	Private xui As XUI
+End Sub
+
+Sub Globals
+	'These global variables will be redeclared each time the activity is created.
+	Private Button2 As Button
+End Sub
+
+Sub Activity_Create(FirstTime As Boolean)
+	Activity.LoadLayout("Layout")
+End Sub
+
+Sub Activity_Resume
+
+End Sub
+
+Sub Activity_Pause (UserClosed As Boolean)
+
+End Sub
+
+Sub Button1_Click
+	Dim j As HttpJob
+	j.Initialize("LED=ON", Me)
+	j.Download("http://192.168.129.79/LED=ON") ' ← این IP را با IP ESP32 خودت جایگزین کن
+End Sub
+
+Private Sub Button2_Click
+	Dim j As HttpJob
+	j.Initialize("LED=OFF", Me)
+	j.Download("http://192.168.129.79/LED=OFF") ' ← این IP را با IP ESP32 خودت جایگزین کن
+End Sub
+
+
+Sub JobDone(Job As HttpJob)
+	If Job.Success Then
+		ToastMessageShow("Server response: " & Job.GetString, True)
+	Else
+		ToastMessageShow("Error: " & Job.ErrorMessage, True)
+	End If
+	Job.Release
+End Sub

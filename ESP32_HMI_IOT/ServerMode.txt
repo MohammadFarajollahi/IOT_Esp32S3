@@ -1,0 +1,178 @@
+#include <WiFi.h>
+#include <WebServer.h>
+#include <EEPROM.h>
+
+#define RELAY1 37
+#define RELAY2 38
+#define BUTTON_PIN 39
+
+// ------------------ تنظیمات EEPROM ------------------
+#define EEPROM_SIZE 200
+#define SSID_ADDR   0
+#define PASS_ADDR   50
+
+// ------------------ وضعیت‌ها ------------------
+bool configMode = false;
+unsigned long buttonPressTime = 0;
+
+WebServer server(80);
+
+String storedSSID = "";
+String storedPASS = "";
+
+// -----------------------------------------------------
+//   خواندن از EEPROM
+// -----------------------------------------------------
+String readStringFromEEPROM(int addr) {
+  String s = "";
+  for (int i = addr; i < addr + 50; i++) {
+    char c = EEPROM.read(i);
+    if (c == 255 || c == 0) break;
+    s += c;
+  }
+  return s;
+}
+
+// -----------------------------------------------------
+//   ذخیره در EEPROM
+// -----------------------------------------------------
+void writeStringToEEPROM(int addr, String data) {
+  for (int i = 0; i < 50; i++) {
+    if (i < data.length())
+      EEPROM.write(addr + i, data[i]);
+    else
+      EEPROM.write(addr + i, 0);
+  }
+  EEPROM.commit();
+}
+
+// -----------------------------------------------------
+//   صفحه HTML تنظیم WiFi
+// -----------------------------------------------------
+String htmlPage() {
+  return String(R"rawliteral(
+  <html>
+  <head>
+    <title>ESP32 WiFi Setup</title>
+    <style>
+      body { font-family: Arial; text-align:center; padding:20px; }
+      input { padding:10px; margin:5px; width:80%; font-size:16px; }
+      button { padding:10px 20px; font-size:18px; }
+    </style>
+  </head>
+  <body>
+    <h2>WiFi Configuration</h2>
+    <form action="/save" method="POST">
+      <input name="ssid" placeholder="WiFi SSID"><br>
+      <input name="pass" placeholder="WiFi Password"><br><br>
+      <button type="submit">Save</button>
+    </form>
+  </body>
+  </html>
+  )rawliteral");
+}
+
+// -----------------------------------------------------
+//   شروع حالت Access Point
+// -----------------------------------------------------
+void startConfigPortal() {
+  configMode = true;
+
+  Serial.println("=== CONFIG MODE (AP Mode) ===");
+  WiFi.softAP("ESP32-Setup", "12345678");
+  Serial.print("AP IP: ");
+  Serial.println(WiFi.softAPIP());
+
+  server.on("/", []() {
+    server.send(200, "text/html", htmlPage());
+  });
+
+  server.on("/save", []() {
+    String ssid = server.arg("ssid");
+    String pass = server.arg("pass");
+
+    writeStringToEEPROM(SSID_ADDR, ssid);
+    writeStringToEEPROM(PASS_ADDR, pass);
+
+    server.send(200, "text/html", "<h2>Saved! Rebooting...</h2>");
+
+    delay(1000);
+    ESP.restart();
+  });
+
+  server.begin();
+}
+
+// -----------------------------------------------------
+//   اتصال خودکار WiFi
+// -----------------------------------------------------
+void connectWiFi() {
+  storedSSID = readStringFromEEPROM(SSID_ADDR);
+  storedPASS = readStringFromEEPROM(PASS_ADDR);
+
+  Serial.println("Connecting to WiFi:");
+  Serial.println(storedSSID);
+
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(storedSSID.c_str(), storedPASS.c_str());
+
+  unsigned long t = millis();
+  while (WiFi.status() != WL_CONNECTED && millis() - t < 8000) {
+    delay(500);
+    Serial.print(".");
+  }
+
+  if (WiFi.status() == WL_CONNECTED) {
+    Serial.println("\nConnected!");
+    Serial.println(WiFi.localIP());
+  } else {
+    Serial.println("\nFailed! Entering Config Mode...");
+    startConfigPortal();
+  }
+}
+
+// -----------------------------------------------------
+//   چک کردن دکمه برای ورود به تنظیمات
+// -----------------------------------------------------
+void checkButton() {
+  if (digitalRead(BUTTON_PIN) == LOW) {
+    if (buttonPressTime == 0)
+      buttonPressTime = millis();
+
+    if (millis() - buttonPressTime > 3000 && !configMode) {
+      startConfigPortal();
+    }
+  } else {
+    buttonPressTime = 0;
+  }
+}
+
+// -----------------------------------------------------
+//   Setup
+// -----------------------------------------------------
+void setup() {
+  Serial.begin(115200);
+
+  pinMode(RELAY1, OUTPUT);
+  pinMode(RELAY2, OUTPUT);
+  pinMode(BUTTON_PIN, INPUT_PULLUP);
+
+  EEPROM.begin(EEPROM_SIZE);
+
+  connectWiFi();
+}
+
+// -----------------------------------------------------
+//   Loop اصلی
+// -----------------------------------------------------
+void loop() {
+  checkButton();
+
+  if (configMode) {
+    server.handleClient();
+    return;
+  }
+
+  // --- اینجا میتونی کد ارتباط با اینترنت، API و ... بزاری ---
+
+}

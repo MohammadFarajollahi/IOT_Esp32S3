@@ -1,0 +1,335 @@
+﻿Build1=Default,b4a.example
+File1=Layout.bal
+File2=off_button.png
+File3=on_button.png
+File4=setting.bal
+File5=tazimatt.png
+FileGroup1=Default Group
+FileGroup2=Default Group
+FileGroup3=Default Group
+FileGroup4=Default Group
+FileGroup5=Default Group
+Group=Default Group
+Library1=core
+Library2=json
+Library3=network
+ManifestCode='This code will be applied to the manifest file during compilation.~\n~'You do not need to modify it in most cases.~\n~'See this link for for more information: https://www.b4x.com/forum/showthread.php?p=78136~\n~AddManifestText(~\n~<uses-sdk android:minSdkVersion="21" android:targetSdkVersion="34"/>~\n~<supports-screens android:largeScreens="true" ~\n~    android:normalScreens="true" ~\n~    android:smallScreens="true" ~\n~    android:anyDensity="true"/>)~\n~SetApplicationAttribute(android:icon, "@drawable/icon")~\n~SetApplicationAttribute(android:label, "$LABEL$")~\n~CreateResourceFromFile(Macro, Themes.LightTheme)~\n~'End of default text.~\n~
+Module1=setting
+Module2=Starter
+NumberOfFiles=5
+NumberOfLibraries=3
+NumberOfModules=2
+Version=13.1
+@EndOfDesignText@
+#Region  Project Attributes 
+	#ApplicationLabel: B4A Example
+	#VersionCode: 1
+	#VersionName: 
+	'SupportedOrientations possible values: unspecified, landscape or portrait.
+	#SupportedOrientations: unspecified
+	#CanInstallToExternalStorage: False
+	#End Region
+
+#Region  Activity Attributes 
+	#FullScreen: False
+	#IncludeTitle: false
+#End Region
+
+Sub Process_Globals
+	' UDPSocket و آدرس Master
+	Dim udp As UDPSocket
+	Dim masterIP As String = "192.168.4.1"
+	Dim masterPort As Int = 4210
+	Dim Timer1 As Timer
+End Sub
+
+Sub Globals
+	'These global variables will be redeclared each time the activity is created.
+	Private Button2 As Button
+	Private Label1 As Label
+	Private btnSlave2 As Button
+	Private lblServer As Label
+	Private Button3 As Button
+	Dim bmp As BitmapDrawable
+	Private lblSlaves As Label
+	Dim out1State As Byte
+	Dim out2State As Byte
+	Private Button1 As Button
+	Private Button4 As Button
+	Private Button5 As Button
+	Private Button6 As Button
+	Private Button7 As Button
+	Private Label9 As Label
+	Private Label10 As Label
+	Private Label11 As Label
+	Private Label12 As Label
+	Private Label13 As Label
+	Private Label14 As Label
+	Private Label15 As Label
+	Private Label16 As Label
+	Private btnSetting As Button
+	Dim checkTime As Byte
+	Private Label17 As Label
+	Dim firstCheck As Byte
+	Dim timeRead As Byte
+	
+	'''''''''''''''''''''''''''''''''''main var'''''''''''''''''''''''''''''''''''''
+	Dim ServarName As String
+	ServarName = "IRAN 1"
+	Private Button8 As Button
+End Sub
+
+Sub Activity_Create(FirstTime As Boolean)
+	Activity.LoadLayout("Layout")
+	
+	bmp.Initialize(LoadBitmap(File.DirAssets, "off_button.png"))
+	Button1.Background = bmp
+	btnSlave2.Background = bmp
+	Button2.Background = bmp
+	Button3.Background = bmp
+	Button4.Background = bmp
+	Button5.Background = bmp
+	Button6.Background = bmp
+	Button7.Background = bmp
+	
+	udp.Initialize("UDP", 5606, 13000)   ' پورت دریافت B4A
+	Timer1.Initialize("Timer1" , 1500) ' menu_timer
+	Timer1.Enabled = True
+	SendCommandToMaster("Android check") 
+End Sub
+
+Sub Activity_Resume
+
+End Sub
+
+Sub Activity_Pause (UserClosed As Boolean)
+
+End Sub
+
+Sub timer1_Tick
+	
+	If firstCheck = 0  Then
+		checkTime = checkTime + 1
+		Label17.Text = checkTime
+		SendCommandToMaster2("Android check")
+	End If
+	
+	If firstCheck = 1  Then
+		checkTime = checkTime + 1
+		Label17.Text = checkTime
+		SendCommandToMaster2("Android Get Data")
+	End If
+	
+	If firstCheck = 2  Then
+		timeRead = timeRead + 1
+		If timeRead >= 2 Then
+			checkTime = checkTime + 1
+			Label17.Text = checkTime
+			SendCommandToMaster2("Android Get Data")
+		End If
+	End If
+	
+End Sub
+
+Sub SendCommandToMaster2(cmd As String)
+	' ارسال UDP به Master
+	Dim Packet As UDPPacket
+	Packet.Initialize(cmd.GetBytes("UTF8"), masterIP, masterPort)
+	udp.Send(Packet)
+
+	lblSlaves.Text = "Sent: " & cmd
+End Sub
+
+
+Sub SendCommandToMaster(cmd As String)
+	Dim map1 As Map
+	map1.Initialize
+	map1.Put("cmd", cmd)
+
+	Dim js As JSONGenerator
+	js.Initialize(map1)
+	Dim json As String
+	json = js.ToString
+
+	' ارسال UDP به Master
+	Dim Packet As UDPPacket
+	Packet.Initialize(json.GetBytes("UTF8"), masterIP, masterPort)
+	udp.Send(Packet)
+
+	lblSlaves.Text = "Sent: " & cmd
+End Sub
+
+' ---------- دریافت جواب Master ----------
+Sub UDP_PacketArrived(Packet As UDPPacket)
+	Dim msg As String
+	msg = BytesToString(Packet.Data, 0, Packet.Data.Length, "UTF8")
+	lblServer.Text =  msg
+	
+	Dim inputData As String
+	inputData = msg.Trim
+	If inputData = "OK" Then
+		firstCheck = 1
+		checkTime = 0
+		lblServer.Text = "master ok"
+		SendCommandToMaster2("Android Get Data")
+	End If
+	
+	Log(inputData)
+	ParseJson(inputData)
+	
+End Sub
+
+Sub ParseJson(json As String)
+	Try
+		Dim parser As JSONParser
+		parser.Initialize(json)
+        
+		Dim root As Map = parser.NextObject
+        
+		' ---- Device ----
+		Dim device As Map = root.Get("device")
+		Log(device.Get("id"))
+		Log(device.Get("name"))
+		Log(device.Get("status"))
+		Log(device.Get("last_connection_at"))
+		
+		If device.Get("name") = ServarName Then
+			firstCheck = 2
+			lblServer.Text = "Dta read"
+		End If
+		timeRead = 0
+		' ---- Modules ----
+		Dim modules As List = root.Get("modules")
+        
+		For Each m As Map In modules
+            
+			Log("------ Module ------")
+			Log("ID: " & m.Get("id"))
+			Log("Name: " & m.Get("name"))
+			Log("Type: " & m.Get("type"))
+			Log("Active: " & m.Get("active"))
+			
+			If firstCheck = 2 Then
+				
+				
+				If m.Get("slug") = "1" Then
+					Label9.Text = m.Get("name")
+					
+					
+					If m.Get("active") = 1 Then
+						bmp.Initialize(LoadBitmap(File.DirAssets, "on_button.png"))
+						Button1.Background = bmp
+						out1State = 1
+					End If
+					
+					If m.Get("active") = 0 Then
+						bmp.Initialize(LoadBitmap(File.DirAssets, "off_button.png"))
+						Button1.Background = bmp
+						out1State = 0
+					End If
+				End If
+
+			End If
+
+			' --------------------------
+			'  بررسی رشته data
+			' --------------------------
+			If m.ContainsKey("data") Then
+				Dim dataStr As Object = m.Get("data")
+
+				If dataStr = Null Or dataStr = "" Then
+					Log("Data = null")
+				Else
+					' JSON داخل رشته را Parse کن
+					Try
+						Dim p2 As JSONParser
+						p2.Initialize(dataStr)
+						Dim dataMap As Map = p2.NextObject
+
+						Dim temp As String = dataMap.Get("temp")
+						Log("Temp: " & temp)
+					Catch
+						Log("inner json parse error")
+					End Try
+				End If
+			Else
+				Log("Data key not found")
+			End If
+
+		Next
+
+	Catch
+		Log("Main JSON parse error")
+	End Try
+End Sub
+
+Private Sub Button1_Click
+	If out1State = 0 Then
+		timeRead = 0
+		out1State = 1
+		lblServer.Text = ""
+		SendCommandToMaster("Out1 On")
+		bmp.Initialize(LoadBitmap(File.DirAssets, "on_button.png"))
+		Button1.Background = bmp
+	Else
+		timeRead = 0
+		lblServer.Text = ""
+		SendCommandToMaster("Out1 Off")
+		out1State = 0
+		bmp.Initialize(LoadBitmap(File.DirAssets, "off_button.png"))
+		Button1.Background = bmp
+	End If
+End Sub
+
+
+Private Sub btnSlave2_Click
+	If out2State = 0 Then
+		out2State = 1
+		SendCommandToMaster("Out2 On")
+		bmp.Initialize(LoadBitmap(File.DirAssets, "on_button.png"))
+		btnSlave2.Background = bmp
+	Else
+		SendCommandToMaster("Out2 Off")
+		out2State = 0
+		bmp.Initialize(LoadBitmap(File.DirAssets, "off_button.png"))
+		btnSlave2.Background = bmp
+	End If
+End Sub
+
+
+Private Sub Button2_Click
+	
+End Sub
+
+Private Sub Button3_Click
+	
+End Sub
+
+
+Private Sub Button4_Click
+	
+End Sub
+
+Private Sub Button5_Click
+	
+End Sub
+
+Private Sub Button6_Click
+	
+End Sub
+
+Private Sub Button7_Click
+	
+End Sub
+
+
+
+Private Sub btnSetting_Click
+	
+End Sub
+
+Private Sub Button8_Click
+	firstCheck = 1
+	checkTime = 0
+	lblServer.Text = "Read Data"
+End Sub

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BuildDb>
+    <Tool>
+        <Name>linker</Name>
+        <Parent>
+            <Path>F:\ELECTRONIC\sherkat\IOT_esp32\Files\Stm32f407_HMI\hmi\EWARM\hmi\Exe\hmi.out</Path>
+            <Output>
+                <Path>F:\ELECTRONIC\sherkat\IOT_esp32\Files\Stm32f407_HMI\hmi\EWARM\hmi\List\hmi.map</Path>
+            </Output>
+        </Parent>
+        <Parent>
+            <Path>F:\ELECTRONIC\COD\Stm32f407_HMI\hmi\EWARM\hmi\Exe\hmi.out</Path>
+            <Output>
+                <Path>F:\ELECTRONIC\COD\Stm32f407_HMI\hmi\EWARM\hmi\List\hmi.map</Path>
+            </Output>
+        </Parent>
+    </Tool>
+</BuildDb>
