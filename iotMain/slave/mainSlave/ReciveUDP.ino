@@ -7,7 +7,6 @@ void handleUdpSlave() {
     msg[len] = '\0';
 
     SiteData = msg;
-    GetTimeServer();
 
     DynamicJsonDocument doc(4096);
     deserializeJson(doc, msg);
@@ -19,11 +18,15 @@ void handleUdpSlave() {
       FirstMap = 1;
       JsonArray arr = doc["ids"];
       mapCount = arr.size();
+      Serial.print(" -> ids: ");
       for (int i = 0; i < mapCount; i++) {
         mapIds[i] = arr[i];
+        Serial.print(mapIds[i]);
+        Serial.print(" ");
       }
+      Serial.println();
       // ذخیره در EEPROM
-
+      prefs.begin("MAP", false);
       prefs.putString("map", String(msg));
       prefs.end();
     }
@@ -35,12 +38,18 @@ void handleUdpSlave() {
     }
 
     if (doc.containsKey("modules")) {
+      Serial.println(msg);
+      GetTimeServer();
       JsonArray arr = doc["modules"];
       CountReleNumber = 0;
       for (JsonObject m : arr) {
         int id = m["slug"];
         int value = m["active"];
         String temp = m["data"];
+        String Type = m["type"];
+        //*******برای نوع دیتا******
+        if (Type == "temp") DataCount = 1;
+        if (Type != "temp") DataCount = 0;
 
         // ذخیره کل دیتا
         bool exists = false;
@@ -67,6 +76,13 @@ void handleUdpSlave() {
         // اعمال فقط خروجی‌های متعلق به MAP
         for (int j = 0; j < mapCount; j++) {
           if (mapIds[j] == id) {
+            if (DataCount == 1) {
+              mapIdsData[j] = mapIds[j];
+              Serial.print("data id:");
+              Serial.println(id);
+            }
+
+            ResetTime = 0;
             ++CountReleNumber;
             Serial.print("id:");
             Serial.print(id);

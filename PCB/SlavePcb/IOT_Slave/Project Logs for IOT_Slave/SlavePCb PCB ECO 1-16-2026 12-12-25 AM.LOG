@@ -1,0 +1,34 @@
+Change Component Description : Designator=C1 Old Description=10uF Solid MnO2 Tantalum Electrolytic Capacitor, 25 V dc +/-10%, T495 Series New Description=10uF Solid MnO2 Tantalum Electrolytic Capacitor, 25 V dc +/-10%, T495 Series | KEMET T495B106K025ATE750
+Change Component Description : Designator=C6 Old Description=10uF Solid MnO2 Tantalum Electrolytic Capacitor, 25 V dc +/-10%, T495 Series New Description=10uF Solid MnO2 Tantalum Electrolytic Capacitor, 25 V dc +/-10%, T495 Series | KEMET T495B106K025ATE750
+Change Component Description : Designator=C17 Old Description=10uF Solid MnO2 Tantalum Electrolytic Capacitor, 25 V dc +/-10%, T495 Series New Description=10uF Solid MnO2 Tantalum Electrolytic Capacitor, 25 V dc +/-10%, T495 Series | KEMET T495B106K025ATE750
+Change Component Description : Designator=C19 Old Description=10uF Solid MnO2 Tantalum Electrolytic Capacitor, 25 V dc +/-10%, T495 Series New Description=10uF Solid MnO2 Tantalum Electrolytic Capacitor, 25 V dc +/-10%, T495 Series | KEMET T495B106K025ATE750
+Added Component: Designator=K7(Relay 18.85x15.35x15.70)
+Add component (AddParameter): Name = "Company"; Value = "E.P.I.L"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Design_Date"; Value = "2011/10/31"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Designer"; Value = "Ali Hafizi"; VariantName = "[No Variations]"
+Added Component: Designator=K8(Relay 18.85x15.35x15.70)
+Add component (AddParameter): Name = "Company"; Value = "E.P.I.L"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Design_Date"; Value = "2011/10/31"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Designer"; Value = "Ali Hafizi"; VariantName = "[No Variations]"
+Added Component: Designator=K9(Relay 18.85x15.35x15.70)
+Add component (AddParameter): Name = "Company"; Value = "E.P.I.L"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Design_Date"; Value = "2011/10/31"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Designer"; Value = "Ali Hafizi"; VariantName = "[No Variations]"
+Added Component: Designator=K10(Relay 18.85x15.35x15.70)
+Add component (AddParameter): Name = "Company"; Value = "E.P.I.L"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Design_Date"; Value = "2011/10/31"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Designer"; Value = "Ali Hafizi"; VariantName = "[No Variations]"
+Added Component: Designator=K11(Relay 18.85x15.35x15.70)
+Add component (AddParameter): Name = "Company"; Value = "E.P.I.L"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Design_Date"; Value = "2011/10/31"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Designer"; Value = "Ali Hafizi"; VariantName = "[No Variations]"
+Added Component: Designator=K12(Relay 18.85x15.35x15.70)
+Add component (AddParameter): Name = "Company"; Value = "E.P.I.L"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Design_Date"; Value = "2011/10/31"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Designer"; Value = "Ali Hafizi"; VariantName = "[No Variations]"
+Added Member To Class: ClassName=IOT_Slave Member=Component K7 Relay
+Added Member To Class: ClassName=IOT_Slave Member=Component K8 Relay
+Added Member To Class: ClassName=IOT_Slave Member=Component K9 Relay
+Added Member To Class: ClassName=IOT_Slave Member=Component K10 Relay
+Added Member To Class: ClassName=IOT_Slave Member=Component K11 Relay
+Added Member To Class: ClassName=IOT_Slave Member=Component K12 Relay

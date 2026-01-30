@@ -1,0 +1,6 @@
+Removed Pin From Net: NetName=PA0 Pin=C29-2
+Removed Pin From Net: NetName=PA0 Pin=R55-1
+Added Pin To Net: NetName=Current Pin=C29-2
+Added Pin To Net: NetName=Current Pin=R55-1
+Added Pin To Net: NetName=Current Pin=U6-36
+Added Net: Name=Current

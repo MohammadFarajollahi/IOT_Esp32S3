@@ -1,0 +1,3 @@
+Change Component Description : Designator=C19 Old Description=10uF Solid MnO2 Tantalum Electrolytic Capacitor, 25 V dc +/-10%, T495 Series New Description=10uF Solid MnO2 Tantalum Electrolytic Capacitor, 25 V dc +/-10%, T495 Series | KEMET T495B106K025ATE750
+Added Component: Designator=T?(MSTB 2,5/10-G-5,08)
+Added Member To Class: ClassName=Main_Iot Member=Component T? PHOENIX

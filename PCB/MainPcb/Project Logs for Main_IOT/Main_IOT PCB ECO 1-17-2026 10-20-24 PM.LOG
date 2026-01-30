@@ -1,0 +1,17 @@
+Removed Pin From Net: NetName=Gpio42 Pin=max1-2
+Removed Pin From Net: NetName=Gpio42 Pin=max1-3
+Added Component: Designator=17(CAPC3413X12N)
+Add component (AddParameter): Name = "Data"; Value = "16-12-2016"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Desc."; Value = "CAP SMD 0805"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Designer"; Value = "Abbas Basereh"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=GND Pin=17-1
+Added Pin To Net: NetName=RE Pin=max1-2
+Added Pin To Net: NetName=RE Pin=max1-3
+Added Pin To Net: NetName=RE Pin=U6-24
+Added Net: Name=RE
+Added Pin To Net: NetName=Voltage_220v Pin=14-1
+Added Pin To Net: NetName=Voltage_220v Pin=15-1
+Added Pin To Net: NetName=Voltage_220v Pin=17-2
+Added Pin To Net: NetName=Voltage_220v Pin=U6-23
+Added Net: Name=Voltage_220v
+Added Member To Class: ClassName=Main_Iot Member=Component 17 100NL2

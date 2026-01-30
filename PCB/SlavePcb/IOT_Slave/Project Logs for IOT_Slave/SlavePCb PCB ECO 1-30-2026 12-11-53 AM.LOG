@@ -1,0 +1,12 @@
+Removed Pin From Net: NetName=PinRele1 Pin=D2-A
+Removed Pin From Net: NetName=. Pin=D2-C
+Removed Pin From Net: NetName=220V_p Pin=K1-1
+Removed Pin From Net: NetName=. Pin=K1-4
+Removed Pin From Net: NetName=PinRele1 Pin=K1-5
+Removed Member From Class: ClassName=IOT_Slave Member=D2
+Removed Member From Class: ClassName=IOT_Slave Member=K1
+Change Component Designator: OldDesignator=out1 NewDesignator=ut1
+Change Net Name : Old Net Name=. New Net Name=+12
+Added Member To Class: ClassName=IOT_Slave Member=Component K2 Relay
+Added Member To Class: ClassName=IOT_Slave Member=Component K3 Relay
+Added Rule: Name=Schematic Supply Nets_6

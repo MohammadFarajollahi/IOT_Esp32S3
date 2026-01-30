@@ -1,0 +1,7 @@
+Added Pin To Net: NetName=NetMIC_1 Pin=MIC-1
+Added Pin To Net: NetName=NetMIC_1 Pin=U10-11
+Added Net: Name=NetMIC_1
+Added Pin To Net: NetName=NetMIC_2 Pin=MIC-2
+Added Pin To Net: NetName=NetMIC_2 Pin=U10-12
+Added Net: Name=NetMIC_2
+Added Member To Class: ClassName=Main_Iot Member=Component MIC EM6022P

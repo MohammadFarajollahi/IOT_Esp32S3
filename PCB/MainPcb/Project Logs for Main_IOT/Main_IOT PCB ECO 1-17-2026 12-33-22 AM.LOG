@@ -1,0 +1,39 @@
+Added Pin To Net: NetName=out1 Pin=K1-3
+Added Pin To Net: NetName=out1 Pin=T3-8
+Added Net: Name=out1
+Added Pin To Net: NetName=out2 Pin=K2-3
+Added Pin To Net: NetName=out2 Pin=T3-9
+Added Net: Name=out2
+Added Pin To Net: NetName=out3 Pin=K3-3
+Added Pin To Net: NetName=out3 Pin=T3-10
+Added Net: Name=out3
+Added Pin To Net: NetName=out4 Pin=K4-3
+Added Pin To Net: NetName=out4 Pin=T2-1
+Added Net: Name=out4
+Added Pin To Net: NetName=out5 Pin=K5-3
+Added Pin To Net: NetName=out5 Pin=T2-2
+Added Net: Name=out5
+Added Pin To Net: NetName=out6 Pin=K6-3
+Added Pin To Net: NetName=out6 Pin=T2-3
+Added Net: Name=out6
+Added Pin To Net: NetName=out7 Pin=K7-3
+Added Pin To Net: NetName=out7 Pin=T2-4
+Added Net: Name=out7
+Added Pin To Net: NetName=out8 Pin=K8-3
+Added Pin To Net: NetName=out8 Pin=T2-5
+Added Net: Name=out8
+Added Pin To Net: NetName=out9 Pin=K9-3
+Added Pin To Net: NetName=out9 Pin=T2-6
+Added Net: Name=out9
+Added Pin To Net: NetName=out10 Pin=K10-3
+Added Pin To Net: NetName=out10 Pin=T2-7
+Added Net: Name=out10
+Added Pin To Net: NetName=out11 Pin=K11-3
+Added Pin To Net: NetName=out11 Pin=T2-8
+Added Net: Name=out11
+Added Pin To Net: NetName=out12 Pin=K12-3
+Added Net: Name=out12
+Added Pin To Net: NetName=out13 Pin=K13-3
+Added Net: Name=out13
+Added Pin To Net: NetName=out14 Pin=K14-3
+Added Net: Name=out14

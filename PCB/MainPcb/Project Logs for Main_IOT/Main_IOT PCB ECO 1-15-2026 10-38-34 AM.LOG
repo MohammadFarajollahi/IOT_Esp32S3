@@ -1,0 +1,81 @@
+Removed Pin From Net: NetName=+24 Pin=C23-1
+Removed Pin From Net: NetName=+12 Pin=D8-C
+Removed Pin From Net: NetName=+12 Pin=U5-1
+Removed Pin From Net: NetName=GND Pin=U5-2
+Removed Pin From Net: NetName=+5 Pin=U5-3
+Removed Pin From Net: NetName=+24 Pin=U8-1
+Removed Pin From Net: NetName=GND Pin=U8-2
+Removed Pin From Net: NetName=+12 Pin=U8-3
+Removed Member From Class: ClassName=Main_Iot Member=U5
+Removed Member From Class: ClassName=Main_Iot Member=U8
+Added Component: Designator=11(CAPC3413X12N)
+Add component (AddParameter): Name = "Data"; Value = "16-12-2016"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Desc."; Value = "CAP SMD 0805"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Designer"; Value = "Abbas Basereh"; VariantName = "[No Variations]"
+Added Component: Designator=D2(DIOM4325X250N)
+Add component (AddParameter): Name = "Check_prices"; Value = "https://www.snapeda.com/parts/SS14/taiwan/view-part/?ref=eda"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MF"; Value = "Taiwan Semiconductor"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MP"; Value = "SS14"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "SMA-2 Taiwan Semiconductor"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SnapEDA_Link"; Value = "https://www.snapeda.com/parts/SS14/taiwan/view-part/?ref=snap"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=LED_net17(LED_SMD_0805)
+Add component (AddParameter): Name = "Forward Voltage"; Value = "3.2 V"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Part Number"; Value = "150080BS75000"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Peak Wavelength"; Value = "465 nm"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Published Date"; Value = "Jan 2017"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Publisher"; Value = "Ali Hafizi"; VariantName = "[No Variations]"
+Added Component: Designator=R84(RESC2012X65N)
+Add component (AddParameter): Name = "Check_prices"; Value = "https://www.snapeda.com/parts/CRGCQ0805F10K/TE+Connectivity/view-part/?ref=eda"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MF"; Value = "TE Connectivity"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MP"; Value = "CRGCQ0805F10K"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "2012 TE Connectivity"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SnapEDA_Link"; Value = "https://www.snapeda.com/parts/CRGCQ0805F10K/TE+Connectivity/view-part/?ref=snap"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=R85(RESC2012X65N)
+Add component (AddParameter): Name = "Check_prices"; Value = "https://www.snapeda.com/parts/CRGCQ0805F10K/TE+Connectivity/view-part/?ref=eda"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MF"; Value = "TE Connectivity"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MP"; Value = "CRGCQ0805F10K"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "2012 TE Connectivity"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SnapEDA_Link"; Value = "https://www.snapeda.com/parts/CRGCQ0805F10K/TE+Connectivity/view-part/?ref=snap"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=R86(RESC2012X65N)
+Add component (AddParameter): Name = "Check_prices"; Value = "https://www.snapeda.com/parts/CRGCQ0805F10K/TE+Connectivity/view-part/?ref=eda"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MF"; Value = "TE Connectivity"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MP"; Value = "CRGCQ0805F10K"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "2012 TE Connectivity"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SnapEDA_Link"; Value = "https://www.snapeda.com/parts/CRGCQ0805F10K/TE+Connectivity/view-part/?ref=snap"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = ""; VariantName = "[No Variations]"
+Added Pin To Net: NetName=+5 Pin=11-1
+Added Pin To Net: NetName=GND Pin=11-2
+Added Pin To Net: NetName=+5 Pin=C23-1
+Added Pin To Net: NetName=GND Pin=D2-A
+Added Pin To Net: NetName=+24 Pin=D8-C
+Added Pin To Net: NetName=+5 Pin=L3-2
+Added Pin To Net: NetName=GND Pin=LED_net17-1
+Added Pin To Net: NetName=+5 Pin=R84-1
+Added Pin To Net: NetName=+5 Pin=R85-1
+Added Pin To Net: NetName=GND Pin=R86-2
+Added Pin To Net: NetName=+24 Pin=U12-1
+Added Pin To Net: NetName=GND Pin=U12-3
+Added Pin To Net: NetName=GND Pin=U12-3
+Added Pin To Net: NetName=GND Pin=U12-5
+Added Pin To Net: NetName=NetD2_C Pin=D2-C
+Added Pin To Net: NetName=NetD2_C Pin=L3-1
+Added Pin To Net: NetName=NetD2_C Pin=U12-2
+Added Net: Name=NetD2_C
+Added Pin To Net: NetName=NetLED_net17_2 Pin=LED_net17-2
+Added Pin To Net: NetName=NetLED_net17_2 Pin=R85-2
+Added Net: Name=NetLED_net17_2
+Added Pin To Net: NetName=NetR84_2 Pin=R84-2
+Added Pin To Net: NetName=NetR84_2 Pin=R86-1
+Added Pin To Net: NetName=NetR84_2 Pin=U12-4
+Added Net: Name=NetR84_2
+Added Member To Class: ClassName=Main_Iot Member=Component 11 100NL2
+Added Member To Class: ClassName=Main_Iot Member=Component D2 SS14
+Added Member To Class: ClassName=Main_Iot Member=Component L3 4µ7
+Added Member To Class: ClassName=Main_Iot Member=Component LED_net17 RED
+Added Member To Class: ClassName=Main_Iot Member=Component R84 10k
+Added Member To Class: ClassName=Main_Iot Member=Component R85 10k
+Added Member To Class: ClassName=Main_Iot Member=Component R86 10k
+Added Member To Class: ClassName=Main_Iot Member=Component U12 LM2596S

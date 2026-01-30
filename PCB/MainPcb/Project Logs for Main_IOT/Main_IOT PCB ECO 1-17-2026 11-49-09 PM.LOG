@@ -1,0 +1,2 @@
+Removed Pin From Net: NetName=VCC Pin=IDC1-1
+Added Pin To Net: NetName=VCC-3V3D Pin=IDC1-1

@@ -1,0 +1,4 @@
+Removed Pin From Net: NetName=+5_stm Pin=m1-4
+Removed Pin From Net: NetName=+5_stm Pin=Remot1-1
+Added Pin To Net: NetName=+5 Pin=m1-4
+Added Pin To Net: NetName=+5 Pin=Remot1-1

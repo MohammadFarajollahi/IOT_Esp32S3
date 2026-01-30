@@ -1,7 +1,9 @@
 
 void LoadFromEEprom() {
   char msg[1024];
+  prefs.begin("MAP", false);
   String mapStr = prefs.getString("map", "");
+  prefs.end();
   if (mapStr.length() == 0) {
     Serial.println("No MAP found in EEPROM.");
     return;

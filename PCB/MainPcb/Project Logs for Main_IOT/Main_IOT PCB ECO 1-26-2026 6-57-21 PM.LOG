@@ -1,0 +1,15 @@
+Change Component Comment : Designator=R52 Old Comment=10k New Comment=1k
+Change Component Comment : Designator=R57 Old Comment=20r New Comment=100R
+Change Component Comment : Designator=R55 Old Comment=20r New Comment=330R
+Change Component Comment : Designator=R56 Old Comment=20r New Comment=330R
+Change Component Comment : Designator=C29 Old Comment=22p New Comment=100N
+Change Component Comment : Designator=C30 Old Comment=22p New Comment=100N
+Change Component Comment : Designator=C31 Old Comment=22p New Comment=100N
+Change Component Comment : Designator=C2 Old Comment=100n New Comment=22p
+Change Component Comment : Designator=C20 Old Comment=100n New Comment=22p
+Change Component Description : Designator=C1 Old Description=10uF Solid MnO2 Tantalum Electrolytic Capacitor, 25 V dc +/-10%, T495 Series New Description=10uF Solid MnO2 Tantalum Electrolytic Capacitor, 25 V dc +/-10%, T495 Series | KEMET T495B106K025ATE750
+Change Component Description : Designator=C6 Old Description=10uF Solid MnO2 Tantalum Electrolytic Capacitor, 25 V dc +/-10%, T495 Series New Description=10uF Solid MnO2 Tantalum Electrolytic Capacitor, 25 V dc +/-10%, T495 Series | KEMET T495B106K025ATE750
+Change Component Description : Designator=C17 Old Description=10uF Solid MnO2 Tantalum Electrolytic Capacitor, 25 V dc +/-10%, T495 Series New Description=10uF Solid MnO2 Tantalum Electrolytic Capacitor, 25 V dc +/-10%, T495 Series | KEMET T495B106K025ATE750
+Change Component Description : Designator=C19 Old Description=10uF Solid MnO2 Tantalum Electrolytic Capacitor, 25 V dc +/-10%, T495 Series New Description=10uF Solid MnO2 Tantalum Electrolytic Capacitor, 25 V dc +/-10%, T495 Series | KEMET T495B106K025ATE750
+Change Component Description : Designator=C27 Old Description=10uF Solid MnO2 Tantalum Electrolytic Capacitor, 25 V dc +/-10%, T495 Series New Description=10uF Solid MnO2 Tantalum Electrolytic Capacitor, 25 V dc +/-10%, T495 Series | KEMET T495B106K025ATE750
+Change Component Description : Designator=U11 Old Description=Microchip MOSFET Power Driver 6A 4.5 to 18V Non-Inverting 8-Pin PDIP New Description=Microchip MOSFET Power Driver 6A 4.5 to 18V Non-Inverting 8-Pin PDIP | Microchip Technology Inc. TC4420CPA

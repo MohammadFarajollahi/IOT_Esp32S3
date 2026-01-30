@@ -1,7 +1,8 @@
 
 void GetTimeServer() {
 
-  StaticJsonDocument<1024> doc;
+
+  StaticJsonDocument<4096> doc;
   deserializeJson(doc, SiteData);
 
   const char *t = doc["device"]["last_connection_at"];
@@ -28,6 +29,10 @@ void GetTimeServer() {
   Serial.print(jm);
   Serial.print("/");
   Serial.println(jd);
+  
+  hour = h ;
+  minute = mi;
+  second = s;
 }
 
 

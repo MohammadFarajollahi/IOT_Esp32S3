@@ -1,0 +1,3 @@
+Change Component Designator: OldDesignator=Q2 NewDesignator=Qri
+Change Component Designator: OldDesignator=Qri NewDesignator=Q2
+Added Member To Class: ClassName=IOT_Slave Member=Component Qri BC817

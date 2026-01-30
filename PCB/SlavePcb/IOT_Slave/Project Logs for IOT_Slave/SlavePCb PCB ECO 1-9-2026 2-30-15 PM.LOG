@@ -1,0 +1,3 @@
+Change Component Designator: OldDesignator=SSS NewDesignator=IDC?
+Added Member To Class: ClassName=IOT_Slave Member=Component IDC? CONNECTOR_IDC_5X2
+Added Member To Class: ClassName=IOT_Slave Member=Component P? lcd

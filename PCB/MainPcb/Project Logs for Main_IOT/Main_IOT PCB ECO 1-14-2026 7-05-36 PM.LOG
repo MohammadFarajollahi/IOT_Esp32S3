@@ -1,0 +1,7 @@
+Removed Pin From Net: NetName=NetC32_2 Pin=C33-1
+Removed Pin From Net: NetName=NetC33_2 Pin=C33-2
+Removed Pin From Net: NetName=NetC32_2 Pin=R65-1
+Removed Pin From Net: NetName=NetC33_2 Pin=R65-2
+Removed Member From Class: ClassName=Main_Iot Member=C33
+Removed Member From Class: ClassName=Main_Iot Member=R65
+Change Net Name : Old Net Name=NetC33_2 New Net Name=NetC35_1

@@ -1,0 +1,4 @@
+Removed Pin From Net: NetName=+12_stm Pin=U11-1
+Removed Pin From Net: NetName=+12_stm Pin=U11-8
+Added Pin To Net: NetName=12v_rele Pin=U11-1
+Added Pin To Net: NetName=12v_rele Pin=U11-8

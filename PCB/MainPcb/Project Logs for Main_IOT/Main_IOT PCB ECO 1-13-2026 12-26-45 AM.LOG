@@ -1,0 +1,73 @@
+Added Component: Designator=C22(CAPC2012X94N)
+Add component (AddParameter): Name = "Check_prices"; Value = "https://www.snapeda.com/parts/0805YC103J4T2A/AVX/view-part/?ref=eda"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MF"; Value = "AVX"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MP"; Value = "0805YC103J4T2A"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "2012 AVX"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SnapEDA_Link"; Value = "https://www.snapeda.com/parts/0805YC103J4T2A/AVX/view-part/?ref=snap"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=C27(CAPPC3528X210N)
+Add component (AddParameter): Name = "Check_prices"; Value = "https://www.snapeda.com/parts/T495B106K025ATE750/KEMET/view-part/?ref=eda"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MF"; Value = "KEMET"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MP"; Value = "T495B106K025ATE750"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "SMD-2 Kemet"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SnapEDA_Link"; Value = "https://www.snapeda.com/parts/T495B106K025ATE750/KEMET/view-part/?ref=snap"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "100u"; VariantName = "[No Variations]"
+Added Component: Designator=C28(CAPC2012X94N)
+Add component (AddParameter): Name = "Check_prices"; Value = "https://www.snapeda.com/parts/0805YC103J4T2A/AVX/view-part/?ref=eda"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MF"; Value = "AVX"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MP"; Value = "0805YC103J4T2A"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "2012 AVX"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SnapEDA_Link"; Value = "https://www.snapeda.com/parts/0805YC103J4T2A/AVX/view-part/?ref=snap"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=LED_net3(LED_SMD_0805)
+Add component (AddParameter): Name = "Forward Voltage"; Value = "3.2 V"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Part Number"; Value = "150080BS75000"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Peak Wavelength"; Value = "465 nm"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Published Date"; Value = "Jan 2017"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Publisher"; Value = "Ali Hafizi"; VariantName = "[No Variations]"
+Added Component: Designator=R52(RESC2012X65N)
+Add component (AddParameter): Name = "Check_prices"; Value = "https://www.snapeda.com/parts/CRGCQ0805F10K/TE+Connectivity/view-part/?ref=eda"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MF"; Value = "TE Connectivity"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MP"; Value = "CRGCQ0805F10K"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "2012 TE Connectivity"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SnapEDA_Link"; Value = "https://www.snapeda.com/parts/CRGCQ0805F10K/TE+Connectivity/view-part/?ref=snap"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = ""; VariantName = "[No Variations]"
+Added Pin To Net: NetName=GND Pin=ANT1-2
+Added Pin To Net: NetName=GND Pin=ANT1-2
+Added Pin To Net: NetName=GND Pin=C22-1
+Added Pin To Net: NetName=+5_stm Pin=C22-2
+Added Pin To Net: NetName=+5_stm Pin=C27-1
+Added Pin To Net: NetName=GND Pin=C27-2
+Added Pin To Net: NetName=GND Pin=C28-2
+Added Pin To Net: NetName=GND Pin=J1-C5
+Added Pin To Net: NetName=GND Pin=LED_net3-1
+Added Pin To Net: NetName=+5_stm Pin=U10-34
+Added Pin To Net: NetName=+5_stm Pin=U10-35
+Added Pin To Net: NetName=NetANT1_1 Pin=ANT1-1
+Added Pin To Net: NetName=NetANT1_1 Pin=U10-32
+Added Net: Name=NetANT1_1
+Added Pin To Net: NetName=NetLED_net3_2 Pin=LED_net3-2
+Added Pin To Net: NetName=NetLED_net3_2 Pin=R52-2
+Added Net: Name=NetLED_net3_2
+Added Pin To Net: NetName=NetR52_1 Pin=R52-1
+Added Pin To Net: NetName=NetR52_1 Pin=U10-41
+Added Net: Name=NetR52_1
+Added Pin To Net: NetName=SimClk Pin=J1-C3
+Added Pin To Net: NetName=SimClk Pin=U10-16
+Added Net: Name=SimClk
+Added Pin To Net: NetName=SimIo Pin=J1-C7
+Added Pin To Net: NetName=SimIo Pin=U10-15
+Added Net: Name=SimIo
+Added Pin To Net: NetName=Simrst Pin=J1-C2
+Added Pin To Net: NetName=Simrst Pin=U10-17
+Added Net: Name=Simrst
+Added Pin To Net: NetName=SimVcc Pin=C28-1
+Added Pin To Net: NetName=SimVcc Pin=J1-C1
+Added Pin To Net: NetName=SimVcc Pin=U10-18
+Added Net: Name=SimVcc
+Added Member To Class: ClassName=Main_Iot Member=Component ANT1 ANT U.FL
+Added Member To Class: ClassName=Main_Iot Member=Component C22 100n
+Added Member To Class: ClassName=Main_Iot Member=Component C27 100u
+Added Member To Class: ClassName=Main_Iot Member=Component C28 100n
+Added Member To Class: ClassName=Main_Iot Member=Component LED_net3 RED
+Added Member To Class: ClassName=Main_Iot Member=Component R52 10k

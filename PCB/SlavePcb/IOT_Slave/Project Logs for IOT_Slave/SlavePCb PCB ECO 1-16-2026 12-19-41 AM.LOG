@@ -1,0 +1,12 @@
+Removed Member From Class: ClassName=IOT_Slave Member=K7
+Removed Member From Class: ClassName=IOT_Slave Member=K8
+Removed Member From Class: ClassName=IOT_Slave Member=K9
+Removed Member From Class: ClassName=IOT_Slave Member=K10
+Removed Member From Class: ClassName=IOT_Slave Member=K11
+Removed Member From Class: ClassName=IOT_Slave Member=K12
+Added Member To Class: ClassName=IOT_Slave Member=Component K1 Relay
+Added Member To Class: ClassName=IOT_Slave Member=Component K2 Relay
+Added Member To Class: ClassName=IOT_Slave Member=Component K3 Relay
+Added Member To Class: ClassName=IOT_Slave Member=Component K4 Relay
+Added Member To Class: ClassName=IOT_Slave Member=Component K5 Relay
+Added Member To Class: ClassName=IOT_Slave Member=Component K6 Relay

@@ -1,0 +1,5 @@
+Added Component: Designator=p?(USB2.5-2V4)
+Add component (AddParameter): Name = "Adding Date"; Value = "10/26/2010"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Company"; Value = "DASE Co"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Designer"; Value = "Eng. Saeid Jorablo"; VariantName = "[No Variations]"
+Added Member To Class: ClassName=IOT_Slave Member=Component p? USB Connector

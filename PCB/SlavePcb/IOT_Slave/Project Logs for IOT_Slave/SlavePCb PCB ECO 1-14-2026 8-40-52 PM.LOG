@@ -1,0 +1,3 @@
+Added Pin To Net: NetName=VCC Pin=Remot1-1
+Added Pin To Net: NetName=GND Pin=Remot1-2
+Added Member To Class: ClassName=IOT_Slave Member=Component Remot1 Header 7

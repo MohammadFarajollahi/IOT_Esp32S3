@@ -1,0 +1,8 @@
+Added Pin To Net: NetName=PA3 Pin=debug3-1
+Added Pin To Net: NetName=PA2 Pin=debug3-2
+Added Pin To Net: NetName=RX_stm Pin=U1-11
+Added Pin To Net: NetName=RX_stm Pin=U6-69
+Added Net: Name=RX_stm
+Added Pin To Net: NetName=TX_stm Pin=U1-12
+Added Pin To Net: NetName=TX_stm Pin=U6-68
+Added Net: Name=TX_stm

@@ -1,0 +1,10 @@
+Removed Pin From Net: NetName=220V_p Pin=PS1-2
+Added Component: Designator=out1(Test Point)
+Add component (AddParameter): Name = "LatestRevisionDate"; Value = "17-Jul-2002"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "LatestRevisionNote"; Value = "Re-released for DXP Platform."; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Publisher"; Value = "Altium Limited"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=220V_p Pin=out1-1
+Added Pin To Net: NetName=220V_p Pin=out7-1
+Added Pin To Net: NetName=220V_p2 Pin=PS1-2
+Added Net: Name=220V_p2
+Added Member To Class: ClassName=Main_Iot Member=Component out1 Socket

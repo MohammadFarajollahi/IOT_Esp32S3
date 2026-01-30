@@ -1,0 +1,3 @@
+Added Pin To Net: NetName=+24 Pin=c+12v2-1
+Added Pin To Net: NetName=GND Pin=c+12v2-2
+Added Member To Class: ClassName=Main_Iot Member=Component c+12v2 1000uf

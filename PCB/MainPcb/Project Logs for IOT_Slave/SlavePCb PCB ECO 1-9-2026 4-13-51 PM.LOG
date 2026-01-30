@@ -1,0 +1,11 @@
+Added Pin To Net: NetName=sck Pin=U2_1-33
+Added Pin To Net: NetName=miso Pin=U2_1-34
+Added Pin To Net: NetName=mosi Pin=U2_1-35
+Added Pin To Net: NetName=Cs_Lan Pin=R18-2
+Added Pin To Net: NetName=Cs_Lan Pin=U1-29
+Added Pin To Net: NetName=Cs_Lan Pin=U2_1-32
+Added Net: Name=Cs_Lan
+Added Pin To Net: NetName=Lan_Reset Pin=R11-2
+Added Pin To Net: NetName=Lan_Reset Pin=U1-30
+Added Pin To Net: NetName=Lan_Reset Pin=U2_1-37
+Added Net: Name=Lan_Reset

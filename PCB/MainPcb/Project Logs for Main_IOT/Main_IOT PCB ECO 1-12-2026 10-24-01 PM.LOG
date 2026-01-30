@@ -1,0 +1,12 @@
+Removed Pin From Net: NetName=+12_stm Pin=U9-1
+Removed Pin From Net: NetName=GND Pin=U9-2
+Removed Pin From Net: NetName=+5_stm Pin=U9-3
+Removed Member From Class: ClassName=Main_Iot Member=U9
+Added Component: Designator=UP?(LM2576 SMD)
+Add component (AddParameter): Name = "Data"; Value = "16-12-2016"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Designer"; Value = "Abbas Basereh"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Link"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Part.No"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "VALUE"; Value = "LM2576-ADJ"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=GND Pin=UP?-3
+Added Member To Class: ClassName=Main_Iot Member=Component UP? LM2576-ADJ

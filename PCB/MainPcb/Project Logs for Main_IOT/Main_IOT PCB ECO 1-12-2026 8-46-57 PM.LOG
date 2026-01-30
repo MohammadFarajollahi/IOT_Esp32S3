@@ -1,0 +1,43 @@
+Removed Pin From Net: NetName=. Pin=2-2
+Removed Pin From Net: NetName=220V_p Pin=Q1-2
+Removed Pin From Net: NetName=3.3Stm Pin=Q1-3
+Removed Pin From Net: NetName=. Pin=Q1-4
+Removed Member From Class: ClassName=Main_Iot Member=Q1
+Added Component: Designator=C23(Cap electrolitic radial 10x20-5)
+Add component (AddParameter): Name = "Data"; Value = "16-12-2016"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Designer"; Value = "Abbas Basereh"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Link"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Part. No"; Value = "100U/50V"; VariantName = "[No Variations]"
+Added Component: Designator=PS1(CONV_HLK-5M05)
+Add component (AddParameter): Name = "Availability"; Value = "Not in stock"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Check_prices"; Value = "https://www.snapeda.com/parts/HLK-5M05/Hi-link/view-part/?ref=eda"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MF"; Value = "Hi-link"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MP"; Value = "HLK-5M05"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "Package"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Price"; Value = "None"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SnapEDA_Link"; Value = "https://www.snapeda.com/parts/HLK-5M05/Hi-link/view-part/?ref=snap"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=U8(TO-220 AB)
+Add component (AddParameter): Name = "Designer"; Value = "Abbas Basereh"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Link"; Value = "https://www.aliexpress.com/item/"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer"; Value = "STMicroelectronics"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Part. No"; Value = "L7812CV"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=3.3Stm Pin=C23-2
+Added Pin To Net: NetName=3.3Stm Pin=C23-2
+Added Pin To Net: NetName=220V_p Pin=PS1-2
+Added Pin To Net: NetName=3.3Stm Pin=PS1-3
+Added Pin To Net: NetName=3.3Stm Pin=U8-2
+Added Pin To Net: NetName=. Pin=U8-3
+Added Pin To Net: NetName=+24 Pin=2-2
+Added Pin To Net: NetName=+24 Pin=C23-1
+Added Pin To Net: NetName=+24 Pin=PS1-4
+Added Pin To Net: NetName=+24 Pin=U8-1
+Added Net: Name=+24
+Added Pin To Net: NetName=NetPS1_1 Pin=PS1-1
+Added Pin To Net: NetName=NetPS1_1 Pin=T2-1
+Added Net: Name=NetPS1_1
+Added Member To Class: ClassName=Main_Iot Member=Component C23 Cap 10x21
+Added Member To Class: ClassName=Main_Iot Member=Component PS1 HLK-5M05
+Added Member To Class: ClassName=Main_Iot Member=Component U8 L7812CV
+Added Rule: Name=Schematic Supply Nets_4

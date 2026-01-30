@@ -1,0 +1,18 @@
+Change Component Designator: OldDesignator=? NewDesignator=1
+Change Component Designator: OldDesignator=? NewDesignator=2
+Change Component Designator: OldDesignator=? NewDesignator=3
+Change Component Designator: OldDesignator=? NewDesignator=4
+Change Component Designator: OldDesignator=ams? NewDesignator=ams1
+Change Component Designator: OldDesignator=D? NewDesignator=D1
+Change Component Designator: OldDesignator=J? NewDesignator=J1
+Change Component Designator: OldDesignator=P? NewDesignator=P1
+Change Component Designator: OldDesignator=Q? NewDesignator=Q1
+Change Component Designator: OldDesignator=U? NewDesignator=U1
+Change Component Designator: OldDesignator=U? NewDesignator=U2
+Change Net Name : Old Net Name=NetD?_A New Net Name=NetD1_A
+Change Net Name : Old Net Name=NetP?_1 New Net Name=NetP1_1
+Change Net Name : Old Net Name=NetP?_2 New Net Name=NetP1_2
+Added Member To Class: ClassName=IOT_Slave Member=Component 1 1000UA
+Added Member To Class: ClassName=IOT_Slave Member=Component 2 100NL2
+Added Member To Class: ClassName=IOT_Slave Member=Component 3 1000UA
+Added Member To Class: ClassName=IOT_Slave Member=Component U2 CH340G

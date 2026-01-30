@@ -1,0 +1,40 @@
+Added Component: Designator=U7(SO16_N)
+Add component (AddParameter): Name = "Code_JEDEC"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "ComponentLink1Description"; Value = "Datasheet"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "ComponentLink1URL"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "ComponentLink2Description"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "ComponentLink2URL"; Value = "http://www.st.com"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "DatasheetVersion"; Value = "STMicroelectronics GROUP OF COMPANIES"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PackageDescription"; Value = "16-Pin Small Outline Integrated Circuit 1.27 mm Pitch, IPC High Density"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PackageReference"; Value = "SO16_N"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PackageVersion"; Value = "2017-3-2"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Published"; Value = "2017-3-2"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Publisher"; Value = "Abbas Basereh"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Supplier 1"; Value = "Digi-Key"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Supplier 2"; Value = "Mouser"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Supplier Part Number 1"; Value = "ULN2003A"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Supplier Part Number 2"; Value = "ULN2003A"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=in7 Pin=U7-2
+Added Pin To Net: NetName=in6 Pin=U7-3
+Added Pin To Net: NetName=in5 Pin=U7-4
+Added Pin To Net: NetName=in4 Pin=U7-5
+Added Pin To Net: NetName=in3 Pin=U7-6
+Added Pin To Net: NetName=in2 Pin=U7-7
+Added Pin To Net: NetName=3.3Stm Pin=U7-8
+Added Pin To Net: NetName=3.3Stm Pin=U7-9
+Added Pin To Net: NetName=PinRele2 Pin=U7-10
+Added Pin To Net: NetName=PinRele3 Pin=U7-11
+Added Pin To Net: NetName=PinRele4 Pin=U7-12
+Added Pin To Net: NetName=PinRele5 Pin=U7-13
+Added Pin To Net: NetName=PinRele6 Pin=U7-14
+Added Pin To Net: NetName=PinRele7 Pin=U7-15
+Added Pin To Net: NetName=PinRele8 Pin=U7-16
+Added Pin To Net: NetName=in8 Pin=U7-1
+Added Net: Name=in8
+Added Pin To Net: NetName=RX_Uart1 Pin=U6-69
+Added Net: Name=RX_Uart1
+Added Pin To Net: NetName=TX_Uart1 Pin=U6-68
+Added Net: Name=TX_Uart1
+Added Member To Class: ClassName=Main_Iot Member=Component 7 100NL2
+Added Member To Class: ClassName=Main_Iot Member=Component C22 100u
+Added Member To Class: ClassName=Main_Iot Member=Component U7 ULN2003A

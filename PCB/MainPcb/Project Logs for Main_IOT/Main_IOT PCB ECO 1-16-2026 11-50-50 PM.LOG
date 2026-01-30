@@ -1,0 +1,5 @@
+Removed Pin From Net: NetName=N Pin=PS2-1
+Removed Pin From Net: NetName=220V_p Pin=PS2-2
+Added Pin To Net: NetName=220V_p Pin=PS2-1
+Added Pin To Net: NetName=N Pin=PS2-2
+Added Member To Class: ClassName=Main_Iot Member=Component Q4 BC847C

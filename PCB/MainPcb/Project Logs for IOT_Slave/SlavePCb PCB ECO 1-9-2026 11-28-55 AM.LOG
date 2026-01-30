@@ -1,0 +1,33 @@
+Removed Pin From Net: NetName=N Pin=C?-2
+Removed Member From Class: ClassName=IOT_Slave Member=C?
+Change Component Designator: OldDesignator=MOC? NewDesignator=MOC1
+Change Component Designator: OldDesignator=VR? NewDesignator=VR1
+Added Component: Designator=R29(RESC2012X65N)
+Add component (AddParameter): Name = "Check_prices"; Value = "https://www.snapeda.com/parts/CRGCQ0805F10K/TE+Connectivity/view-part/?ref=eda"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MF"; Value = "TE Connectivity"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MP"; Value = "CRGCQ0805F10K"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "2012 TE Connectivity"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SnapEDA_Link"; Value = "https://www.snapeda.com/parts/CRGCQ0805F10K/TE+Connectivity/view-part/?ref=snap"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=R30(RESC2012X65N)
+Add component (AddParameter): Name = "Check_prices"; Value = "https://www.snapeda.com/parts/CRGCQ0805F10K/TE+Connectivity/view-part/?ref=eda"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MF"; Value = "TE Connectivity"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MP"; Value = "CRGCQ0805F10K"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "2012 TE Connectivity"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SnapEDA_Link"; Value = "https://www.snapeda.com/parts/CRGCQ0805F10K/TE+Connectivity/view-part/?ref=snap"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = ""; VariantName = "[No Variations]"
+Added Pin To Net: NetName=N Pin=R30-2
+Change Net Name : Old Net Name=NetMOC?_4 New Net Name=NetMOC1_4
+Added Pin To Net: NetName=NetMOC1_1 Pin=MOC1-1
+Added Pin To Net: NetName=NetMOC1_1 Pin=R29-2
+Added Net: Name=NetMOC1_1
+Added Pin To Net: NetName=NetMOC1_6 Pin=MOC1-6
+Added Pin To Net: NetName=NetMOC1_6 Pin=R30-1
+Added Net: Name=NetMOC1_6
+Added Pin To Net: NetName=Nettri1_1 Pin=tri1-1
+Added Pin To Net: NetName=Nettri1_1 Pin=VR1-1
+Added Net: Name=Nettri1_1
+Added Pin To Net: NetName=triakPulse Pin=R29-1
+Added Net: Name=triakPulse
+Added Member To Class: ClassName=IOT_Slave Member=Component R29 100r
+Added Member To Class: ClassName=IOT_Slave Member=Component R30 330r

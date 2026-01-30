@@ -1,0 +1,2 @@
+Added Pin To Net: NetName=220V_p2 Pin=T1-2
+Added Member To Class: ClassName=Main_Iot Member=Component out2 Socket

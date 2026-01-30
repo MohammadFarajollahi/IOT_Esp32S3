@@ -1,0 +1,6 @@
+Removed Pin From Net: NetName=GND Pin=Qri-2
+Removed Pin From Net: NetName=+5 Pin=Rir-1
+Added Pin To Net: NetName=+5 Pin=LED1-1
+Added Pin To Net: NetName=NetQri_2 Pin=Qri-2
+Added Pin To Net: NetName=NetQri_2 Pin=Rir-1
+Added Net: Name=NetQri_2

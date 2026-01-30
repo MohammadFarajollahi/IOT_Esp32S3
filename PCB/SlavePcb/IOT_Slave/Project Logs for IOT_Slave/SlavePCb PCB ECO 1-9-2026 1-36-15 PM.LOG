@@ -1,0 +1,133 @@
+Added Component: Designator=D2(DIOM4325X250N)
+Add component (AddParameter): Name = "Check_prices"; Value = "https://www.snapeda.com/parts/SS14/taiwan/view-part/?ref=eda"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MF"; Value = "Taiwan Semiconductor"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MP"; Value = "SS14"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "SMA-2 Taiwan Semiconductor"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SnapEDA_Link"; Value = "https://www.snapeda.com/parts/SS14/taiwan/view-part/?ref=snap"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=D3(DIOM4325X250N)
+Add component (AddParameter): Name = "Check_prices"; Value = "https://www.snapeda.com/parts/SS14/taiwan/view-part/?ref=eda"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MF"; Value = "Taiwan Semiconductor"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MP"; Value = "SS14"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "SMA-2 Taiwan Semiconductor"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SnapEDA_Link"; Value = "https://www.snapeda.com/parts/SS14/taiwan/view-part/?ref=snap"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=D4(DIOM4325X250N)
+Add component (AddParameter): Name = "Check_prices"; Value = "https://www.snapeda.com/parts/SS14/taiwan/view-part/?ref=eda"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MF"; Value = "Taiwan Semiconductor"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MP"; Value = "SS14"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "SMA-2 Taiwan Semiconductor"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SnapEDA_Link"; Value = "https://www.snapeda.com/parts/SS14/taiwan/view-part/?ref=snap"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=D5(DIOM4325X250N)
+Add component (AddParameter): Name = "Check_prices"; Value = "https://www.snapeda.com/parts/SS14/taiwan/view-part/?ref=eda"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MF"; Value = "Taiwan Semiconductor"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MP"; Value = "SS14"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "SMA-2 Taiwan Semiconductor"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SnapEDA_Link"; Value = "https://www.snapeda.com/parts/SS14/taiwan/view-part/?ref=snap"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=D6(DIOM4325X250N)
+Add component (AddParameter): Name = "Check_prices"; Value = "https://www.snapeda.com/parts/SS14/taiwan/view-part/?ref=eda"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MF"; Value = "Taiwan Semiconductor"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MP"; Value = "SS14"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "SMA-2 Taiwan Semiconductor"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SnapEDA_Link"; Value = "https://www.snapeda.com/parts/SS14/taiwan/view-part/?ref=snap"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=out1(Test Point)
+Add component (AddParameter): Name = "LatestRevisionDate"; Value = "17-Jul-2002"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "LatestRevisionNote"; Value = "Re-released for DXP Platform."; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Publisher"; Value = "Altium Limited"; VariantName = "[No Variations]"
+Added Component: Designator=out2(Test Point)
+Add component (AddParameter): Name = "LatestRevisionDate"; Value = "17-Jul-2002"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "LatestRevisionNote"; Value = "Re-released for DXP Platform."; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Publisher"; Value = "Altium Limited"; VariantName = "[No Variations]"
+Added Component: Designator=out3(Test Point)
+Add component (AddParameter): Name = "LatestRevisionDate"; Value = "17-Jul-2002"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "LatestRevisionNote"; Value = "Re-released for DXP Platform."; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Publisher"; Value = "Altium Limited"; VariantName = "[No Variations]"
+Added Component: Designator=out4(Test Point)
+Add component (AddParameter): Name = "LatestRevisionDate"; Value = "17-Jul-2002"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "LatestRevisionNote"; Value = "Re-released for DXP Platform."; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Publisher"; Value = "Altium Limited"; VariantName = "[No Variations]"
+Added Component: Designator=out5(Test Point)
+Add component (AddParameter): Name = "LatestRevisionDate"; Value = "17-Jul-2002"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "LatestRevisionNote"; Value = "Re-released for DXP Platform."; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Publisher"; Value = "Altium Limited"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=+5 Pin=D2-C
+Added Pin To Net: NetName=+5 Pin=D3-C
+Added Pin To Net: NetName=+5 Pin=D4-C
+Added Pin To Net: NetName=+5 Pin=D5-C
+Added Pin To Net: NetName=+5 Pin=D6-C
+Added Pin To Net: NetName=+5 Pin=K1-4
+Added Pin To Net: NetName=+5 Pin=K2-4
+Added Pin To Net: NetName=+5 Pin=K3-4
+Added Pin To Net: NetName=+5 Pin=K4-4
+Added Pin To Net: NetName=+5 Pin=K5-4
+Added Pin To Net: NetName=GND Pin=U3-8
+Added Pin To Net: NetName=GND Pin=U3-9
+Added Pin To Net: NetName=220V_p Pin=K1-1
+Added Pin To Net: NetName=220V_p Pin=K2-1
+Added Pin To Net: NetName=220V_p Pin=K3-1
+Added Pin To Net: NetName=220V_p Pin=K4-1
+Added Pin To Net: NetName=220V_p Pin=K5-1
+Added Net: Name=220V_p
+Added Pin To Net: NetName=in1 Pin=U1-17
+Added Pin To Net: NetName=in1 Pin=U3-1
+Added Net: Name=in1
+Added Pin To Net: NetName=in2 Pin=U1-18
+Added Pin To Net: NetName=in2 Pin=U3-2
+Added Net: Name=in2
+Added Pin To Net: NetName=in3 Pin=U1-19
+Added Pin To Net: NetName=in3 Pin=U3-3
+Added Net: Name=in3
+Added Pin To Net: NetName=in4 Pin=U1-20
+Added Pin To Net: NetName=in4 Pin=U3-4
+Added Net: Name=in4
+Added Pin To Net: NetName=in5 Pin=U1-21
+Added Pin To Net: NetName=in5 Pin=U3-5
+Added Net: Name=in5
+Added Pin To Net: NetName=NetK1_3 Pin=K1-3
+Added Pin To Net: NetName=NetK1_3 Pin=out1-1
+Added Net: Name=NetK1_3
+Added Pin To Net: NetName=NetK2_3 Pin=K2-3
+Added Pin To Net: NetName=NetK2_3 Pin=out2-1
+Added Net: Name=NetK2_3
+Added Pin To Net: NetName=NetK3_3 Pin=K3-3
+Added Pin To Net: NetName=NetK3_3 Pin=out3-1
+Added Net: Name=NetK3_3
+Added Pin To Net: NetName=NetK4_3 Pin=K4-3
+Added Pin To Net: NetName=NetK4_3 Pin=out4-1
+Added Net: Name=NetK4_3
+Added Pin To Net: NetName=NetK5_3 Pin=K5-3
+Added Pin To Net: NetName=NetK5_3 Pin=out5-1
+Added Net: Name=NetK5_3
+Added Pin To Net: NetName=PinRele1 Pin=D2-A
+Added Pin To Net: NetName=PinRele1 Pin=K1-5
+Added Pin To Net: NetName=PinRele1 Pin=U3-16
+Added Net: Name=PinRele1
+Added Pin To Net: NetName=PinRele2 Pin=D3-A
+Added Pin To Net: NetName=PinRele2 Pin=K2-5
+Added Pin To Net: NetName=PinRele2 Pin=U3-15
+Added Net: Name=PinRele2
+Added Pin To Net: NetName=PinRele3 Pin=D4-A
+Added Pin To Net: NetName=PinRele3 Pin=K3-5
+Added Pin To Net: NetName=PinRele3 Pin=U3-14
+Added Net: Name=PinRele3
+Added Pin To Net: NetName=PinRele4 Pin=D5-A
+Added Pin To Net: NetName=PinRele4 Pin=K4-5
+Added Pin To Net: NetName=PinRele4 Pin=U3-13
+Added Net: Name=PinRele4
+Added Pin To Net: NetName=PinRele5 Pin=D6-A
+Added Pin To Net: NetName=PinRele5 Pin=K5-5
+Added Pin To Net: NetName=PinRele5 Pin=U3-12
+Added Net: Name=PinRele5
+Added Member To Class: ClassName=IOT_Slave Member=Component D2 SS14
+Added Member To Class: ClassName=IOT_Slave Member=Component D3 SS14
+Added Member To Class: ClassName=IOT_Slave Member=Component D4 SS14
+Added Member To Class: ClassName=IOT_Slave Member=Component D5 SS14
+Added Member To Class: ClassName=IOT_Slave Member=Component D6 SS14
+Added Member To Class: ClassName=IOT_Slave Member=Component out1 Socket
+Added Member To Class: ClassName=IOT_Slave Member=Component out2 Socket
+Added Member To Class: ClassName=IOT_Slave Member=Component out3 Socket
+Added Member To Class: ClassName=IOT_Slave Member=Component out4 Socket
+Added Member To Class: ClassName=IOT_Slave Member=Component out5 Socket

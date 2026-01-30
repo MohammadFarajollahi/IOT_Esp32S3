@@ -1,0 +1,13 @@
+Removed Pin From Net: NetName=3.3Stm Pin=C2-1
+Removed Pin From Net: NetName=GND Pin=C2-2
+Removed Member From Class: ClassName=Main_Iot Member=C2
+Added Component: Designator=c+1(Cap electrolitic radial 8x12-3.5)
+Add component (AddParameter): Name = "Data"; Value = "16-12-2016"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Designer"; Value = "Abbas Basereh"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Link"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Part. No"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "VALUE"; Value = "1uF"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=3.3Stm Pin=c+1-1
+Added Pin To Net: NetName=GND Pin=c+1-2
+Added Member To Class: ClassName=Main_Iot Member=Component c+1 1000uf

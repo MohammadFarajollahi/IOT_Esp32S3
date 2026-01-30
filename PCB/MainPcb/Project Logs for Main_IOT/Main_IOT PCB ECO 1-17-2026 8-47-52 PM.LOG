@@ -1,0 +1,10 @@
+Removed Pin From Net: NetName=NetQ5_1 Pin=Q5-1
+Removed Pin From Net: NetName=GND Pin=Q5-3
+Removed Member From Class: ClassName=Main_Iot Member=Q5
+Add component: Footprint Not Found TO254P1067X483X3124-3P
+Add Pin To Net: Unknown Pin: Pin Q?-1
+Add Pin To Net: Unknown Pin: Pin Q?-3
+Change Net Name : Old Net Name=NetQ5_1 New Net Name=NetQ?_1
+Added Pin To Net: NetName=NetQ?_2 Pin=T5-1
+Added Net: Name=NetQ?_2
+Add Class Member: Failed to add class member : Component Q? IRF3205

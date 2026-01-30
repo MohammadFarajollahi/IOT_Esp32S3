@@ -1,0 +1,11 @@
+Change Component Comment : Designator=R29 Old Comment=20r New Comment=47R
+Change Component Comment : Designator=R36 Old Comment=20r New Comment=47R
+Change Component Comment : Designator=R30 Old Comment=120r New Comment=1K
+Change component parameters: Designator = "R36" ("R36"); Footprint = "RESC2012X65N"; UniqueID = "\JMIMPYFW" ("\JMIMPYFW")
+Change component parameters (AddParameter): Name = "Check_prices"; Value = "https://www.snapeda.com/parts/CRGCQ0805F10K/TE+Connectivity/view-part/?ref=eda"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Comment_1"; Value = "47R"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "MF"; Value = "TE Connectivity"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "MP"; Value = "CRGCQ0805F10K"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Package"; Value = "2012 TE Connectivity"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "SnapEDA_Link"; Value = "https://www.snapeda.com/parts/CRGCQ0805F10K/TE+Connectivity/view-part/?ref=snap"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "20r"; VariantName = "[No Variations]"

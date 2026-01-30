@@ -1,0 +1,30 @@
+Change Component Designator: OldDesignator=? NewDesignator=4
+Change Component Designator: OldDesignator=? NewDesignator=5
+Change Component Designator: OldDesignator=? NewDesignator=6
+Change Component Designator: OldDesignator=? NewDesignator=7
+Change Component Designator: OldDesignator=? NewDesignator=8
+Change Component Designator: OldDesignator=ams? NewDesignator=ams3
+Change Component Designator: OldDesignator=C? NewDesignator=C2
+Change Component Designator: OldDesignator=C? NewDesignator=C20
+Change Component Designator: OldDesignator=C? NewDesignator=C21
+Change Component Designator: OldDesignator=C? NewDesignator=C22
+Change Component Designator: OldDesignator=R? NewDesignator=R39
+Change Net Name : Old Net Name=Net?_2 New Net Name=Net7_2
+Added Pin To Net: NetName=Net4_2 Pin=4-2
+Added Pin To Net: NetName=Net4_2 Pin=5-2
+Added Pin To Net: NetName=Net4_2 Pin=ams3-2
+Added Pin To Net: NetName=Net4_2 Pin=C2-1
+Added Net: Name=Net4_2
+Added Pin To Net: NetName=Net6_2 Pin=6-2
+Added Pin To Net: NetName=Net6_2 Pin=U6-49
+Added Net: Name=Net6_2
+Added Pin To Net: NetName=Net8_2 Pin=8-2
+Added Pin To Net: NetName=Net8_2 Pin=U6-73
+Added Net: Name=Net8_2
+Added Member To Class: ClassName=Main_Iot Member=Component 4 100NL2
+Added Member To Class: ClassName=Main_Iot Member=Component 5 100NL2
+Added Member To Class: ClassName=Main_Iot Member=Component 6 100NL2
+Added Member To Class: ClassName=Main_Iot Member=Component 8 100NL2
+Added Member To Class: ClassName=Main_Iot Member=Component C2 100u
+Added Member To Class: ClassName=Main_Iot Member=Component C20 100u
+Added Member To Class: ClassName=Main_Iot Member=Component C21 22n

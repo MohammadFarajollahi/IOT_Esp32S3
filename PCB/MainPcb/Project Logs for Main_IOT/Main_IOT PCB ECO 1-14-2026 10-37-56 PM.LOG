@@ -1,0 +1,18 @@
+Added Component: Designator=R65(RESC2012X65N)
+Add component (AddParameter): Name = "Check_prices"; Value = "https://www.snapeda.com/parts/CRGCQ0805F10K/TE+Connectivity/view-part/?ref=eda"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MF"; Value = "TE Connectivity"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MP"; Value = "CRGCQ0805F10K"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "2012 TE Connectivity"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SnapEDA_Link"; Value = "https://www.snapeda.com/parts/CRGCQ0805F10K/TE+Connectivity/view-part/?ref=snap"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = ""; VariantName = "[No Variations]"
+Added Pin To Net: NetName=GND Pin=m1-1
+Added Pin To Net: NetName=+5_stm Pin=m1-4
+Added Pin To Net: NetName=Netm1_2 Pin=m1-2
+Added Pin To Net: NetName=Netm1_2 Pin=m1-3
+Added Pin To Net: NetName=Netm1_2 Pin=R65-1
+Added Net: Name=Netm1_2
+Added Pin To Net: NetName=pb3 Pin=R65-2
+Added Pin To Net: NetName=pb3 Pin=U6-89
+Added Net: Name=pb3
+Added Member To Class: ClassName=Main_Iot Member=Component m1 ASK,433MHZ
+Added Member To Class: ClassName=Main_Iot Member=Component R65 1k

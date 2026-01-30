@@ -1,0 +1,4 @@
+Removed Pin From Net: NetName=pe9 Pin=R53-2
+Added Pin To Net: NetName=pwm_Mosfet Pin=R53-2
+Added Pin To Net: NetName=pwm_Mosfet Pin=U6-54
+Added Net: Name=pwm_Mosfet

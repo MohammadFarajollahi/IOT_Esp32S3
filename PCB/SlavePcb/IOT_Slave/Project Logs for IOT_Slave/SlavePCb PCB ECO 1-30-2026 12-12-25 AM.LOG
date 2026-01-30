@@ -1,0 +1,4 @@
+Removed Pin From Net: NetName=+12 Pin=D8-C
+Removed Pin From Net: NetName=GND Pin=T1-1
+Removed Member From Class: ClassName=IOT_Slave Member=D8
+Removed Member From Class: ClassName=IOT_Slave Member=T1

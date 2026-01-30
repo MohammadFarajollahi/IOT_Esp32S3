@@ -1,0 +1,4 @@
+Change Component Designator: OldDesignator=T? NewDesignator=T2
+Add component: Footprint Not Found HLK10M24
+Added Member To Class: ClassName=Main_Iot Member=Component D1 SS14
+Add Class Member: Failed to add class member : Component PS1 HLK-10M24

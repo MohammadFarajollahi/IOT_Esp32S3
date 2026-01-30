@@ -1,0 +1,8 @@
+Added Component: Designator=T4(KF301 2PIN)
+Add component (AddParameter): Name = "Designer"; Value = "Abbas Basereh"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Link"; Value = "https://www.aliexpress.com/item/"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Part. No"; Value = "KF301 2P"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=+24 Pin=T4-1
+Added Pin To Net: NetName=GND Pin=T4-2
+Added Member To Class: ClassName=Main_Iot Member=Component T4 KF301_Terminal

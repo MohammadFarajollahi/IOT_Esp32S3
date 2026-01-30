@@ -1,0 +1,15 @@
+Add component: Footprint Not Found RESC3116X65N
+Add component: Footprint Not Found RESC3116X65N
+Add component: Footprint Not Found RESC3116X65N
+Add Pin To Net: Unknown Pin: Pin R?-1
+Add Pin To Net: Unknown Pin: Pin R?-1
+Add Pin To Net: Unknown Pin: Pin R?-1
+Add Pin To Net: Unknown Pin: Pin R?-2
+Added Pin To Net: NetName=N Pin=tri1-2
+Added Pin To Net: NetName=NetMOC?_4 Pin=MOC?-4
+Added Pin To Net: NetName=NetMOC?_4 Pin=tri1-3
+Added Net: Name=NetMOC?_4
+Add Class Member: Failed to add class member : Component R? 100r
+Add Class Member: Failed to add class member : Component R? 330r
+Add Class Member: Failed to add class member : Component R? RC1206JR-0713RL
+Added Member To Class: ClassName=IOT_Slave Member=Component tri1 BTA41

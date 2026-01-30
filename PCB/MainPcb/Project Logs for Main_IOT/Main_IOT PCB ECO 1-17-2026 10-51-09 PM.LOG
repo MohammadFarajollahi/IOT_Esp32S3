@@ -1,0 +1,72 @@
+Removed Pin From Net: NetName=PE2 Pin=R58-2
+Removed Pin From Net: NetName=PE3 Pin=R59-2
+Removed Pin From Net: NetName=PE4 Pin=R60-2
+Removed Pin From Net: NetName=PE5 Pin=R61-2
+Removed Pin From Net: NetName=3.3Stm Pin=Remot1-1
+Removed Pin From Net: NetName=PE2 Pin=Remot1-3
+Removed Pin From Net: NetName=PE3 Pin=Remot1-4
+Removed Pin From Net: NetName=PE4 Pin=Remot1-5
+Removed Pin From Net: NetName=PE5 Pin=Remot1-6
+Added Component: Designator=R89(RESC2012X65N)
+Add component (AddParameter): Name = "Check_prices"; Value = "https://www.snapeda.com/parts/CRGCQ0805F10K/TE+Connectivity/view-part/?ref=eda"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MF"; Value = "TE Connectivity"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MP"; Value = "CRGCQ0805F10K"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "2012 TE Connectivity"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SnapEDA_Link"; Value = "https://www.snapeda.com/parts/CRGCQ0805F10K/TE+Connectivity/view-part/?ref=snap"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=R90(RESC2012X65N)
+Add component (AddParameter): Name = "Check_prices"; Value = "https://www.snapeda.com/parts/CRGCQ0805F10K/TE+Connectivity/view-part/?ref=eda"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MF"; Value = "TE Connectivity"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MP"; Value = "CRGCQ0805F10K"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "2012 TE Connectivity"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SnapEDA_Link"; Value = "https://www.snapeda.com/parts/CRGCQ0805F10K/TE+Connectivity/view-part/?ref=snap"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=R91(RESC2012X65N)
+Add component (AddParameter): Name = "Check_prices"; Value = "https://www.snapeda.com/parts/CRGCQ0805F10K/TE+Connectivity/view-part/?ref=eda"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MF"; Value = "TE Connectivity"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MP"; Value = "CRGCQ0805F10K"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "2012 TE Connectivity"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SnapEDA_Link"; Value = "https://www.snapeda.com/parts/CRGCQ0805F10K/TE+Connectivity/view-part/?ref=snap"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=R92(RESC2012X65N)
+Add component (AddParameter): Name = "Check_prices"; Value = "https://www.snapeda.com/parts/CRGCQ0805F10K/TE+Connectivity/view-part/?ref=eda"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MF"; Value = "TE Connectivity"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MP"; Value = "CRGCQ0805F10K"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "2012 TE Connectivity"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SnapEDA_Link"; Value = "https://www.snapeda.com/parts/CRGCQ0805F10K/TE+Connectivity/view-part/?ref=snap"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = ""; VariantName = "[No Variations]"
+Added Pin To Net: NetName=+5_stm Pin=Remot1-1
+Added Pin To Net: NetName=NetLabel9 Pin=U1-8
+Added Net: Name=NetLabel9
+Added Pin To Net: NetName=NetR89_2 Pin=R89-2
+Added Pin To Net: NetName=NetR89_2 Pin=Remot1-3
+Added Net: Name=NetR89_2
+Added Pin To Net: NetName=NetR90_2 Pin=R90-2
+Added Pin To Net: NetName=NetR90_2 Pin=Remot1-4
+Added Net: Name=NetR90_2
+Added Pin To Net: NetName=NetR91_2 Pin=R91-2
+Added Pin To Net: NetName=NetR91_2 Pin=Remot1-5
+Added Net: Name=NetR91_2
+Added Pin To Net: NetName=NetR92_2 Pin=R92-2
+Added Pin To Net: NetName=NetR92_2 Pin=Remot1-6
+Added Net: Name=NetR92_2
+Added Pin To Net: NetName=Rem1 Pin=R58-2
+Added Pin To Net: NetName=Rem1 Pin=R89-1
+Added Pin To Net: NetName=Rem1 Pin=U1-9
+Added Net: Name=Rem1
+Added Pin To Net: NetName=Rem2 Pin=R59-2
+Added Pin To Net: NetName=Rem2 Pin=R90-1
+Added Pin To Net: NetName=Rem2 Pin=U1-10
+Added Net: Name=Rem2
+Added Pin To Net: NetName=Rem3 Pin=R60-2
+Added Pin To Net: NetName=Rem3 Pin=R91-1
+Added Pin To Net: NetName=Rem3 Pin=U1-11
+Added Net: Name=Rem3
+Added Pin To Net: NetName=Rem4 Pin=R61-2
+Added Pin To Net: NetName=Rem4 Pin=R92-1
+Added Pin To Net: NetName=Rem4 Pin=U1-12
+Added Net: Name=Rem4
+Added Member To Class: ClassName=Main_Iot Member=Component R89 1k
+Added Member To Class: ClassName=Main_Iot Member=Component R90 1k
+Added Member To Class: ClassName=Main_Iot Member=Component R91 1k
+Added Member To Class: ClassName=Main_Iot Member=Component R92 1k

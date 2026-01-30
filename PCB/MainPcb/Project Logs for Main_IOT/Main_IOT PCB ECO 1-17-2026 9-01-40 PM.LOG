@@ -1,0 +1,23 @@
+Added Component: Designator=LED_net19(LED_SMD_0805)
+Add component (AddParameter): Name = "Forward Voltage"; Value = "3.2 V"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Part Number"; Value = "150080BS75000"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Peak Wavelength"; Value = "465 nm"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Published Date"; Value = "Jan 2017"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Publisher"; Value = "Ali Hafizi"; VariantName = "[No Variations]"
+Added Component: Designator=R88(RESC2012X65N)
+Add component (AddParameter): Name = "Check_prices"; Value = "https://www.snapeda.com/parts/CRGCQ0805F10K/TE+Connectivity/view-part/?ref=eda"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MF"; Value = "TE Connectivity"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MP"; Value = "CRGCQ0805F10K"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "2012 TE Connectivity"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SnapEDA_Link"; Value = "https://www.snapeda.com/parts/CRGCQ0805F10K/TE+Connectivity/view-part/?ref=snap"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = ""; VariantName = "[No Variations]"
+Added Pin To Net: NetName=+12_stm Pin=R88-1
+Added Pin To Net: NetName=NetLED_net19_1 Pin=LED_net19-1
+Added Pin To Net: NetName=NetLED_net19_1 Pin=Mosfetirf3205-2
+Added Pin To Net: NetName=NetLED_net19_1 Pin=T5-2
+Added Net: Name=NetLED_net19_1
+Added Pin To Net: NetName=NetLED_net19_2 Pin=LED_net19-2
+Added Pin To Net: NetName=NetLED_net19_2 Pin=R88-2
+Added Net: Name=NetLED_net19_2
+Added Member To Class: ClassName=Main_Iot Member=Component LED_net19 RED
+Added Member To Class: ClassName=Main_Iot Member=Component R88 10k

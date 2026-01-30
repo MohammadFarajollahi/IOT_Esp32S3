@@ -1,0 +1,7 @@
+Added Pin To Net: NetName=NetQ?_1 Pin=Mosfetirf3205-1
+Added Pin To Net: NetName=GND Pin=Mosfetirf3205-3
+Change Net Name : Old Net Name=NetQ?_1 New Net Name=NetMosfetirf3205_1
+Added Pin To Net: NetName=NetMosfetirf3205_2 Pin=Mosfetirf3205-2
+Added Pin To Net: NetName=NetMosfetirf3205_2 Pin=T5-1
+Added Net: Name=NetMosfetirf3205_2
+Added Member To Class: ClassName=Main_Iot Member=Component Mosfetirf3205 IRF3205

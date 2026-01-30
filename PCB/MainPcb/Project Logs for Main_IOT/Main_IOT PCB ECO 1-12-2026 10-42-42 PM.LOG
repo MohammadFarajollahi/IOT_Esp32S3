@@ -1,0 +1,10 @@
+Added Component: Designator=C20(Cap electrolitic radial 10x20-5)
+Add component (AddParameter): Name = "Data"; Value = "16-12-2016"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Designer"; Value = "Abbas Basereh"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Link"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Part. No"; Value = "100U/50V"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=+12_stm Pin=C20-1
+Added Pin To Net: NetName=GND Pin=C20-2
+Added Pin To Net: NetName=GND Pin=C20-2
+Added Member To Class: ClassName=Main_Iot Member=Component C20 Cap 10x21

@@ -1,0 +1,4 @@
+Change Component Designator: OldDesignator=SS NewDesignator=D2
+Add component: Footprint Not Found SOIC-8
+Added Member To Class: ClassName=IOT_Slave Member=Component P3 Header 3
+Add Class Member: Failed to add class member : Component U? MAX485

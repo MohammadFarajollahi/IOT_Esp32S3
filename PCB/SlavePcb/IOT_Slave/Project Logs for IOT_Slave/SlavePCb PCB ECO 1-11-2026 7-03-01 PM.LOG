@@ -1,0 +1,2 @@
+Removed Pin From Net: NetName=Gpio42 Pin=R38-1
+Added Pin To Net: NetName=Gpio41 Pin=R38-1

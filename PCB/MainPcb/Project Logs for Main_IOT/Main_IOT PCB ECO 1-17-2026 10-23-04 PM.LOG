@@ -1,0 +1,8 @@
+Removed Pin From Net: NetName=RE Pin=max1-2
+Removed Pin From Net: NetName=RE Pin=max1-3
+Removed Pin From Net: NetName=PA4 Pin=max2-2
+Removed Pin From Net: NetName=PA4 Pin=max2-3
+Added Pin To Net: NetName=Gpio42 Pin=max1-2
+Added Pin To Net: NetName=Gpio42 Pin=max1-3
+Added Pin To Net: NetName=RE Pin=max2-2
+Added Pin To Net: NetName=RE Pin=max2-3

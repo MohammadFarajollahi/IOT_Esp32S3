@@ -1,0 +1,6 @@
+Removed Pin From Net: NetName=pb3 Pin=R65-2
+Removed Pin From Net: NetName=pb3 Pin=R70-1
+Added Pin To Net: NetName=Remot Pin=R65-2
+Added Pin To Net: NetName=Remot Pin=R70-1
+Added Pin To Net: NetName=Remot Pin=U6-95
+Added Net: Name=Remot

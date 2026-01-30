@@ -1,0 +1,66 @@
+Added Component: Designator=debug2(HDR1X3)
+Add component (AddParameter): Name = "LatestRevisionDate"; Value = "17-Jul-2002"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "LatestRevisionNote"; Value = "Re-released for DXP Platform."; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Publisher"; Value = "Altium Limited"; VariantName = "[No Variations]"
+Added Component: Designator=R45(RESC2012X65N)
+Add component (AddParameter): Name = "Check_prices"; Value = "https://www.snapeda.com/parts/CRGCQ0805F10K/TE+Connectivity/view-part/?ref=eda"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Comment_1"; Value = "20r"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MF"; Value = "TE Connectivity"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MP"; Value = "CRGCQ0805F10K"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "2012 TE Connectivity"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SnapEDA_Link"; Value = "https://www.snapeda.com/parts/CRGCQ0805F10K/TE+Connectivity/view-part/?ref=snap"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "20r"; VariantName = "[No Variations]"
+Added Component: Designator=R46(RESC2012X65N)
+Add component (AddParameter): Name = "Check_prices"; Value = "https://www.snapeda.com/parts/CRGCQ0805F10K/TE+Connectivity/view-part/?ref=eda"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Comment_1"; Value = "120r"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MF"; Value = "TE Connectivity"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MP"; Value = "CRGCQ0805F10K"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "2012 TE Connectivity"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SnapEDA_Link"; Value = "https://www.snapeda.com/parts/CRGCQ0805F10K/TE+Connectivity/view-part/?ref=snap"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "120r"; VariantName = "[No Variations]"
+Added Component: Designator=R47(RESC2012X65N)
+Add component (AddParameter): Name = "Check_prices"; Value = "https://www.snapeda.com/parts/CRGCQ0805F10K/TE+Connectivity/view-part/?ref=eda"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Comment_1"; Value = "1k"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MF"; Value = "TE Connectivity"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MP"; Value = "CRGCQ0805F10K"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "2012 TE Connectivity"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SnapEDA_Link"; Value = "https://www.snapeda.com/parts/CRGCQ0805F10K/TE+Connectivity/view-part/?ref=snap"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "1k"; VariantName = "[No Variations]"
+Added Component: Designator=R48(RESC2012X65N)
+Add component (AddParameter): Name = "Check_prices"; Value = "https://www.snapeda.com/parts/CRGCQ0805F10K/TE+Connectivity/view-part/?ref=eda"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Comment_1"; Value = "20r"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MF"; Value = "TE Connectivity"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MP"; Value = "CRGCQ0805F10K"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "2012 TE Connectivity"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SnapEDA_Link"; Value = "https://www.snapeda.com/parts/CRGCQ0805F10K/TE+Connectivity/view-part/?ref=snap"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "20r"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=GND Pin=debug2-1
+Added Pin To Net: NetName=Gpio42 Pin=max2-2
+Added Pin To Net: NetName=Gpio42 Pin=max2-3
+Added Pin To Net: NetName=Gpio1 Pin=max2-4
+Added Pin To Net: NetName=GND Pin=max2-5
+Added Pin To Net: NetName=+5 Pin=max2-8
+Added Pin To Net: NetName=gpio2 Pin=R47-1
+Added Pin To Net: NetName=Netdebug2_2 Pin=debug2-2
+Added Pin To Net: NetName=Netdebug2_2 Pin=R45-2
+Added Pin To Net: NetName=Netdebug2_2 Pin=R46-2
+Added Net: Name=Netdebug2_2
+Added Pin To Net: NetName=Netdebug2_3 Pin=debug2-3
+Added Pin To Net: NetName=Netdebug2_3 Pin=R46-1
+Added Pin To Net: NetName=Netdebug2_3 Pin=R48-2
+Added Net: Name=Netdebug2_3
+Added Pin To Net: NetName=Netmax2_1 Pin=max2-1
+Added Pin To Net: NetName=Netmax2_1 Pin=R47-2
+Added Net: Name=Netmax2_1
+Added Pin To Net: NetName=Netmax2_6 Pin=max2-6
+Added Pin To Net: NetName=Netmax2_6 Pin=R45-1
+Added Net: Name=Netmax2_6
+Added Pin To Net: NetName=Netmax2_7 Pin=max2-7
+Added Pin To Net: NetName=Netmax2_7 Pin=R48-1
+Added Net: Name=Netmax2_7
+Added Member To Class: ClassName=Main_Iot Member=Component debug2
+Added Member To Class: ClassName=Main_Iot Member=Component max2 ADM485
+Added Member To Class: ClassName=Main_Iot Member=Component R45 20r
+Added Member To Class: ClassName=Main_Iot Member=Component R46 120r
+Added Member To Class: ClassName=Main_Iot Member=Component R47 1k
+Added Member To Class: ClassName=Main_Iot Member=Component R48 20r

@@ -1,0 +1,13 @@
+Removed Pin From Net: NetName=VCC Pin=?-1
+Removed Pin From Net: NetName=GND Pin=?-2
+Removed Pin From Net: NetName=VCC Pin=IDC?-1
+Removed Pin From Net: NetName=GND Pin=IDC?-2
+Removed Pin From Net: NetName=VCC Pin=P?-1
+Removed Pin From Net: NetName=GND Pin=P?-2
+Removed Pin From Net: NetName=mosi Pin=P?-3
+Removed Pin From Net: NetName=miso Pin=P?-4
+Removed Pin From Net: NetName=sck Pin=P?-5
+Removed Pin From Net: NetName=cs_lcd Pin=P?-7
+Removed Member From Class: ClassName=IOT_Slave Member=?
+Removed Member From Class: ClassName=IOT_Slave Member=IDC?
+Change Net Name : Old Net Name=pc4 New Net Name=cs_touch

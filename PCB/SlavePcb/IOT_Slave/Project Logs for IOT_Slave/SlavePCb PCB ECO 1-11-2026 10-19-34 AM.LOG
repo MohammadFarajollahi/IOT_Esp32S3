@@ -1,0 +1,6 @@
+Added Pin To Net: NetName=gpio2 Pin=U1-38
+Added Pin To Net: NetName=Gpio1 Pin=U1-39
+Added Pin To Net: NetName=Gpio42 Pin=max1-2
+Added Pin To Net: NetName=Gpio42 Pin=max1-3
+Added Pin To Net: NetName=Gpio42 Pin=U1-35
+Added Net: Name=Gpio42

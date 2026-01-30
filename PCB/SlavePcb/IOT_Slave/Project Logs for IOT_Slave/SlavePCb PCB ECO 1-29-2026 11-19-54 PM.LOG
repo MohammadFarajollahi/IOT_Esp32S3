@@ -1,0 +1,11 @@
+Removed Pin From Net: NetName=Netn_1 Pin=Q1-1
+Removed Pin From Net: NetName=220V_p Pin=Q1-2
+Removed Pin From Net: NetName=GND Pin=Q1-3
+Removed Pin From Net: NetName=. Pin=Q1-4
+Removed Member From Class: ClassName=IOT_Slave Member=Q1
+Add component: Footprint Not Found HLK5M05
+Add Pin To Net: Unknown Pin: Pin ?????-1
+Add Pin To Net: Unknown Pin: Pin ?????-2
+Add Pin To Net: Unknown Pin: Pin ?????-3
+Add Pin To Net: Unknown Pin: Pin ?????-4
+Add Class Member: Failed to add class member : Component ????? HLK-5M05

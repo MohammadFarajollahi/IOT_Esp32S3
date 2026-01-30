@@ -1,0 +1,8 @@
+Added Pin To Net: NetName=Mic_N Pin=C2-2
+Added Pin To Net: NetName=Mic_N Pin=MIC-1
+Added Pin To Net: NetName=Mic_N Pin=U10-10
+Added Net: Name=Mic_N
+Added Pin To Net: NetName=MicP Pin=C20-1
+Added Pin To Net: NetName=MicP Pin=MIC-2
+Added Pin To Net: NetName=MicP Pin=U10-9
+Added Net: Name=MicP

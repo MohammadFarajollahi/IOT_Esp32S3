@@ -1,0 +1,4 @@
+Removed Pin From Net: NetName=220V_p2 Pin=PS1-2
+Removed Pin From Net: NetName=220V_p Pin=T2-9
+Added Pin To Net: NetName=220V_p Pin=PS1-2
+Added Pin To Net: NetName=220V_p2 Pin=T2-9

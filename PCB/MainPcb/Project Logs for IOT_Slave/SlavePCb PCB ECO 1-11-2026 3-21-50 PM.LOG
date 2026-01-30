@@ -1,0 +1,37 @@
+Removed Pin From Net: NetName=. Pin=2-2
+Removed Pin From Net: NetName=. Pin=C18-1
+Removed Pin From Net: NetName=. Pin=D2-C
+Removed Pin From Net: NetName=. Pin=D3-C
+Removed Pin From Net: NetName=. Pin=D4-C
+Removed Pin From Net: NetName=. Pin=D5-C
+Removed Pin From Net: NetName=. Pin=D6-C
+Removed Pin From Net: NetName=. Pin=D7-C
+Removed Pin From Net: NetName=. Pin=K1-4
+Removed Pin From Net: NetName=. Pin=K2-4
+Removed Pin From Net: NetName=. Pin=K3-4
+Removed Pin From Net: NetName=. Pin=K4-4
+Removed Pin From Net: NetName=. Pin=K5-4
+Removed Pin From Net: NetName=. Pin=K6-4
+Removed Pin From Net: NetName=. Pin=P3-2
+Removed Pin From Net: NetName=. Pin=Q1-4
+Removed Pin From Net: NetName=. Pin=U5-1
+Change Net Name : Old Net Name=. New Net Name=GND
+Added Pin To Net: NetName=. Pin=2-2
+Added Pin To Net: NetName=. Pin=C18-1
+Added Pin To Net: NetName=. Pin=D2-C
+Added Pin To Net: NetName=. Pin=D3-C
+Added Pin To Net: NetName=. Pin=D4-C
+Added Pin To Net: NetName=. Pin=D5-C
+Added Pin To Net: NetName=. Pin=D6-C
+Added Pin To Net: NetName=. Pin=D7-C
+Added Pin To Net: NetName=. Pin=K1-4
+Added Pin To Net: NetName=. Pin=K2-4
+Added Pin To Net: NetName=. Pin=K3-4
+Added Pin To Net: NetName=. Pin=K4-4
+Added Pin To Net: NetName=. Pin=K5-4
+Added Pin To Net: NetName=. Pin=K6-4
+Added Pin To Net: NetName=. Pin=P3-2
+Added Pin To Net: NetName=. Pin=Q1-4
+Added Pin To Net: NetName=. Pin=U5-1
+Added Net: Name=.
+Added Rule: Name=Schematic Supply Nets_4

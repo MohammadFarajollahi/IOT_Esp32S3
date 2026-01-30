@@ -1,0 +1,57 @@
+Change Component Designator: OldDesignator=T? NewDesignator=T3
+Added Component: Designator=D18(DIOM4325X250N)
+Add component (AddParameter): Name = "Check_prices"; Value = "https://www.snapeda.com/parts/SS14/taiwan/view-part/?ref=eda"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MF"; Value = "Taiwan Semiconductor"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MP"; Value = "SS14"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "SMA-2 Taiwan Semiconductor"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SnapEDA_Link"; Value = "https://www.snapeda.com/parts/SS14/taiwan/view-part/?ref=snap"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=D19(DIOM4325X250N)
+Add component (AddParameter): Name = "Check_prices"; Value = "https://www.snapeda.com/parts/SS14/taiwan/view-part/?ref=eda"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MF"; Value = "Taiwan Semiconductor"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MP"; Value = "SS14"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "SMA-2 Taiwan Semiconductor"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SnapEDA_Link"; Value = "https://www.snapeda.com/parts/SS14/taiwan/view-part/?ref=snap"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=D20(DIOM4325X250N)
+Add component (AddParameter): Name = "Check_prices"; Value = "https://www.snapeda.com/parts/SS14/taiwan/view-part/?ref=eda"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MF"; Value = "Taiwan Semiconductor"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MP"; Value = "SS14"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "SMA-2 Taiwan Semiconductor"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SnapEDA_Link"; Value = "https://www.snapeda.com/parts/SS14/taiwan/view-part/?ref=snap"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=K16(Relay 15.40x12.10x13.10)
+Add component (AddParameter): Name = "Company"; Value = "E.P.I.L"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Design_Date"; Value = "2011/10/31"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Designer"; Value = "Ali Hafizi"; VariantName = "[No Variations]"
+Added Component: Designator=K17(Relay 15.40x12.10x13.10)
+Add component (AddParameter): Name = "Company"; Value = "E.P.I.L"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Design_Date"; Value = "2011/10/31"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Designer"; Value = "Ali Hafizi"; VariantName = "[No Variations]"
+Added Component: Designator=K18(Relay 15.40x12.10x13.10)
+Add component (AddParameter): Name = "Company"; Value = "E.P.I.L"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Design_Date"; Value = "2011/10/31"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Designer"; Value = "Ali Hafizi"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=. Pin=D18-C
+Added Pin To Net: NetName=. Pin=D19-C
+Added Pin To Net: NetName=PinRele9 Pin=D20-A
+Added Pin To Net: NetName=. Pin=D20-C
+Added Pin To Net: NetName=220V_p Pin=K16-1
+Added Pin To Net: NetName=. Pin=K16-4
+Added Pin To Net: NetName=220V_p Pin=K17-1
+Added Pin To Net: NetName=. Pin=K17-4
+Added Pin To Net: NetName=220V_p Pin=K18-1
+Added Pin To Net: NetName=. Pin=K18-4
+Added Pin To Net: NetName=PinRele9 Pin=K18-5
+Added Pin To Net: NetName=PinRele10 Pin=D18-A
+Added Pin To Net: NetName=PinRele10 Pin=K16-5
+Added Net: Name=PinRele10
+Added Pin To Net: NetName=PinRele11 Pin=D19-A
+Added Pin To Net: NetName=PinRele11 Pin=K17-5
+Added Net: Name=PinRele11
+Added Member To Class: ClassName=Main_Iot Member=Component D18 SS14
+Added Member To Class: ClassName=Main_Iot Member=Component D19 SS14
+Added Member To Class: ClassName=Main_Iot Member=Component D20 SS14
+Added Member To Class: ClassName=Main_Iot Member=Component K16 Relay
+Added Member To Class: ClassName=Main_Iot Member=Component K17 Relay
+Added Member To Class: ClassName=Main_Iot Member=Component K18 Relay

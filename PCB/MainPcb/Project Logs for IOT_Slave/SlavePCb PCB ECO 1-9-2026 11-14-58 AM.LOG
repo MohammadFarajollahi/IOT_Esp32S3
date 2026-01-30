@@ -1,0 +1,46 @@
+Removed Member From Class: ClassName=IOT_Slave Member=PS?
+Added Component: Designator=C?(Cap 10nF)
+Add component (AddParameter): Name = "Adding Date"; Value = "1387/12/20"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Designer"; Value = "Saeid Jorablo"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Organazation"; Value = "ControTec"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "100nF"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Voltage"; Value = "100V"; VariantName = "[No Variations]"
+Added Component: Designator=MOC?(DIP-6)
+Add component (AddParameter): Name = "Designer"; Value = "Seyed Mohsen Ghasemian"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "E-mail"; Value = "picpars@gmail.com"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "LatestRevisionDate"; Value = "17-11-2011"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Published"; Value = "17-11-2011"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Publisher"; Value = "www.picpars.com"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "WEB"; Value = "www.picpars.com"; VariantName = "[No Variations]"
+Add component: Footprint Not Found RESC3116X65N
+Add component: Footprint Not Found RESC3116X65N
+Add component: Footprint Not Found RESC3116X65N
+Add component: Footprint Not Found TO552P1530X450X2110-3B
+Added Component: Designator=VR?(14D XXX)
+Add component (AddParameter): Name = "Data"; Value = "2017-1-5"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Designer"; Value = "Abbas Basereh"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Link"; Value = "digikey.com"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer"; Value = "china-canada-philipina"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Models"; Value = "MOV-VDR-COV"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Part. No"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PUBLISHER"; Value = "ABBAS BASEREH"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "VALUE"; Value = "xxDxxx"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=GND Pin=MOC?-2
+Added Pin To Net: NetName=N Pin=C?-2
+Added Pin To Net: NetName=N Pin=VR?-2
+Added Net: Name=N
+Added Pin To Net: NetName=NetC?_1 Pin=C?-1
+Added Net: Name=NetC?_1
+Added Pin To Net: NetName=NetMOC?_1 Pin=MOC?-1
+Added Net: Name=NetMOC?_1
+Added Pin To Net: NetName=NetMOC?_4 Pin=MOC?-4
+Added Net: Name=NetMOC?_4
+Added Pin To Net: NetName=NetMOC?_6 Pin=MOC?-6
+Added Net: Name=NetMOC?_6
+Added Member To Class: ClassName=IOT_Slave Member=Component C? 100nF
+Added Member To Class: ClassName=IOT_Slave Member=Component MOC? MOC3021-3
+Add Class Member: Failed to add class member : Component R? 100r
+Add Class Member: Failed to add class member : Component R? 330r
+Add Class Member: Failed to add class member : Component R? RC1206JR-0713RL
+Add Class Member: Failed to add class member : Component tri? BTA41
+Added Member To Class: ClassName=IOT_Slave Member=Component VR? varistr

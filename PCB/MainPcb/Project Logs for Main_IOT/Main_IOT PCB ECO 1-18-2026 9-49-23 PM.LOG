@@ -1,0 +1,8 @@
+Removed Pin From Net: NetName=3.3Stm Pin=R69-1
+Removed Pin From Net: NetName=pd7 Pin=R69-2
+Removed Pin From Net: NetName=GND Pin=ST1-1
+Removed Pin From Net: NetName=GND Pin=ST1-1
+Removed Pin From Net: NetName=pd7 Pin=ST1-2
+Removed Pin From Net: NetName=pd7 Pin=ST1-2
+Removed Member From Class: ClassName=Main_Iot Member=R69
+Removed Member From Class: ClassName=Main_Iot Member=ST1

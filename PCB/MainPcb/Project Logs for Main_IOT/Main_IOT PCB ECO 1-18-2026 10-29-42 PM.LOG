@@ -1,0 +1,10 @@
+Removed Pin From Net: NetName=Sensor Pin=U1-8
+Removed Pin From Net: NetName=Rem1 Pin=U1-9
+Removed Pin From Net: NetName=Rem2 Pin=U1-10
+Removed Pin From Net: NetName=Rem3 Pin=U1-11
+Removed Pin From Net: NetName=Rem4 Pin=U1-12
+Added Pin To Net: NetName=Sensor Pin=U1-6
+Added Pin To Net: NetName=Rem1 Pin=U1-7
+Added Pin To Net: NetName=Rem2 Pin=U1-8
+Added Pin To Net: NetName=Rem3 Pin=U1-9
+Added Pin To Net: NetName=Rem4 Pin=U1-10

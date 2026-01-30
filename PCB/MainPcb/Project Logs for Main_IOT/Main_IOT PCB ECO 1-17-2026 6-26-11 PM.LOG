@@ -1,0 +1,7 @@
+Added Component: Designator=12(CAPC3413X12N)
+Add component (AddParameter): Name = "Data"; Value = "16-12-2016"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Desc."; Value = "CAP SMD 0805"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Designer"; Value = "Abbas Basereh"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=12v_rele Pin=12-1
+Added Pin To Net: NetName=GND Pin=12-2
+Added Member To Class: ClassName=Main_Iot Member=Component 12 100NL2

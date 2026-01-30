@@ -1,0 +1,15 @@
+Removed Pin From Net: NetName=220V_p Pin=K12-1
+Removed Pin From Net: NetName=220V_p Pin=K13-1
+Removed Pin From Net: NetName=220V_p Pin=K14-1
+Added Pin To Net: NetName=out14 Pin=T3-2
+Added Pin To Net: NetName=out13 Pin=T3-4
+Added Pin To Net: NetName=out12 Pin=T3-6
+Added Pin To Net: NetName=Com1 Pin=K12-1
+Added Pin To Net: NetName=Com1 Pin=T3-7
+Added Net: Name=Com1
+Added Pin To Net: NetName=Com2 Pin=K13-1
+Added Pin To Net: NetName=Com2 Pin=T3-5
+Added Net: Name=Com2
+Added Pin To Net: NetName=Com3 Pin=K14-1
+Added Pin To Net: NetName=Com3 Pin=T3-3
+Added Net: Name=Com3

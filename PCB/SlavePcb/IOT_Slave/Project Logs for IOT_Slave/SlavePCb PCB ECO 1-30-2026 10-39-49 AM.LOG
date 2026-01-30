@@ -1,0 +1,10 @@
+Added Component: Designator=c+?(Cap electrolitic radial 8x12-3.5)
+Add component (AddParameter): Name = "Data"; Value = "16-12-2016"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Designer"; Value = "Abbas Basereh"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Link"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Part. No"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "VALUE"; Value = "1uF"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=+12 Pin=c+?-1
+Added Pin To Net: NetName=GND Pin=c+?-2
+Added Member To Class: ClassName=IOT_Slave Member=Component c+? 1000uf

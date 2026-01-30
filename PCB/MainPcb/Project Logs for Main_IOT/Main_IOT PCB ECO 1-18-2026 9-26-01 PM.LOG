@@ -1,0 +1,3 @@
+Removed Pin From Net: NetName=+5_stm Pin=D3-C
+Removed Member From Class: ClassName=Main_Iot Member=D3
+Added Pin To Net: NetName=3.3Stm Pin=P4-3

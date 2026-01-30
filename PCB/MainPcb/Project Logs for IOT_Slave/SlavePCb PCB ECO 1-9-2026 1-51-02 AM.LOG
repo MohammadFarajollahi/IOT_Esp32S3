@@ -1,0 +1,10 @@
+Change Component Designator: OldDesignator=K? NewDesignator=K1
+Change Component Designator: OldDesignator=K? NewDesignator=K2
+Change Component Designator: OldDesignator=K? NewDesignator=K3
+Change Component Designator: OldDesignator=K? NewDesignator=K4
+Change Component Designator: OldDesignator=K? NewDesignator=K5
+Change Component Designator: OldDesignator=U? NewDesignator=U3
+Added Member To Class: ClassName=IOT_Slave Member=Component K1 Relay
+Added Member To Class: ClassName=IOT_Slave Member=Component K2 Relay
+Added Member To Class: ClassName=IOT_Slave Member=Component K3 Relay
+Added Member To Class: ClassName=IOT_Slave Member=Component K5 Relay

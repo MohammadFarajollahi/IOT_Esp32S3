@@ -1,0 +1,3 @@
+Change Component Designator: OldDesignator=Q3 NewDesignator=Qri
+Change Net Name : Old Net Name=NetQ3_1 New Net Name=NetQri_1
+Added Member To Class: ClassName=IOT_Slave Member=Component Qri BC817

@@ -1,0 +1,8 @@
+Removed Member From Class: ClassName=IOT_Slave Member=out11
+Change Component Designator: OldDesignator=out2 NewDesignator=ut1
+Change Component Designator: OldDesignator=out3 NewDesignator=out2
+Change Component Designator: OldDesignator=out4 NewDesignator=out3
+Change Component Designator: OldDesignator=out5 NewDesignator=out4
+Change Component Designator: OldDesignator=out11 NewDesignator=out5
+Change Component Designator: OldDesignator=ut1 NewDesignator=out
+Added Member To Class: ClassName=IOT_Slave Member=Component ut1 Socket

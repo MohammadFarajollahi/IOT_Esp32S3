@@ -1,0 +1,10 @@
+Added Pin To Net: NetName=io38 Pin=Remot1-6
+Added Pin To Net: NetName=gpio5 Pin=Remot1-4
+Added Pin To Net: NetName=gpio5 Pin=U1-5
+Added Net: Name=gpio5
+Added Pin To Net: NetName=gpio6 Pin=Remot1-3
+Added Pin To Net: NetName=gpio6 Pin=U1-6
+Added Net: Name=gpio6
+Added Pin To Net: NetName=io39 Pin=Remot1-5
+Added Pin To Net: NetName=io39 Pin=U1-32
+Added Net: Name=io39

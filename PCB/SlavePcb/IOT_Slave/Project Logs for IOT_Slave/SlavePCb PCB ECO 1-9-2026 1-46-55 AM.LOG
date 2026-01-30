@@ -1,0 +1,20 @@
+Added Component: Designator=U?(SO16_N)
+Add component (AddParameter): Name = "Code_JEDEC"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "ComponentLink1Description"; Value = "Datasheet"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "ComponentLink1URL"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "ComponentLink2Description"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "ComponentLink2URL"; Value = "http://www.st.com"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "DatasheetVersion"; Value = "STMicroelectronics GROUP OF COMPANIES"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PackageDescription"; Value = "16-Pin Small Outline Integrated Circuit 1.27 mm Pitch, IPC High Density"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PackageReference"; Value = "SO16_N"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PackageVersion"; Value = "2017-3-2"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Published"; Value = "2017-3-2"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Publisher"; Value = "Abbas Basereh"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Supplier 1"; Value = "Digi-Key"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Supplier 2"; Value = "Mouser"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Supplier Part Number 1"; Value = "ULN2003A"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Supplier Part Number 2"; Value = "ULN2003A"; VariantName = "[No Variations]"
+Added Member To Class: ClassName=IOT_Slave Member=Component K? Relay
+Added Member To Class: ClassName=IOT_Slave Member=Component K? Relay
+Added Member To Class: ClassName=IOT_Slave Member=Component K? Relay
+Added Member To Class: ClassName=IOT_Slave Member=Component U? ULN2003A

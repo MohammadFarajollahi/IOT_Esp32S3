@@ -1,0 +1,11 @@
+Added Pin To Net: NetName=rele5 Pin=U7-1
+Added Pin To Net: NetName=rele6 Pin=U7-2
+Added Pin To Net: NetName=rele7 Pin=U7-3
+Added Pin To Net: NetName=rele8 Pin=U7-4
+Added Pin To Net: NetName=rele9 Pin=U7-5
+Added Pin To Net: NetName=rele10 Pin=U6-58
+Added Pin To Net: NetName=rele10 Pin=U7-6
+Added Net: Name=rele10
+Added Pin To Net: NetName=rele11 Pin=U6-57
+Added Pin To Net: NetName=rele11 Pin=U7-7
+Added Net: Name=rele11

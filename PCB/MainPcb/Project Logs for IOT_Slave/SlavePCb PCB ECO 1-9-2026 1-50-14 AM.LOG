@@ -1,0 +1,8 @@
+Added Component: Designator=K?(Relay 15.40x12.10x13.10)
+Add component (AddParameter): Name = "Company"; Value = "E.P.I.L"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Design_Date"; Value = "2011/10/31"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Designer"; Value = "Ali Hafizi"; VariantName = "[No Variations]"
+Added Member To Class: ClassName=IOT_Slave Member=Component K? Relay
+Added Member To Class: ClassName=IOT_Slave Member=Component K? Relay
+Added Member To Class: ClassName=IOT_Slave Member=Component K? Relay
+Added Member To Class: ClassName=IOT_Slave Member=Component K? Relay

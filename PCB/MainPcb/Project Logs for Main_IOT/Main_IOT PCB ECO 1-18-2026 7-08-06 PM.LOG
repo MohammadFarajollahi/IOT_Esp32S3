@@ -1,0 +1,5 @@
+Removed Pin From Net: NetName=out3 Pin=T7-1
+Removed Pin From Net: NetName=out2 Pin=T7-2
+Removed Pin From Net: NetName=out1 Pin=T7-3
+Added Pin To Net: NetName=out2 Pin=T7-1
+Added Pin To Net: NetName=out1 Pin=T7-2

@@ -1,0 +1,27 @@
+Removed Pin From Net: NetName=gpio0 Pin=Q2-3
+Removed Pin From Net: NetName=NetQ2_1 Pin=R4-2
+Added Component: Designator=LED1(LED-5mm-IR Reciver)
+Add component (AddParameter): Name = "Adding Date"; Value = "1387/12/22"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Designer"; Value = "Saeid Jorablo"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Organazation"; Value = "ControTec"; VariantName = "[No Variations]"
+Added Component: Designator=R38(RESC2012X65N)
+Add component (AddParameter): Name = "Check_prices"; Value = "https://www.snapeda.com/parts/CRGCQ0805F10K/TE+Connectivity/view-part/?ref=eda"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MF"; Value = "TE Connectivity"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MP"; Value = "CRGCQ0805F10K"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "2012 TE Connectivity"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SnapEDA_Link"; Value = "https://www.snapeda.com/parts/CRGCQ0805F10K/TE+Connectivity/view-part/?ref=snap"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = ""; VariantName = "[No Variations]"
+Added Pin To Net: NetName=+5 Pin=LED1-1
+Added Pin To Net: NetName=GND Pin=Q2-2
+Added Pin To Net: NetName=Gpio42 Pin=R38-1
+Added Pin To Net: NetName=NetQ2_1 Pin=R38-2
+Added Pin To Net: NetName=Gpio41 Pin=U1-34
+Added Net: Name=Gpio41
+Added Pin To Net: NetName=NetLED1_2 Pin=LED1-2
+Added Pin To Net: NetName=NetLED1_2 Pin=Q2-3
+Added Net: Name=NetLED1_2
+Added Pin To Net: NetName=NetR5_1 Pin=R5-1
+Added Pin To Net: NetName=NetR5_1 Pin=U2-13
+Added Net: Name=NetR5_1
+Added Member To Class: ClassName=IOT_Slave Member=Component LED1 IR Reciever
+Added Member To Class: ClassName=IOT_Slave Member=Component R38 330r

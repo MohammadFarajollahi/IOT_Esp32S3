@@ -1,0 +1,15 @@
+Removed Pin From Net: NetName=miso Pin=P5-3
+Removed Pin From Net: NetName=mosi Pin=P5-4
+Removed Pin From Net: NetName=sck Pin=P5-6
+Removed Pin From Net: NetName=sck Pin=U6-30
+Removed Pin From Net: NetName=miso Pin=U6-31
+Removed Pin From Net: NetName=mosi Pin=U6-32
+Added Pin To Net: NetName=miso2 Pin=P5-3
+Added Pin To Net: NetName=miso2 Pin=U6-31
+Added Net: Name=miso2
+Added Pin To Net: NetName=mosi2 Pin=P5-4
+Added Pin To Net: NetName=mosi2 Pin=U6-32
+Added Net: Name=mosi2
+Added Pin To Net: NetName=SCK2 Pin=P5-6
+Added Pin To Net: NetName=SCK2 Pin=U6-30
+Added Net: Name=SCK2

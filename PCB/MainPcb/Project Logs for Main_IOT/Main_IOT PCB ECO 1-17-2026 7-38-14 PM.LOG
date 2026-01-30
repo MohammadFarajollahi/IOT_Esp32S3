@@ -1,0 +1,2 @@
+Removed Pin From Net: NetName=+5 Pin=Can_Ic-3
+Added Pin To Net: NetName=+5_stm Pin=Can_Ic-3

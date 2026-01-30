@@ -1,3 +1,36 @@
+String OldData;
+void GetLastUpdate() {
+  StaticJsonDocument<512> doc;
+
+  deserializeJson(doc, SiteData);
+
+  int year, month, day;
+  int hour, minute, second;
+
+  const char *timeStr = doc["device"]["last_updated_at"];
+  String NewData = timeStr;
+  if (NewData != OldData) ChangeServerData = 1;
+  if (NewData == OldData) ChangeServerData = 0;
+
+  OldData = timeStr;
+
+
+
+  int result = sscanf(timeStr, "%d-%d-%d %d:%d:%d",
+                      &year, &month, &day,
+                      &hour, &minute, &second);
+
+  if (result == 6) {
+    // Serial.println(year);
+    // Serial.println(month);
+    // Serial.println(day);
+    // Serial.println(hour);
+    // Serial.println(minute);
+    // Serial.println(second);
+  } else {
+    Serial.println("Time parse error");
+  }
+}
 
 void GetTimeServer() {
 
@@ -16,18 +49,18 @@ void GetTimeServer() {
 
   // Serial.printf("Iran Time: %02d:%02d:%02d\n", h, mi, s);
   // Serial.printf("Jalali Date: %04d/%02d/%02d\n", jy, jm, jd);
-  Serial.print("Time:");
-  Serial.print(h);
-  Serial.print(":");
-  Serial.print(mi);
-  Serial.print(":");
-  Serial.print(s);
-  Serial.print(" | ");
-  Serial.print(jy);
-  Serial.print("/");
-  Serial.print(jm);
-  Serial.print("/");
-  Serial.println(jd);
+  // Serial.print("Time:");
+  // Serial.print(h);
+  // Serial.print(":");
+  // Serial.print(mi);
+  // Serial.print(":");
+  // Serial.print(s);
+  // Serial.print(" | ");
+  // Serial.print(jy);
+  // Serial.print("/");
+  // Serial.print(jm);
+  // Serial.print("/");
+  // Serial.println(jd);
 }
 
 

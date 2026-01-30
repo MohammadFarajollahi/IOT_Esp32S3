@@ -1,0 +1,9 @@
+Removed Pin From Net: NetName=GND Pin=P3-1
+Removed Pin From Net: NetName=Gpio21 Pin=R33-2
+Removed Pin From Net: NetName=Gpio21 Pin=R34-1
+Added Pin To Net: NetName=+5 Pin=P3-1
+Added Pin To Net: NetName=GND Pin=P3-2
+Added Pin To Net: NetName=Sensor Pin=R33-2
+Added Pin To Net: NetName=Sensor Pin=R34-1
+Added Pin To Net: NetName=Sensor Pin=U1-8
+Added Net: Name=Sensor

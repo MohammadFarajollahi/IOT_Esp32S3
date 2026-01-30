@@ -1,0 +1,18 @@
+Removed Pin From Net: NetName=in7 Pin=U7-2
+Removed Pin From Net: NetName=in6 Pin=U7-3
+Removed Pin From Net: NetName=in5 Pin=U7-4
+Removed Pin From Net: NetName=in4 Pin=U7-5
+Removed Pin From Net: NetName=in3 Pin=U7-6
+Removed Pin From Net: NetName=in2 Pin=U7-7
+Added Pin To Net: NetName=in9 Pin=U7-2
+Added Net: Name=in9
+Added Pin To Net: NetName=in10 Pin=U7-3
+Added Net: Name=in10
+Added Pin To Net: NetName=in11 Pin=U7-4
+Added Net: Name=in11
+Added Pin To Net: NetName=in12 Pin=U7-5
+Added Net: Name=in12
+Added Pin To Net: NetName=in13 Pin=U7-6
+Added Net: Name=in13
+Added Pin To Net: NetName=in14 Pin=U7-7
+Added Net: Name=in14

@@ -1,0 +1,12 @@
+Board Information Report
+Filename     : D:\Electronic\COMPANY\IOT_esp32\PCB\SlavePcb\IOT_Slave\SlavePCb.PcbDoc
+Date         : 1/30/2026
+Time         : 10:45:13 AM
+Time Elapsed : 00:00:00
+
+Routing Information
+    Routing completion, 100.00%
+    Connections, 267
+    Connections routed, 267
+    Connections remaining, 0
+count : 4

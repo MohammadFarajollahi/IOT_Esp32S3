@@ -12,20 +12,26 @@ void readData() {
     return;
   }
 
+
   int httpCode = http.GET();
   if (httpCode == 200) {
     if (WaitForSend == 0) {
       String payload = http.getString();
-      Serial.println("JSON:");
-      Serial.println(payload);
-      parseServerJson(payload);
+
+
       SiteData = payload;
 
       GetTimeServer();
+      GetLastUpdate();
       //Send to client
-      udp.beginPacket("192.168.4.255", 4210);  // Broadcast صحیح
-      udp.print(payload);
-      udp.endPacket();
+      if (ChangeServerData == 1) {
+        parseServerJson(payload);
+        Serial.println("JSON:");
+        Serial.println(payload);
+        udp.beginPacket("192.168.4.255", 4210);  // Broadcast صحیح
+        udp.print(payload);
+        udp.endPacket();
+      }
     }
   } else {
     Serial.print("HTTP GET ERROR: ");
@@ -42,8 +48,8 @@ void wifi_() {
     lastRead = 0;
     if (WaitForSend == 0) readData();
 
-    if(WaitForSend == 1){
-      sendToServer();
+    if (WaitForSend == 1) {
+      // sendToServer2();
     }
   }
 }

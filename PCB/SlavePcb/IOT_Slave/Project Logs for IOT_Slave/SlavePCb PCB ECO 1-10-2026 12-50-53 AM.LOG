@@ -1,0 +1,8 @@
+Removed Pin From Net: NetName=PinRele7 Pin=D?-A
+Removed Pin From Net: NetName=+5 Pin=D?-C
+Removed Pin From Net: NetName=220V_p Pin=K7-1
+Removed Pin From Net: NetName=+5 Pin=K7-4
+Removed Pin From Net: NetName=PinRele7 Pin=K7-5
+Removed Member From Class: ClassName=IOT_Slave Member=K7
+Added Member To Class: ClassName=IOT_Slave Member=Component D? SS14
+Added Member To Class: ClassName=IOT_Slave Member=Component out? Socket

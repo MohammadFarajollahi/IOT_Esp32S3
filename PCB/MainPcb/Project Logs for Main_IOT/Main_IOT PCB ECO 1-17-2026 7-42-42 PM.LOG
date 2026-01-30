@@ -1,0 +1,2 @@
+Removed Pin From Net: NetName=WC Pin=eeprom-7
+Added Pin To Net: NetName=GND Pin=eeprom-7

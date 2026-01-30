@@ -1,0 +1,4 @@
+Removed Pin From Net: NetName=GND Pin=C23-2
+Removed Pin From Net: NetName=GND Pin=C26-2
+Added Pin To Net: NetName=3.3Stm Pin=C23-2
+Added Pin To Net: NetName=3.3Stm Pin=C26-2

@@ -1,0 +1,11 @@
+Removed Pin From Net: NetName=GND Pin=MOC1-2
+Removed Pin From Net: NetName=PinRele6 Pin=P1-1
+Removed Pin From Net: NetName=GND Pin=P1-2
+Removed Pin From Net: NetName=220V_p Pin=P1-3
+Removed Member From Class: ClassName=IOT_Slave Member=MOC1
+Removed Member From Class: ClassName=IOT_Slave Member=out6
+Removed Member From Class: ClassName=IOT_Slave Member=P1
+Removed Member From Class: ClassName=IOT_Slave Member=R29
+Removed Member From Class: ClassName=IOT_Slave Member=R30
+Removed Member From Class: ClassName=IOT_Slave Member=tri1
+Removed Member From Class: ClassName=IOT_Slave Member=VR1

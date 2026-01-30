@@ -1,0 +1,6 @@
+Removed Pin From Net: NetName=+5 Pin=c+5v-1
+Removed Pin From Net: NetName=GND Pin=c+5v-2
+Removed Pin From Net: NetName=GND Pin=c+5v-2
+Added Pin To Net: NetName=+5 Pin=C+5v-1
+Added Pin To Net: NetName=GND Pin=C+5v-2
+Added Member To Class: ClassName=Main_Iot Member=Component c+5v 1000uf

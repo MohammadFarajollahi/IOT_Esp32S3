@@ -1,0 +1,14 @@
+Removed Pin From Net: NetName=Gpio42 Pin=max2-2
+Removed Pin From Net: NetName=Gpio42 Pin=max2-3
+Removed Pin From Net: NetName=Gpio1 Pin=max2-4
+Removed Pin From Net: NetName=gpio2 Pin=R47-1
+Added Pin To Net: NetName=PA2 Pin=max2-4
+Added Pin To Net: NetName=PA2 Pin=U6-25
+Added Net: Name=PA2
+Added Pin To Net: NetName=PA3 Pin=R47-1
+Added Pin To Net: NetName=PA3 Pin=U6-26
+Added Net: Name=PA3
+Added Pin To Net: NetName=PA4 Pin=max2-2
+Added Pin To Net: NetName=PA4 Pin=max2-3
+Added Pin To Net: NetName=PA4 Pin=U6-29
+Added Net: Name=PA4

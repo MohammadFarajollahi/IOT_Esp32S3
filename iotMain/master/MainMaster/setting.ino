@@ -1,5 +1,5 @@
 /*
-  {   "map":[     {"slave_id":0,"ids":[1,2]},     {"slave_id":1,"ids":[3,4,7,9]},     {"slave_id":2,"ids":[5,6]}   ] }
+ { "map":[ {"slave_id":0,"ids":[1,2]}, {"slave_id":1,"ids":[3,4,5,6,9,10]}, {"slave_id":2,"ids":[7,8]} ] }
 */
 void Setting() {
 
@@ -21,6 +21,8 @@ void Setting() {
     nodeCount = 0;
 
     JsonArray mapArr = doc["map"];
+    JsonArray arr = doc["ids"];
+    mapCount = arr.size();
     for (JsonObject nodeObj : mapArr) {
       Node n;
       n.slave_id = nodeObj["slave_id"];
@@ -48,8 +50,8 @@ void Setting() {
       }
       Serial.println();
     }
-    //////////send to all/////  
-   // DynamicJsonDocument doc(256);
+    //////////send to all/////
+    // DynamicJsonDocument doc(256);
     doc["cmd"] = "NewMap";
     doc["slave_id"] = 0;
     String msg;
@@ -58,6 +60,7 @@ void Setting() {
     udp.print(msg);
     udp.endPacket();
     /////////////////////////
+    LoadMasterEEprom(nodes[0]);
   }
 }
 
@@ -101,11 +104,12 @@ void loadMapFromEEPROM() {
     }
     Serial.println();
   }
+
+  LoadMasterEEprom(nodes[0]);
 }
+//**************************************************************************
 
-
-void sendMapToSlave(Node &node) {
-
+void LoadMasterEEprom(Node &node) {
   DynamicJsonDocument doc(512);
   doc["cmd"] = "map";
   doc["slave_id"] = node.slave_id;
@@ -114,18 +118,46 @@ void sendMapToSlave(Node &node) {
   for (int i = 0; i < node.idCount; i++) {
     arr.add(node.ids[i]);
   }
-
   String output;
   serializeJson(doc, output);
+  ReadFiles(output);
+}
 
+void ReadFiles(String msg) {
+  DynamicJsonDocument doc(4096);
+  deserializeJson(doc, msg);
+
+  String cmd = doc["cmd"];
+
+  if (cmd == "map") {
+    Serial.println(msg);
+    JsonArray arr = doc["ids"];
+    mapCount = arr.size();
+    Serial.print(" -> ids: ");
+    for (int i = 0; i < mapCount; i++) {
+      mapIds2[i] = arr[i];
+       Serial.print(mapIds2[i]);
+      Serial.print(" ");
+    }
+  }
+  Serial.println();
+}
+
+
+//*****************************************************************************
+void sendMapToSlave(Node &node) {
+  DynamicJsonDocument doc(512);
+  doc["cmd"] = "map";
+  doc["slave_id"] = node.slave_id;
+  JsonArray arr = doc.createNestedArray("ids");
+
+  for (int i = 0; i < node.idCount; i++) {
+    arr.add(node.ids[i]);
+  }
+  String output;
+  serializeJson(doc, output);
+  Serial.println(output);
   udp.beginPacket(udp.remoteIP(), udp.remotePort());
   udp.print(output);
   udp.endPacket();
-
-  Serial.println(output);
-
-  // ذخیره در EEPROM/Preferences
-  // prefs.begin("MAP", false);
-  // prefs.putString(String(node.slave_id), output);
-  // prefs.end();
 }

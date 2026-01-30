@@ -1,0 +1,17 @@
+Removed Pin From Net: NetName=GND Pin=P?-1
+Removed Pin From Net: NetName=3.3Stm Pin=P?-4
+Added Pin To Net: NetName=miso Pin=P?-3
+Added Pin To Net: NetName=mosi Pin=P?-4
+Added Pin To Net: NetName=PA4 Pin=P?-5
+Added Pin To Net: NetName=sck Pin=P?-6
+Added Pin To Net: NetName=3.3Stm Pin=P?-7
+Added Pin To Net: NetName=GND Pin=P?-8
+Added Pin To Net: NetName=sck Pin=U6-30
+Added Pin To Net: NetName=miso Pin=U6-31
+Added Pin To Net: NetName=mosi Pin=U6-32
+Added Pin To Net: NetName=PC4 Pin=P?-1
+Added Pin To Net: NetName=PC4 Pin=U6-33
+Added Net: Name=PC4
+Added Pin To Net: NetName=PC5 Pin=P?-2
+Added Pin To Net: NetName=PC5 Pin=U6-34
+Added Net: Name=PC5

@@ -1,0 +1,5 @@
+Removed Pin From Net: NetName=NetD8_A Pin=T1-1
+Removed Pin From Net: NetName=GND Pin=T1-2
+Added Pin To Net: NetName=GND Pin=T1-1
+Added Pin To Net: NetName=NetD8_A Pin=T1-2
+Added Member To Class: ClassName=IOT_Slave Member=Component K1 Relay

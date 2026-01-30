@@ -13,8 +13,8 @@ String apiGetUrl = "http://iot.pi8.ir/api/v2/device/get/ca356af3-b3eb-4083-a346-
 String apiPostUrl = "https://iot.pi8.ir/api/v2/device/set/ca356af3-b3eb-4083-a346-eff567a50f36";
 
 // --------- تنظیمات شبکه ---------
-const char* ssid = "POCO M3";
-const char* password = "amoSaeed";
+const char* ssid = "Irancell-FD-i40-B1-9B9E";
+const char* password = "CE7AB6B7";
 
 // ---------- UDP ----------
 WiFiUDP udp;
@@ -88,17 +88,76 @@ uint8_t Main_Register[2000], Main_Register_last, fault_packet;
 #define fan1_Adress 0x0200
 #define coler1_Adress 0x0210
 #define coler2_Adress 0x0220
+int releState1;
+int releChange1;
 
+int releState2;
+int releChange2;
+
+int releChange3;
+int releState3;
+
+int releChange4;
+int releState4;
+
+int releChange5;
+int releState5;
+
+int releChange6;
+int releState6;
+
+int releChange7;
+int releState7;
+
+int releChange8;
+int releState8;
+
+int releChange9;
+int releState9;
+
+int releChange10;
+int releState10;
+int readSiteData;
 int Rele1 = 37;
 int Rele2 = 38;
 int Rele3 = 36;
+int Rele4 = 35;
+
+int mapIds[20];
+int mapIds2[20];
+int CountReleNumber;
+int WaitSend;
+
+struct SlaveModule {
+  int id;
+  int active;
+  int slug2;
+  String temp;
+};
+
+SlaveModule modules1[50];  // فرضا max 50 ماژول
+
+int mapCount;
+
+int ReleState1;
+int ReleState2;
+int ReleState3;
+int ReleState4;
+int ReleState5;
+int ReleState6;
+int ReleState7;
+int ReleState8;
+int ReleState9;
+int ReleState10;
+
+int ChangeServerData;
 
 void setup() {
   Serial.begin(115200);
   pinMode(Rele1, OUTPUT);
   pinMode(Rele2, OUTPUT);
-  digitalWrite(Rele1, 1);
-  digitalWrite(Rele2, 0);
+  pinMode(Rele3, OUTPUT);
+  pinMode(Rele4, OUTPUT);
   prefs.begin("MAP", false);  // شروع Preferences
   Serial.println("Enter MAP JSON:");
 
@@ -109,10 +168,10 @@ void setup() {
   WiFi.begin(ssid, password);
   //WiFi.begin("F3", "rakhsh70");
   Serial.print("Connecting");
-  while (WiFi.status() != WL_CONNECTED) {
-    delay(500);
-    Serial.print(".");
-  }
+  // while (WiFi.status() != WL_CONNECTED) {
+  //   delay(500);
+  //   Serial.print(".");
+  // }
 
   Serial.println("\nWiFi Connected!");
   Serial.print("Local IP: ");
@@ -176,14 +235,16 @@ void setup() {
 
 void loop() {
   wifi_();
+  processUdpPacket();
   Setting();
+  HMICheck();
 }
 
 void TaskBlink(void* pvParameters) {
   // pvParameters می‌تونه داده به Task بده، الان ما ازش استفاده نمی‌کنیم
   while (1) {
     network();
-    processUdpPacket();
+    hmi();
     vTaskDelay(5 / portTICK_PERIOD_MS);
   }
 }
@@ -203,7 +264,6 @@ void processUdpPacket() {
       //**************************map*********************
       String cmd = doc["cmd"];
       if (cmd == "DataRequest") {
-        Serial.println("ok dodol");
         udp.beginPacket(udp.remoteIP(), udp.remotePort());
         udp.print(SiteData);
         udp.endPacket();
@@ -215,34 +275,18 @@ void processUdpPacket() {
         Serial.print("slave id:");
         Serial.println(slave_id);
 
-        // بررسی وجود
-        // bool exists = false;
-        // for (int i = 0; i < nodeCount; i++) {
-        //   if (nodes[i].slave_id == slave_id) {
-        //     exists = true;
-        //     break;
-        //   }
-        // }
-
-        //   if (!exists) {
-
         nodes[nodeCount].slave_id = slave_id;
         nodes[nodeCount].ip = ip;
         nodes[nodeCount].port = port;
         nodeCount = slave_id;
-        // لیست id های مربوطه باید از پیش تعریف شده باشد
-        //loadIdsForSlave(nodeCount);  // تابعی که MAP ثابت را بارگذاری می‌کند
         sendMapToSlave(nodes[nodeCount]);
 
         nodeCount++;
-        //}
-
-        // پاسخ hello
-        // udp.beginPacket(ip, port);
-        // udp.print("{\"cmd\":\"ok\"}");
-        // udp.endPacket();
       }
 
+
+//**************************************Change Srate Send To Server****************************
+//**************************************Change Srate Send To Server****************************
       if (cmd == "state_change") {
         int id = doc["id"];
         int value = doc["value"];
@@ -258,7 +302,7 @@ void processUdpPacket() {
           }
         }
         WaitForSend = 1;
-        sendToServer();
+        sendToServer2(id,value,data);
       }
 
     } else {

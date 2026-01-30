@@ -1,0 +1,50 @@
+Removed Pin From Net: NetName=. Pin=D8-C
+Removed Pin From Net: NetName=. Pin=D17-C
+Removed Pin From Net: NetName=. Pin=D18-C
+Removed Pin From Net: NetName=. Pin=D19-C
+Removed Pin From Net: NetName=. Pin=D20-C
+Removed Pin From Net: NetName=220V_p Pin=K15-1
+Removed Pin From Net: NetName=. Pin=K15-4
+Removed Pin From Net: NetName=220V_p Pin=K16-1
+Removed Pin From Net: NetName=. Pin=K16-4
+Removed Pin From Net: NetName=220V_p Pin=K17-1
+Removed Pin From Net: NetName=. Pin=K17-4
+Removed Pin From Net: NetName=220V_p Pin=K18-1
+Removed Pin From Net: NetName=. Pin=K18-4
+Removed Pin From Net: NetName=. Pin=P3-2
+Removed Pin From Net: NetName=. Pin=U5-1
+Removed Pin From Net: NetName=. Pin=U8-3
+Removed Pin From Net: NetName=. Pin=U11-1
+Removed Pin From Net: NetName=. Pin=U11-8
+Removed Member From Class: ClassName=Main_Iot Member=D17
+Removed Member From Class: ClassName=Main_Iot Member=D18
+Removed Member From Class: ClassName=Main_Iot Member=D19
+Removed Member From Class: ClassName=Main_Iot Member=D20
+Removed Member From Class: ClassName=Main_Iot Member=K15
+Removed Member From Class: ClassName=Main_Iot Member=K16
+Removed Member From Class: ClassName=Main_Iot Member=K17
+Removed Member From Class: ClassName=Main_Iot Member=K18
+Added Component: Designator=7812(TO-220 AB)
+Add component (AddParameter): Name = "Designer"; Value = "Abbas Basereh"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Link"; Value = "https://www.aliexpress.com/item/"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer"; Value = "STMicroelectronics"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Part. No"; Value = "L7812CV"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=GND Pin=10-2
+Added Pin To Net: NetName=GND Pin=7812-1
+Added Pin To Net: NetName=GND Pin=7812-2
+Added Pin To Net: NetName=. Pin=7812-3
+Added Pin To Net: NetName=GND Pin=C20-1
+Added Pin To Net: NetName=GND Pin=PS2-4
+Added Pin To Net: NetName=GND Pin=U9-1
+Change Net Name : Old Net Name=. New Net Name=12v_rele
+Change Net Name : Old Net Name=GND New Net Name=+12_stm
+Added Pin To Net: NetName=+12 Pin=D8-C
+Added Pin To Net: NetName=+12 Pin=P3-2
+Added Pin To Net: NetName=+12 Pin=U5-1
+Added Pin To Net: NetName=+12 Pin=U8-3
+Added Pin To Net: NetName=+12 Pin=U11-1
+Added Pin To Net: NetName=+12 Pin=U11-8
+Added Net: Name=+12
+Added Member To Class: ClassName=Main_Iot Member=Component 7812 L7812CV
+Added Rule: Name=Schematic Supply Nets_6
+Added Rule: Name=Schematic Supply Nets_8

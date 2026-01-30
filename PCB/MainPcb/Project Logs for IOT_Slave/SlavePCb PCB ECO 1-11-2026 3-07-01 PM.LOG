@@ -1,0 +1,56 @@
+Removed Pin From Net: NetName=+5 Pin=2-2
+Removed Pin From Net: NetName=+5 Pin=C2-1
+Removed Pin From Net: NetName=+5 Pin=C18-1
+Removed Pin From Net: NetName=+5 Pin=D2-C
+Removed Pin From Net: NetName=+5 Pin=D3-C
+Removed Pin From Net: NetName=+5 Pin=D4-C
+Removed Pin From Net: NetName=+5 Pin=D5-C
+Removed Pin From Net: NetName=+5 Pin=D6-C
+Removed Pin From Net: NetName=+5 Pin=D7-C
+Removed Pin From Net: NetName=+5 Pin=K1-4
+Removed Pin From Net: NetName=+5 Pin=K2-4
+Removed Pin From Net: NetName=+5 Pin=K3-4
+Removed Pin From Net: NetName=+5 Pin=K4-4
+Removed Pin From Net: NetName=+5 Pin=K5-4
+Removed Pin From Net: NetName=+5 Pin=K6-4
+Removed Pin From Net: NetName=+5 Pin=P3-2
+Removed Pin From Net: NetName=+5 Pin=Q1-4
+Removed Member From Class: ClassName=IOT_Slave Member=IC?
+Added Component: Designator=C19(CAPPC3528X210N)
+Add component (AddParameter): Name = "Check_prices"; Value = "https://www.snapeda.com/parts/T495B106K025ATE750/KEMET/view-part/?ref=eda"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MF"; Value = "KEMET"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MP"; Value = "T495B106K025ATE750"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "SMD-2 Kemet"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SnapEDA_Link"; Value = "https://www.snapeda.com/parts/T495B106K025ATE750/KEMET/view-part/?ref=snap"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "100u"; VariantName = "[No Variations]"
+Added Component: Designator=U5(TO-220 AB)
+Add component (AddParameter): Name = "Designer"; Value = "Abbas Basereh"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Link"; Value = "https://www.aliexpress.com/item/"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer"; Value = "STMicroelectronics"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Part. No"; Value = "L7812CV"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=GND Pin=2-2
+Added Pin To Net: NetName=GND Pin=C2-1
+Added Pin To Net: NetName=GND Pin=C18-1
+Added Pin To Net: NetName=+5 Pin=C19-1
+Added Pin To Net: NetName=GND Pin=C19-2
+Added Pin To Net: NetName=GND Pin=D2-C
+Added Pin To Net: NetName=GND Pin=D3-C
+Added Pin To Net: NetName=GND Pin=D4-C
+Added Pin To Net: NetName=GND Pin=D5-C
+Added Pin To Net: NetName=GND Pin=D6-C
+Added Pin To Net: NetName=GND Pin=D7-C
+Added Pin To Net: NetName=GND Pin=K1-4
+Added Pin To Net: NetName=GND Pin=K2-4
+Added Pin To Net: NetName=GND Pin=K3-4
+Added Pin To Net: NetName=GND Pin=K4-4
+Added Pin To Net: NetName=GND Pin=K5-4
+Added Pin To Net: NetName=GND Pin=K6-4
+Added Pin To Net: NetName=GND Pin=P3-2
+Added Pin To Net: NetName=GND Pin=Q1-4
+Added Pin To Net: NetName=GND Pin=U5-1
+Added Pin To Net: NetName=GND Pin=U5-2
+Added Pin To Net: NetName=+5 Pin=U5-3
+Change Net Name : Old Net Name=GND New Net Name=+12
+Added Member To Class: ClassName=IOT_Slave Member=Component C19 100u
+Added Member To Class: ClassName=IOT_Slave Member=Component U5 L7812CV
+Added Rule: Name=Schematic Supply Nets_4

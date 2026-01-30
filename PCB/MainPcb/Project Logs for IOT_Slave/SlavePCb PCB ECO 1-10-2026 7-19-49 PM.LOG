@@ -1,0 +1,9 @@
+Removed Pin From Net: NetName=GND Pin=P3-1
+Removed Pin From Net: NetName=+5 Pin=P3-2
+Removed Pin From Net: NetName=Gpio21 Pin=P3-3
+Removed Pin From Net: NetName=Gpio47 Pin=P3-4
+Removed Member From Class: ClassName=IOT_Slave Member=P?
+Change Component Designator: OldDesignator=P? NewDesignator=P3
+Added Pin To Net: NetName=GND Pin=P3-1
+Added Pin To Net: NetName=+5 Pin=P3-2
+Added Pin To Net: NetName=Gpio21 Pin=P3-3

@@ -1,0 +1,14 @@
+Added Pin To Net: NetName=rele1 Pin=U6-67
+Added Net: Name=rele1
+Added Pin To Net: NetName=rele2 Pin=U6-66
+Added Net: Name=rele2
+Added Pin To Net: NetName=rele3 Pin=U6-65
+Added Net: Name=rele3
+Added Pin To Net: NetName=rele4 Pin=U6-64
+Added Net: Name=rele4
+Added Pin To Net: NetName=rele12 Pin=U6-70
+Added Net: Name=rele12
+Added Pin To Net: NetName=rele13 Pin=U6-71
+Added Net: Name=rele13
+Added Pin To Net: NetName=rele14 Pin=U6-72
+Added Net: Name=rele14

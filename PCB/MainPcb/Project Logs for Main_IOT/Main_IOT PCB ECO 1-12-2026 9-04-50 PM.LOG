@@ -1,0 +1,27 @@
+Removed Pin From Net: NetName=+5 Pin=ams3-3
+Removed Pin From Net: NetName=+5 Pin=C20-1
+Removed Pin From Net: NetName=+5 Pin=C21-1
+Removed Pin From Net: NetName=+5 Pin=C22-1
+Added Component: Designator=U9(TO-220 AB)
+Add component (AddParameter): Name = "Designer"; Value = "Abbas Basereh"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Link"; Value = "https://www.aliexpress.com/item/"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer"; Value = "STMicroelectronics"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Part. No"; Value = "L7812CV"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=220V_p Pin=PS2-2
+Added Pin To Net: NetName=3.3Stm Pin=PS2-3
+Added Pin To Net: NetName=3.3Stm Pin=U9-2
+Added Pin To Net: NetName=+5_stm Pin=ams3-3
+Added Pin To Net: NetName=+5_stm Pin=C20-1
+Added Pin To Net: NetName=+5_stm Pin=C21-1
+Added Pin To Net: NetName=+5_stm Pin=C22-1
+Added Pin To Net: NetName=+5_stm Pin=U9-3
+Added Net: Name=+5_stm
+Added Pin To Net: NetName=+12_stm Pin=PS2-4
+Added Pin To Net: NetName=+12_stm Pin=U9-1
+Added Net: Name=+12_stm
+Added Pin To Net: NetName=N Pin=PS1-1
+Added Pin To Net: NetName=N Pin=PS2-1
+Added Pin To Net: NetName=N Pin=T2-1
+Added Net: Name=N
+Added Member To Class: ClassName=Main_Iot Member=Component PS2 HLK-5M05
+Added Member To Class: ClassName=Main_Iot Member=Component U9 L7812CV
