@@ -224,6 +224,7 @@ void show_display_settings() {
     slider, [](lv_event_t *e) {
       brightness = lv_slider_get_value(lv_event_get_target(e));
       // setBrightness(brightness);
+      ledcWrite(PWM_PIN, brightness);   // شدت نور
     },
     LV_EVENT_VALUE_CHANGED, NULL);
 

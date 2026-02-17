@@ -1,5 +1,5 @@
 /*
- { "map":[ {"slave_id":0,"ids":[1,2]}, {"slave_id":1,"ids":[3,4,5,6,9,10]}, {"slave_id":2,"ids":[7,8]} ] }
+{ "map":[ {"slave_id":0,"ids":[1,2,3,4,5,6]}, {"slave_id":1,"ids":[7,8]}, {"slave_id":2,"ids":[9,10]} ] }
 */
 void Setting() {
 
@@ -38,7 +38,7 @@ void Setting() {
     String saveStr;
     serializeJson(doc, saveStr);
     prefs.putString("map", saveStr);
-
+    prefs.end();
     Serial.println("MAP saved successfully!");
     for (int i = 0; i < nodeCount; i++) {
       Serial.print("Device ");
@@ -67,6 +67,7 @@ void Setting() {
 
 void loadMapFromEEPROM() {
   String mapStr = prefs.getString("map", "");
+  prefs.end();
   if (mapStr.length() == 0) {
     Serial.println("No MAP found in EEPROM.");
     return;
@@ -160,4 +161,19 @@ void sendMapToSlave(Node &node) {
   udp.beginPacket(udp.remoteIP(), udp.remotePort());
   udp.print(output);
   udp.endPacket();
+}
+
+
+void ReadLanModeEEprom(){
+  prefs.begin("ُSetting", false);
+  LanMode = prefs.getBool("Lan", false);
+  prefs.end();
+  if (LanMode) {
+    Serial.println("Lan mode on");
+    int_register_send(1, LanMode_Adress);
+  } else {
+    Serial.println("Lan mode off");
+    int_register_send(0, LanMode_Adress);
+  }
+
 }

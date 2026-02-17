@@ -310,7 +310,7 @@ int main(void)
   HAL_TIM_Base_Start_IT(&htim6);
   HAL_UART_Receive_IT(&huart1, &rx_data1, 1);
    HAL_UART_Receive_IT(&huart3, &rx_data3, 1);
-  show_uart("Start Program");
+  show_uart("Start Program Stm32");
   /* USER CODE END 2 */
 
   /* Infinite loop */

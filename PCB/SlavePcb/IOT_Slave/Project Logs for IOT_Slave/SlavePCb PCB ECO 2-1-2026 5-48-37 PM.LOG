@@ -1,0 +1,27 @@
+Removed Pin From Net: NetName=220V_p Pin=p-1
+Removed Member From Class: ClassName=IOT_Slave Member=n
+Removed Member From Class: ClassName=IOT_Slave Member=out2
+Removed Member From Class: ClassName=IOT_Slave Member=out3
+Removed Member From Class: ClassName=IOT_Slave Member=out4
+Removed Member From Class: ClassName=IOT_Slave Member=out5
+Removed Member From Class: ClassName=IOT_Slave Member=p
+Removed Member From Class: ClassName=IOT_Slave Member=ut1
+Added Pin To Net: NetName=220V_p Pin=T2-1
+Added Pin To Net: NetName=NetPS1_1 Pin=PS1-1
+Added Pin To Net: NetName=NetPS1_1 Pin=T2-2
+Added Net: Name=NetPS1_1
+Added Pin To Net: NetName=rel1 Pin=K2-3
+Added Pin To Net: NetName=rel1 Pin=T1-5
+Added Net: Name=rel1
+Added Pin To Net: NetName=rel2 Pin=K3-3
+Added Pin To Net: NetName=rel2 Pin=T1-4
+Added Net: Name=rel2
+Added Pin To Net: NetName=rel3 Pin=K4-3
+Added Pin To Net: NetName=rel3 Pin=T1-3
+Added Net: Name=rel3
+Added Pin To Net: NetName=rel4 Pin=K5-3
+Added Pin To Net: NetName=rel4 Pin=T1-2
+Added Net: Name=rel4
+Added Pin To Net: NetName=rel5 Pin=K6-3
+Added Pin To Net: NetName=rel5 Pin=T1-1
+Added Net: Name=rel5

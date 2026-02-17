@@ -1,0 +1,12 @@
+Removed Pin From Net: NetName=rel5 Pin=T1-1
+Removed Pin From Net: NetName=rel4 Pin=T1-2
+Removed Pin From Net: NetName=rel2 Pin=T1-4
+Removed Pin From Net: NetName=rel1 Pin=T1-5
+Removed Pin From Net: NetName=220V_p Pin=T2-1
+Removed Pin From Net: NetName=NetPS1_1 Pin=T2-2
+Added Pin To Net: NetName=rel1 Pin=T1-1
+Added Pin To Net: NetName=rel2 Pin=T1-2
+Added Pin To Net: NetName=rel4 Pin=T1-4
+Added Pin To Net: NetName=rel5 Pin=T1-5
+Added Pin To Net: NetName=NetPS1_1 Pin=T2-1
+Added Pin To Net: NetName=220V_p Pin=T2-2

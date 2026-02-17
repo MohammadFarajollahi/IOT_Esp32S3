@@ -81,7 +81,7 @@ void sendToServer2(int id, int value, String Data) {
   }
 
   http.addHeader("Content-Type", "application/json");
-  int httpCode = http.POST(out);
+  int httpCode = http.POST(out); //  int httpCode = http.POST(json);
   // int httpCode = http.PUT(out);
 
   if (httpCode > 0) {
