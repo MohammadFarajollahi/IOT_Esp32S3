@@ -1,5 +1,3 @@
-
-
 #include <WiFi.h>
 #include <WiFiUdp.h>
 #include <ArduinoJson.h>
@@ -7,24 +5,30 @@
 
 //*******************lan*****************
 #include <SPI.h>
-#include <Ethernet.h>
+#include <Ethernet_Generic.h>
+#include "TransportProtocol.h"
 
+//SPIClass SPI_LAN(HSPI);
 #define W5500_CS 36
 #define W5500_RST 37
 
-#define SPI_SCK 12
-#define SPI_MISO 13
-#define SPI_MOSI 11
+#define SPI_SCK 2
+#define SPI_MISO 42
+#define SPI_MOSI 1
 
+byte mac[] = { 0x02, 0xAA, 0xBB, 0xCC, 0xDD, 0x21 };
 
-byte mac[] = { 0xDE, 0xAD, 0xBE, 0xEF, 0xFE, 0x01 };
-IPAddress ip(192, 168, 1, 200);  // آی پی سرور
-EthernetServer server(5000);
+IPAddress ip(192, 168, 10, 4);
+IPAddress masterIP(192, 168, 10, 2);
 
-#include "freertos/FreeRTOS.h"
-#include "freertos/semphr.h"
+IPAddress gateway(192, 168, 10, 1);
+IPAddress subnet(255, 255, 255, 0);
 
-SemaphoreHandle_t spiMutex;
+EthernetClient client;
+
+uint16_t seq = 0;
+unsigned long lastSend = 0;
+
 //********************tft*************
 #include <lvgl.h>
 #include <SPI.h>
@@ -105,7 +109,7 @@ const char *ssid = "MASTER-NET";
 const char *password = "12345678";
 
 // ---------- Master ----------
-IPAddress masterIP(192, 168, 4, 1);  // IP Master
+//IPAddress masterIP(192, 168, 4, 1);  // IP Master
 const unsigned int masterPort = 4210;
 Preferences prefs;
 // ---------- UDP ----------
@@ -116,6 +120,7 @@ struct SlaveModule {
   int id;
   int active;
   int slug;
+  String Type;
   String temp;
 };
 
@@ -166,6 +171,8 @@ int WaitSend;
 String SiteData;
 int timehu;
 int RoomHu;
+String payloadLan;
+int CountReleNumber;
 
 int ReleData[10];
 int DataSave[50];  // دیتاهایی که قرار ارسال بشه
@@ -174,7 +181,7 @@ void updateTemperature() {
   if (TempTime >= 5) {
     TempTime = 0;
     sensors.requestTemperatures();
-    roomTemp = sensors.getTempCByIndex(0);
+    roomTemp = sensors.getTempCByIndex(0) - 10;
     DataSave[0] = (int)roomTemp;  // اولین دیتا مربوط به دما
     //DataSave[0] = round(roomTemp);
     ReleData[0] = 1;
@@ -211,6 +218,13 @@ void vTimerCallback(TimerHandle_t xTimer) {
   }
 }
 
+int TFT_CS1 = 3;
+
+
+#define TFT_CS 3
+#define TOUCH_CS 9
+
+
 void setup() {
   Serial.begin(115200);
   LoadFromEEprom();
@@ -218,8 +232,17 @@ void setup() {
   loadLanMode();
   loadButtonNames();
 
-  spiMutex = xSemaphoreCreateMutex();
-
+  if (LanMode == true) {
+    Serial.println("Lan Mode Start...");
+    pinMode(W5500_RST, OUTPUT);
+    digitalWrite(W5500_RST, LOW);
+    delay(200);
+    digitalWrite(W5500_RST, HIGH);
+    delay(500);
+    SPI.begin(SPI_SCK, SPI_MISO, SPI_MOSI, 36);
+    Ethernet.init(36);
+    Ethernet.begin(mac, ip, gateway, gateway, subnet);
+  }
 
   //***LVGL***
   String LVGL_Arduino = "Hello Arduino! ";
@@ -231,29 +254,29 @@ void setup() {
 
   tft.begin();        /* TFT init */
   tft.setRotation(1); /* Landscape orientation, flipped */
-  // uint16_t calData[] = { 239, 203, 175, 3880, 3777, 210, 3870, 3885 };
-  // //tft.setTouchCalibrate(calData);
-  // lv_init();
-  // lv_disp_draw_buf_init(&draw_buf, buf, NULL, screenWidth * screenHeight / 10);
-  // static lv_disp_drv_t disp_drv;
-  // lv_disp_drv_init(&disp_drv);
-  // disp_drv.hor_res = screenWidth;
-  // disp_drv.ver_res = screenHeight;
-  // disp_drv.flush_cb = my_disp_flush;
-  // disp_drv.draw_buf = &draw_buf;
-  // lv_disp_drv_register(&disp_drv);
-  // static lv_indev_drv_t indev_drv;
-  // lv_indev_drv_init(&indev_drv);
-  // indev_drv.type = LV_INDEV_TYPE_POINTER;
-  // indev_drv.read_cb = my_touchpad_read;
-  // lv_indev_drv_register(&indev_drv);
+  uint16_t calData[] = { 239, 203, 175, 3880, 3777, 210, 3870, 3885 };
+  //tft.setTouchCalibrate(calData);
+  lv_init();
+  lv_disp_draw_buf_init(&draw_buf, buf, NULL, screenWidth * screenHeight / 10);
+  static lv_disp_drv_t disp_drv;
+  lv_disp_drv_init(&disp_drv);
+  disp_drv.hor_res = screenWidth;
+  disp_drv.ver_res = screenHeight;
+  disp_drv.flush_cb = my_disp_flush;
+  disp_drv.draw_buf = &draw_buf;
+  lv_disp_drv_register(&disp_drv);
+  static lv_indev_drv_t indev_drv;
+  lv_indev_drv_init(&indev_drv);
+  indev_drv.type = LV_INDEV_TYPE_POINTER;
+  indev_drv.read_cb = my_touchpad_read;
+  lv_indev_drv_register(&indev_drv);
 
-  // create_settings();
-  // create_screen2();
-  // create_main_screen();
-  // lv_scr_load(screenMain);
-  // lv_obj_set_style_bg_color(lv_scr_act(), lv_color_white(), 0);
-  // lv_obj_set_style_bg_opa(lv_scr_act(), LV_OPA_COVER, 0);
+  create_settings();
+  create_screen2();
+  create_main_screen();
+  lv_scr_load(screenMain);
+  lv_obj_set_style_bg_color(lv_scr_act(), lv_color_white(), 0);
+  lv_obj_set_style_bg_opa(lv_scr_act(), LV_OPA_COVER, 0);
   //****************************************
 
   sensors.begin();
@@ -267,17 +290,11 @@ void setup() {
 
   //  digitalWrite(LcdBackLight, 1);
   ledcAttach(PWM_PIN, PWM_FREQ, PWM_RESOLUTION);
-  ledcWrite(PWM_PIN, 256);  // شدت نور
-
-
+  ledcWrite(PWM_PIN, 150);  // شدت نور
   // pinMode(button1, INPUT_PULLUP);
   // pinMode(button2, INPUT_PULLUP);
   // pinMode(button3, INPUT_PULLUP);
   // pinMode(button4, INPUT_PULLUP);
-
-
-
-
   // ساخت تایمر نرم‌افزاری 1 ثانیه
   xTimer1sec = xTimerCreate(
     "Timer1s",            // نام تایمر
@@ -293,22 +310,7 @@ void setup() {
     Serial.println("Timer create error!");
   }
 
-  if (LanMode == true) {
-    pinMode(W5500_RST, OUTPUT);
-    digitalWrite(W5500_RST, LOW);
-    delay(100);
-    digitalWrite(W5500_RST, HIGH);
-    delay(100);
 
-    SPI.begin(SPI_SCK, SPI_MISO, SPI_MOSI, W5500_CS);
-    Ethernet.init(W5500_CS);
-
-    Ethernet.begin(mac, ip);
-    server.begin();
-
-    Serial.print("Server IP: ");
-    Serial.println(Ethernet.localIP());
-  }
 
   if (LanMode == false) {
     WiFi.begin(ssid, password);
@@ -336,20 +338,10 @@ void setup() {
 //                         Main Loop
 //****************************************************************
 void loop() {
-  digitalWrite(W5500_CS, HIGH);
-  if (xSemaphoreTake(spiMutex, portMAX_DELAY)) {
-
-    //lv_timer_handler(); /* let the GUI do its work */
-    tft.fillScreen(TFT_BLACK);
-    tft.drawString("Hello", 10, 10);
-    xSemaphoreGive(spiMutex);
-  }
-
-  delay(10);
-  // updateClock();
-  // updateTemperature();
-  // updaterotobat();
-
+  lv_timer_handler();
+  updateClock();
+  updateTemperature();
+  updaterotobat();
   if (timeSend >= 3) {
     WaitSend = 0;
     timeSend = 0;
@@ -358,54 +350,40 @@ void loop() {
       DataRequest();
       ensureWiFiConnected();
     }
-  }
-  if (LanMode == true) {
-    digitalWrite(3, HIGH);
-    digitalWrite(9, HIGH);
-    if (xSemaphoreTake(spiMutex, portMAX_DELAY)) {
-      EthernetClient client = server.available();
-
-      if (client) {
-        Serial.println("Client Connected");
-
-        while (client.connected()) {
-          if (client.available()) {
-            String data = client.readStringUntil('\n');
-            Serial.print("Received: ");
-            Serial.println(data);
-
-            // ارسال پاسخ
-            client.println("OK");
-          }
-        }
-
-        client.stop();
-        Serial.println("Client Disconnected");
+    if (LanMode == true) {
+      if (!client.connected()) {
+        client.connect(masterIP, 5000);
+        delay(100);
+        Serial.println("Lan Disconected!");
+        DataRequestTimer = 25;
+        //return;
       }
-
-
-      xSemaphoreGive(spiMutex);
+      LanDataRequest();
+      LansendHello();
+     
     }
   }
 
-  //if (GotoSetting == 0 && LanMode == false) handleUdpSlave();
+
+  if (GotoSetting == 0 && LanMode == false) handleUdpSlave();
+  if (GotoSetting == 0 && LanMode == true) receivePackets();
 
   //*****************************Data Send**********************
-  // if (DataSendToSite >= 60) {
-  //   DataSendToSite = 0;
-  //   int DataCount = 0;
-  //   for (int j = 0; j < mapCount; j++) {
-  //     if (mapIds[j] == mapIdsData[j]) {
+  if (DataSendToSite >= 60) {
+    DataSendToSite = 0;
+    int DataCount = 0;
+    for (int j = 0; j < mapCount; j++) {
+      if (mapIds[j] == mapIdsData[j]) {
 
-  //       Serial.print("Data Send to site:");
-  //       Serial.println(mapIdsData[j]);
-  //       Serial.print("Data:");
-  //       Serial.println(DataSave[DataCount]);
-  //       sendStateChangeToMaster2(mapIdsData[j], ReleData[DataCount], DataSave[DataCount]);
-  //       ++DataCount;
-  //     }
-  //   }
-  // }
+        Serial.print("Data Send to site:");
+        Serial.println(mapIdsData[j]);
+        Serial.print("Data:");
+        Serial.println(DataSave[DataCount]);
+        sendStateChangeToMaster2(mapIdsData[j], ReleData[DataCount], DataSave[DataCount]);
+        ++DataCount;
+      }
+    }
+  }
 
   //*******Ui Button*******
   if (UiButtonSet == 1) {
@@ -503,6 +481,21 @@ void sendHello() {  // برای دریافت دیتای map
     udp.endPacket();
   }
 }
+void LansendHello() {  // برای دریافت دیتای map
+  if (FirstMap == 0) {
+    Serial.println("Get Maps...");
+    DynamicJsonDocument doc(1024);
+    doc["cmd"] = "hello";
+    doc["slave_id"] = slave_id;
+    String msg;
+    serializeJson(doc, msg);
+
+    String packet = buildPacket(seq++, "DATA", msg);
+    client.println(packet);
+    Serial.println("Packet Sent");
+  }
+}
+
 
 //******check connecton*******
 void ensureWiFiConnected() {

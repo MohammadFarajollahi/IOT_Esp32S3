@@ -10,20 +10,21 @@
 
 //***lan***
 #include <SPI.h>
-#include <Ethernet.h>
-
+#include <Ethernet_Generic.h>
+#include "TransportProtocol.h"
+#define MAX_CLIENTS 5
 #define W5500_CS 36
 #define W5500_RST 37
-
 #define SPI_SCK 12
 #define SPI_MISO 13
 #define SPI_MOSI 11
-
-byte mac[] = { 0xDE, 0xAD, 0xBE, 0xEF, 0xFE, 0x02 };
-IPAddress ip(192, 168, 1, 201);      // آی پی کلاینت
-IPAddress server(192, 168, 1, 200);  // آی پی سرور
-
-EthernetClient client;
+byte mac[] = { 0x02, 0xAA, 0xBB, 0xCC, 0xDD, 0x10 };
+IPAddress ip(192, 168, 10, 2);
+IPAddress gateway(192, 168, 10, 1);
+IPAddress subnet(255, 255, 255, 0);
+EthernetServer server(5000);
+EthernetClient clients[MAX_CLIENTS];
+uint16_t lastSeq = 0;
 
 // ------------ API ------------
 String apiGetUrl = "http://iot.pi8.ir/api/v2/device/get/ca356af3-b3eb-4083-a346-eff567a50f36";
@@ -175,7 +176,7 @@ int ChangeServerData;
 HardwareSerial hwSerial(2);
 int timeCount;
 String ReadString;
-
+uint16_t seq;
 bool LanMode = false;
 
 void setup() {
@@ -191,17 +192,13 @@ void setup() {
     Serial.println("Start Lan Mode...");
     pinMode(W5500_RST, OUTPUT);
     digitalWrite(W5500_RST, LOW);
-    delay(100);
+    delay(200);
     digitalWrite(W5500_RST, HIGH);
-    delay(100);
-
+    delay(500);
     SPI.begin(SPI_SCK, SPI_MISO, SPI_MOSI, W5500_CS);
     Ethernet.init(W5500_CS);
-
-    Ethernet.begin(mac, ip);
-
-    Serial.print("Client IP: ");
-    Serial.println(Ethernet.localIP());
+    Ethernet.begin(mac, ip, gateway, gateway, subnet);
+    server.begin();
   }
 
   hwSerial.begin(9600, SERIAL_8N1, 8, 18);  //(rx,tx)
@@ -210,40 +207,40 @@ void setup() {
   pinMode(Rele3, OUTPUT);
   pinMode(Rele4, OUTPUT);
 
-  if (LanMode == false) {
-    WiFi.mode(WIFI_STA);
-    WiFi.begin(ssid, password);
-    //WiFi.begin("F3", "rakhsh70");
-    Serial.print("Connecting");
-    // while (WiFi.status() != WL_CONNECTED) {
-    //   delay(500);
-    //   Serial.print(".");
-    // }
+  //if (LanMode == false) {
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(ssid, password);
+  //WiFi.begin("F3", "rakhsh70");
+  Serial.print("Connecting");
+  // while (WiFi.status() != WL_CONNECTED) {
+  //   delay(500);
+  //   Serial.print(".");
+  // }
 
-    Serial.println("\nWiFi Connected!");
-    Serial.print("Local IP: ");
-    Serial.println(WiFi.localIP());
+  Serial.println("\nWiFi Connected!");
+  Serial.print("Local IP: ");
+  Serial.println(WiFi.localIP());
 
-    Serial.print("Gateway IP: ");
-    Serial.println(WiFi.gatewayIP());
+  Serial.print("Gateway IP: ");
+  Serial.println(WiFi.gatewayIP());
 
-    Serial.print("DNS1: ");
-    Serial.println(WiFi.dnsIP(0));
+  Serial.print("DNS1: ");
+  Serial.println(WiFi.dnsIP(0));
 
-    Serial.print("DNS2: ");
-    Serial.println(WiFi.dnsIP(1));
+  Serial.print("DNS2: ");
+  Serial.println(WiFi.dnsIP(1));
 
-    delay(2000);
+  delay(2000);
 
 
-    // ---------------- 2: Start AP ----------------
-    WiFi.softAP(ap_ssid, ap_pass);
-    Serial.println("AP Started!");
-    Serial.print("AP IP: ");
-    Serial.println(WiFi.softAPIP());  // همیشه 192.168.4.1
-    udp.begin(udpPort);
-    Serial.println("UDP Started on port " + String(udpPort));
-  }
+  // ---------------- 2: Start AP ----------------
+  WiFi.softAP(ap_ssid, ap_pass);
+  Serial.println("AP Started!");
+  Serial.print("AP IP: ");
+  Serial.println(WiFi.softAPIP());  // همیشه 192.168.4.1
+  udp.begin(udpPort);
+  Serial.println("UDP Started on port " + String(udpPort));
+  //}
 
   pinMode(RS485_DE_PIN, OUTPUT);
   digitalWrite(RS485_DE_PIN, LOW);  // ابتدا در حالت دریافت
@@ -281,8 +278,6 @@ void setup() {
     Serial.println("Timer create error!");
   }
 
-
-
   hwSerial.println("Check Stm32");
 }
 
@@ -290,25 +285,8 @@ void loop() {
   wifi_();
   if (LanMode == false) processUdpPacket();
   if (LanMode == true) {
-    delay(1000);
-    if (client.connect(server, 5000)) {
-      Serial.println("Connected to server");
-
-      client.println("Hello From ESP32 Client");
-
-      while (client.connected()) {
-        if (client.available()) {
-          String response = client.readStringUntil('\n');
-          Serial.print("Server Response: ");
-          Serial.println(response);
-          break;
-        }
-      }
-
-      client.stop();
-    } else {
-      Serial.println("Connection Failed");
-    }
+    checkNewClients();
+    handleClients();
   }
   Setting();
   HMICheck();
@@ -385,5 +363,216 @@ void processUdpPacket() {
     }
   }
 }
+
+
+
+//--------------------------------lan------------------------------------------
+
+
+void checkNewClients() {
+  EthernetClient newClient = server.available();
+
+  if (newClient) {
+    for (int i = 0; i < MAX_CLIENTS; i++) {
+      // اگر slot خالی یا disconnected بود
+      if (!clients[i] || !clients[i].connected()) {
+        clients[i].stop();
+        clients[i] = newClient;
+
+        Serial.print("Slave Connected Slot ");
+        Serial.println(i);
+
+        break;
+      }
+    }
+  }
+}
+
+
+//--------------------------------
+
+void handleClients() {
+
+  for (int i = 0; i < MAX_CLIENTS; i++) {
+
+    // اگر client وجود دارد
+    if (clients[i]) {
+
+      // اگر اتصال قطع شده
+      if (!clients[i].connected()) {
+
+        Serial.print("Slave Disconnected Slot ");
+        Serial.println(i);
+
+        clients[i].stop();
+        continue;
+      }
+
+      // اگر دیتا رسیده
+      if (clients[i].available()) {
+
+        String packet = clients[i].readStringUntil('#');
+        packet += "#";
+
+
+        String type;
+        String payload;
+
+        if (parsePacket(packet, seq, type, payload)) {
+          Serial.println("Payload:");
+          Serial.println(payload);
+          //*********json Read*******
+          char msg[1024];
+          //msg = payload.c_str();
+          payload.toCharArray(msg, 1024);
+          DynamicJsonDocument doc(1024);
+          DeserializationError err = deserializeJson(doc, msg);
+          if (!err) {
+            //**************************map*********************
+            String cmd = doc["cmd"];
+            if (cmd == "DataRequest") {
+              Serial.println("DataRequest...");
+
+              // udp.beginPacket(udp.remoteIP(), udp.remotePort());
+              // udp.print(SiteData);
+              // udp.endPacket();
+              String packet = buildPacket(seq++, "DATA", SiteData);
+              // String ack = buildPacket(seq, "ACK", "OK");
+              clients[i].println(packet);
+            }
+
+            if (cmd == "hello") {
+              int slave_id = doc["slave_id"];
+              Serial.print("slave id:");
+              Serial.println(slave_id);
+
+              nodes[nodeCount].slave_id = slave_id;
+              nodes[nodeCount].ip = ip;
+              //nodes[nodeCount].port = port;
+              nodeCount = slave_id;
+
+              //sendMapToSlave(nodes[nodeCount]);
+              DynamicJsonDocument doc(512);
+              doc["cmd"] = "map";
+              doc["slave_id"] = nodes[nodeCount].slave_id;
+              JsonArray arr = doc.createNestedArray("ids");
+
+              for (int i = 0; i < nodes[nodeCount].idCount; i++) {
+                arr.add(nodes[nodeCount].ids[i]);
+              }
+              String output;
+              serializeJson(doc, output);
+              Serial.println(output);
+
+              String packet = buildPacket(seq++, "DATA", output);
+              clients[i].println(packet);
+
+              nodeCount++;
+            }
+
+
+            //**************************************Change Srate Send To Server****************************
+            //**************************************Change Srate Send To Server****************************
+            if (cmd == "state_change") {
+              int id = doc["id"];
+              int value = doc["value"];
+              String data = doc["data"];
+
+              // آپدیت ماژول داخلی
+              for (int i = 0; i < modulesCount; i++) {
+                if (modules[i].id == id) {
+                  modules[i].id == id;
+                  modules[i].active = value;
+                  modules[i].temp = data;
+                  break;
+                }
+              }
+              WaitForSend = 1;
+              sendToServer2(id, value, data);
+            }
+
+          } else {
+            Serial.print("JSON Error: ");
+            Serial.println(err.c_str());
+          }
+
+
+
+          // ارسال ACK
+          // String ack = buildPacket(seq, "ACK", "OK");
+          // clients[i].println(ack);
+        }
+      }
+    }
+  }
+}
+
+
+
+
+//Test
+// void checkNewClients() {
+//   EthernetClient newClient = server.available();
+
+//   if (newClient) {
+//     for (int i = 0; i < MAX_CLIENTS; i++) {
+//       // اگر slot خالی یا disconnected بود
+//       if (!clients[i] || !clients[i].connected()) {
+//         clients[i].stop();
+//         clients[i] = newClient;
+
+//         Serial.print("Slave Connected Slot ");
+//         Serial.println(i);
+
+//         break;
+//       }
+//     }
+//   }
+// }
+
+
+// //--------------------------------
+
+// void handleClients() {
+
+//   for (int i = 0; i < MAX_CLIENTS; i++) {
+
+//     // اگر client وجود دارد
+//     if (clients[i]) {
+
+//       // اگر اتصال قطع شده
+//       if (!clients[i].connected()) {
+
+//         Serial.print("Slave Disconnected Slot ");
+//         Serial.println(i);
+
+//         clients[i].stop();
+//         continue;
+//       }
+
+//       // اگر دیتا رسیده
+//       if (clients[i].available()) {
+
+//         String packet = clients[i].readStringUntil('#');
+//         packet += "#";
+
+//         uint16_t seq;
+//         String type;
+//         String payload;
+
+//         if (parsePacket(packet, seq, type, payload)) {
+
+//           Serial.println("Payload:");
+//           Serial.println(payload);
+
+//           // ارسال ACK
+//           String ack = buildPacket(seq, "ACK", "OK");
+//           clients[i].println(ack);
+//         }
+//       }
+//     }
+//   }
+// }
+
 
 

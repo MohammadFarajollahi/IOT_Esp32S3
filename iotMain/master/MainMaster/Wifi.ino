@@ -1,4 +1,13 @@
 
+void sendToAllClients(String payload) {
+  for (int i = 0; i < MAX_CLIENTS; i++) {
+    if (clients[i] && clients[i].connected()) {
+      clients[i].println(payload);
+      Serial.print("Sent to client slot ");
+      Serial.println(i);
+    }
+  }
+}
 
 
 void readData() {
@@ -28,17 +37,24 @@ void readData() {
         parseServerJson(payload);
         Serial.println("JSON:");
         Serial.println(payload);
-        udp.beginPacket("192.168.4.255", 4210);  // Broadcast صحیح
-        udp.print(payload);
-        udp.endPacket();
+        if (LanMode == false) {
+          udp.beginPacket("192.168.4.255", 4210);  // Broadcast صحیح
+          udp.print(payload);
+          udp.endPacket();
+        }
+        if (LanMode == true) {
+          String packet = buildPacket(seq++, "DATA", payload);
+          sendToAllClients(packet);
+        }
       }
-    }
-  } else {
-    Serial.print("HTTP GET ERROR: ");
-    Serial.println(httpCode);
-  }
 
-  http.end();
+    } else {
+      Serial.print("HTTP GET ERROR: ");
+      Serial.println(httpCode);
+    }
+
+    http.end();
+  }
 }
 
 

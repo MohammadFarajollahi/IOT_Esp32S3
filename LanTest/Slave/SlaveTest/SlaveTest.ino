@@ -2,12 +2,13 @@
 #include <Ethernet_Generic.h>
 #include "TransportProtocol.h"
 
+//SPIClass SPI_LAN(HSPI);
 #define W5500_CS 36
 #define W5500_RST 37
 
-#define SPI_SCK 12
-#define SPI_MISO 13
-#define SPI_MOSI 11
+#define SPI_SCK 2
+#define SPI_MISO 42
+#define SPI_MOSI 1
 
 byte mac[] = { 0x02, 0xAA, 0xBB, 0xCC, 0xDD, 0x21 };
 
@@ -33,11 +34,12 @@ void setup() {
   digitalWrite(W5500_RST, HIGH);
   delay(500);
 
-  SPIClass SPI_LAN(HSPI);
+  
 
-  SPI_LAN.begin(12, 13, 11, 36);
+  SPI.begin(SPI_SCK, SPI_MISO, SPI_MOSI, 36);
+  
   Ethernet.init(36);
-  Ethernet.begin(mac, ip, gateway, gateway, subnet);
+   Ethernet.begin(mac, ip, gateway, gateway, subnet);
 }
 
 //--------------------------------

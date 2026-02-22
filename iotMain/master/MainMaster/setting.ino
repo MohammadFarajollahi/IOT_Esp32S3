@@ -1,5 +1,5 @@
 /*
-{ "map":[ {"slave_id":0,"ids":[1,2,3,4,5,6]}, {"slave_id":1,"ids":[7,8]}, {"slave_id":2,"ids":[9,10]} ] }
+{ "map":[ {"slave_id":0,"ids":[1,2,3,4,5,6]}, {"slave_id":1,"ids":[7,8,9]}, {"slave_id":2,"ids":[9,10]} ] }
 */
 void Setting() {
 
@@ -52,13 +52,26 @@ void Setting() {
     }
     //////////send to all/////
     // DynamicJsonDocument doc(256);
-    doc["cmd"] = "NewMap";
-    doc["slave_id"] = 0;
-    String msg;
-    serializeJson(doc, msg);
-    udp.beginPacket("192.168.4.255", 4210);  // Broadcast صحیح
-    udp.print(msg);
-    udp.endPacket();
+    if (LanMode == false) {
+      doc["cmd"] = "NewMap";
+      doc["slave_id"] = 0;
+      String msg;
+      serializeJson(doc, msg);
+      udp.beginPacket("192.168.4.255", 4210);  // Broadcast صحیح
+      udp.print(msg);
+      udp.endPacket();
+    }
+
+    if (LanMode == true) {
+      doc["cmd"] = "NewMap";
+      doc["slave_id"] = 0;
+      String msg;
+      serializeJson(doc, msg);
+      Serial.print("Map_Lan_Data:");
+      Serial.println(msg);
+      String packet = buildPacket(seq++, "DATA", msg);
+      sendToAllClients(packet);
+    }
     /////////////////////////
     LoadMasterEEprom(nodes[0]);
   }
@@ -137,7 +150,7 @@ void ReadFiles(String msg) {
     Serial.print(" -> ids: ");
     for (int i = 0; i < mapCount; i++) {
       mapIds2[i] = arr[i];
-       Serial.print(mapIds2[i]);
+      Serial.print(mapIds2[i]);
       Serial.print(" ");
     }
   }
@@ -158,13 +171,14 @@ void sendMapToSlave(Node &node) {
   String output;
   serializeJson(doc, output);
   Serial.println(output);
+
   udp.beginPacket(udp.remoteIP(), udp.remotePort());
   udp.print(output);
   udp.endPacket();
 }
 
 
-void ReadLanModeEEprom(){
+void ReadLanModeEEprom() {
   prefs.begin("ُSetting", false);
   LanMode = prefs.getBool("Lan", false);
   prefs.end();
@@ -175,5 +189,4 @@ void ReadLanModeEEprom(){
     Serial.println("Lan mode off");
     int_register_send(0, LanMode_Adress);
   }
-
 }
