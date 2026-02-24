@@ -10,21 +10,33 @@
 
 //***lan***
 #include <SPI.h>
-#include <Ethernet_Generic.h>
+#include <ETH.h>
 #include "TransportProtocol.h"
+
 #define MAX_CLIENTS 5
+
 #define W5500_CS 36
 #define W5500_RST 37
+
 #define SPI_SCK 12
 #define SPI_MISO 13
 #define SPI_MOSI 11
-byte mac[] = { 0x02, 0xAA, 0xBB, 0xCC, 0xDD, 0x10 };
+
 IPAddress ip(192, 168, 10, 2);
 IPAddress gateway(192, 168, 10, 1);
 IPAddress subnet(255, 255, 255, 0);
-EthernetServer server(5000);
-EthernetClient clients[MAX_CLIENTS];
+
+NetworkServer server(5000);
+NetworkClient clients[MAX_CLIENTS];
+unsigned long clientLastActivity[MAX_CLIENTS] = { 0 };  // Timestamp of last activity per client
+
 uint16_t lastSeq = 0;
+
+static bool eth_connected = false;
+
+const unsigned long CLIENT_TIMEOUT = 60000UL;  // 5 seconds inactivity timeout
+unsigned long lastLinkCheck = 0;
+const unsigned long LINK_CHECK_INTERVAL = 1500;  // Check link every 1 second
 
 // ------------ API ------------
 String apiGetUrl = "http://iot.pi8.ir/api/v2/device/get/ca356af3-b3eb-4083-a346-eff567a50f36";
@@ -179,6 +191,52 @@ String ReadString;
 uint16_t seq;
 bool LanMode = false;
 
+
+//**********************LAN*********************
+
+// Ethernet event handler
+void onEthEvent(arduino_event_id_t event, arduino_event_info_t info) {
+  switch (event) {
+    case ARDUINO_EVENT_ETH_START:
+      Serial.println("ETH Started");
+      ETH.setHostname("esp32-master");
+      break;
+    case ARDUINO_EVENT_ETH_CONNECTED:
+      Serial.println("ETH Connected");
+      break;
+    case ARDUINO_EVENT_ETH_GOT_IP:
+      Serial.println("ETH Got IP");
+      Serial.println(ETH.localIP());
+      eth_connected = true;
+      server.begin();
+      break;
+    case ARDUINO_EVENT_ETH_DISCONNECTED:
+      Serial.println("ETH Disconnected");
+      eth_connected = false;
+      closeAllClients();
+      break;
+    case ARDUINO_EVENT_ETH_STOP:
+      Serial.println("ETH Stopped");
+      eth_connected = false;
+      break;
+    default:
+      break;
+  }
+}
+
+// Close all clients and reset activity timestamps
+void closeAllClients() {
+  for (int i = 0; i < MAX_CLIENTS; i++) {
+    if (clients[i]) {
+      clients[i].stop();
+      clientLastActivity[i] = 0;
+      Serial.print("Closed client slot: ");
+      Serial.println(i);
+    }
+  }
+}
+
+
 void setup() {
   Serial.begin(115200);
 
@@ -190,15 +248,22 @@ void setup() {
 
   if (LanMode == true) {
     Serial.println("Start Lan Mode...");
+
     pinMode(W5500_RST, OUTPUT);
     digitalWrite(W5500_RST, LOW);
     delay(200);
     digitalWrite(W5500_RST, HIGH);
     delay(500);
+
+    Network.onEvent(onEthEvent);
+
     SPI.begin(SPI_SCK, SPI_MISO, SPI_MOSI, W5500_CS);
-    Ethernet.init(W5500_CS);
-    Ethernet.begin(mac, ip, gateway, gateway, subnet);
-    server.begin();
+
+    ETH.begin(ETH_PHY_W5500, 1, W5500_CS, -1, W5500_RST, SPI);  // PHY_ADDR=1 (adjust if needed)
+
+    ETH.config(ip, gateway, subnet, gateway);
+
+    Serial.println("MASTER READY - Waiting for ETH link...");
   }
 
   hwSerial.begin(9600, SERIAL_8N1, 8, 18);  //(rx,tx)
@@ -285,6 +350,28 @@ void loop() {
   wifi_();
   if (LanMode == false) processUdpPacket();
   if (LanMode == true) {
+    // Manual link check to detect disconnects if event misses it
+    if (millis() - lastLinkCheck > LINK_CHECK_INTERVAL) {
+      lastLinkCheck = millis();
+      if (!ETH.linkUp()) {
+        if (eth_connected) {
+          Serial.println("Manual detect: ETH link down");
+          eth_connected = false;
+          closeAllClients();
+        }
+      } else {
+        if (!eth_connected) {
+          Serial.println("Manual detect: ETH link up");
+          eth_connected = true;
+          server.begin();
+        }
+      }
+    }
+
+    if (!eth_connected) {
+      delay(500);
+      return;
+    }
     checkNewClients();
     handleClients();
   }
@@ -369,210 +456,163 @@ void processUdpPacket() {
 //--------------------------------lan------------------------------------------
 
 
+// Accept new clients
 void checkNewClients() {
-  EthernetClient newClient = server.available();
-
+  NetworkClient newClient = server.available();
   if (newClient) {
+    int freeSlot = -1;
     for (int i = 0; i < MAX_CLIENTS; i++) {
-      // اگر slot خالی یا disconnected بود
       if (!clients[i] || !clients[i].connected()) {
-        clients[i].stop();
-        clients[i] = newClient;
-
-        Serial.print("Slave Connected Slot ");
-        Serial.println(i);
-
+        freeSlot = i;
         break;
       }
     }
+
+    if (freeSlot != -1) {
+      if (clients[freeSlot]) clients[freeSlot].stop();
+      clients[freeSlot] = newClient;
+      clientLastActivity[freeSlot] = millis();
+      Serial.print("Slave Connected - Slot: ");
+      Serial.println(freeSlot);
+    } else {
+      // No free slots: reject new client
+      newClient.stop();
+      Serial.println("No free slots for new client - Rejected");
+    }
   }
 }
+
 
 
 //--------------------------------
 
+// Handle clients with timeout
 void handleClients() {
-
   for (int i = 0; i < MAX_CLIENTS; i++) {
-
-    // اگر client وجود دارد
-    if (clients[i]) {
-
-      // اگر اتصال قطع شده
-      if (!clients[i].connected()) {
-
-        Serial.print("Slave Disconnected Slot ");
-        Serial.println(i);
-
-        clients[i].stop();
-        continue;
-      }
-
-      // اگر دیتا رسیده
+    if (clients[i] && clients[i].connected()) {
       if (clients[i].available()) {
-
-        String packet = clients[i].readStringUntil('#');
-        packet += "#";
-
-
-        String type;
-        String payload;
-
-        if (parsePacket(packet, seq, type, payload)) {
-          Serial.println("Payload:");
-          Serial.println(payload);
-          //*********json Read*******
-          char msg[1024];
-          //msg = payload.c_str();
-          payload.toCharArray(msg, 1024);
-          DynamicJsonDocument doc(1024);
-          DeserializationError err = deserializeJson(doc, msg);
-          if (!err) {
-            //**************************map*********************
-            String cmd = doc["cmd"];
-            if (cmd == "DataRequest") {
-              Serial.println("DataRequest...");
-
-              // udp.beginPacket(udp.remoteIP(), udp.remotePort());
-              // udp.print(SiteData);
-              // udp.endPacket();
-              String packet = buildPacket(seq++, "DATA", SiteData);
-              // String ack = buildPacket(seq, "ACK", "OK");
-              clients[i].println(packet);
-            }
-
-            if (cmd == "hello") {
-              int slave_id = doc["slave_id"];
-              Serial.print("slave id:");
-              Serial.println(slave_id);
-
-              nodes[nodeCount].slave_id = slave_id;
-              nodes[nodeCount].ip = ip;
-              //nodes[nodeCount].port = port;
-              nodeCount = slave_id;
-
-              //sendMapToSlave(nodes[nodeCount]);
-              DynamicJsonDocument doc(512);
-              doc["cmd"] = "map";
-              doc["slave_id"] = nodes[nodeCount].slave_id;
-              JsonArray arr = doc.createNestedArray("ids");
-
-              for (int i = 0; i < nodes[nodeCount].idCount; i++) {
-                arr.add(nodes[nodeCount].ids[i]);
-              }
-              String output;
-              serializeJson(doc, output);
-              Serial.println(output);
-
-              String packet = buildPacket(seq++, "DATA", output);
-              clients[i].println(packet);
-
-              nodeCount++;
-            }
-
-
-            //**************************************Change Srate Send To Server****************************
-            //**************************************Change Srate Send To Server****************************
-            if (cmd == "state_change") {
-              int id = doc["id"];
-              int value = doc["value"];
-              String data = doc["data"];
-
-              // آپدیت ماژول داخلی
-              for (int i = 0; i < modulesCount; i++) {
-                if (modules[i].id == id) {
-                  modules[i].id == id;
-                  modules[i].active = value;
-                  modules[i].temp = data;
-                  break;
-                }
-              }
-              WaitForSend = 1;
-              sendToServer2(id, value, data);
-            }
-
-          } else {
-            Serial.print("JSON Error: ");
-            Serial.println(err.c_str());
+        String packet = "";
+        unsigned long timeout = millis() + 1000;
+        while (millis() < timeout && !packet.endsWith("#")) {
+          if (clients[i].available()) {
+            packet += (char)clients[i].read();
           }
+        }
+
+        if (packet.endsWith("#")) {
+          uint16_t seq;
+          String type;
+          String payload;
+
+          if (parsePacket(packet, seq, type, payload)) {
+            Serial.println("Payload:");
+            Serial.println(payload);
+            // String ack = buildPacket(seq, "ACK", "OK");
+            // clients[i].print(ack);
+            //*********json Read*******
+            char msg[1024];
+            //msg = payload.c_str();
+            payload.toCharArray(msg, 1024);
+            DynamicJsonDocument doc(1024);
+            DeserializationError err = deserializeJson(doc, msg);
+            if (!err) {
+              //**************************map*********************
+              String cmd = doc["cmd"];
+
+              if (cmd == "PING") {
+                clientLastActivity[i] = millis();
+                Serial.println("PING received → activity updated");
+              }
+
+              if (cmd == "DataRequest") {
+                Serial.println("DataRequest...");
+                String packet = buildPacket(seq++, "DATA", SiteData);
+                clients[i].println(packet);
+              }
+
+              if (cmd == "hello") {
+                int slave_id = doc["slave_id"];
+                Serial.print("slave id:");
+                Serial.println(slave_id);
+
+                nodes[nodeCount].slave_id = slave_id;
+                nodes[nodeCount].ip = ip;
+                //nodes[nodeCount].port = port;
+                nodeCount = slave_id;
+
+                //sendMapToSlave(nodes[nodeCount]);
+                DynamicJsonDocument doc(512);
+                doc["cmd"] = "map";
+                doc["slave_id"] = nodes[nodeCount].slave_id;
+                JsonArray arr = doc.createNestedArray("ids");
+
+                for (int i = 0; i < nodes[nodeCount].idCount; i++) {
+                  arr.add(nodes[nodeCount].ids[i]);
+                }
+                String output;
+                serializeJson(doc, output);
+                Serial.println(output);
+
+                String packet = buildPacket(seq++, "DATA", output);
+                clients[i].println(packet);
+
+                nodeCount++;
+              }
 
 
+              //**************************************Change Srate Send To Server****************************
+              //**************************************Change Srate Send To Server****************************
+              if (cmd == "state_change") {
+                int id = doc["id"];
+                int value = doc["value"];
+                String data = doc["data"];
 
-          // ارسال ACK
-          // String ack = buildPacket(seq, "ACK", "OK");
-          // clients[i].println(ack);
+                // آپدیت ماژول داخلی
+                for (int i = 0; i < modulesCount; i++) {
+                  if (modules[i].id == id) {
+                    modules[i].id == id;
+                    modules[i].active = value;
+                    modules[i].temp = data;
+                    break;
+                  }
+                }
+                WaitForSend = 1;
+                sendToServer2(id, value, data);
+              }
+
+            } else {
+              Serial.print("JSON Error: ");
+              Serial.println(err.c_str());
+            }
+
+            // Update last activity
+            clientLastActivity[i] = millis();
+          } else {
+            Serial.println("Invalid packet received");
+          }
+        } else {
+          Serial.println("Incomplete/timeout packet");
+          while (clients[i].available()) clients[i].read();
+        }
+      } else {
+        // Check for inactivity timeout
+        // if (millis() - clientLastActivity[i] > CLIENT_TIMEOUT) {
+        //   Serial.print("Client timeout - Slot: ");
+        //   Serial.println(i);
+        //   clients[i].stop();
+        //   clientLastActivity[i] = 0;
+        // }
+        if (millis() - clientLastActivity[i] > CLIENT_TIMEOUT) {
+          Serial.printf("Client timeout (idle >60s) - Slot: %d\n", i);
+          clients[i].stop();
+          clientLastActivity[i] = 0;
         }
       }
+    } else if (clients[i]) {
+      clients[i].stop();
+      clientLastActivity[i] = 0;
+      Serial.print("Slave Disconnected - Slot: ");
+      Serial.println(i);
     }
   }
 }
-
-
-
-
-//Test
-// void checkNewClients() {
-//   EthernetClient newClient = server.available();
-
-//   if (newClient) {
-//     for (int i = 0; i < MAX_CLIENTS; i++) {
-//       // اگر slot خالی یا disconnected بود
-//       if (!clients[i] || !clients[i].connected()) {
-//         clients[i].stop();
-//         clients[i] = newClient;
-
-//         Serial.print("Slave Connected Slot ");
-//         Serial.println(i);
-
-//         break;
-//       }
-//     }
-//   }
-// }
-
-
-// //--------------------------------
-
-// void handleClients() {
-
-//   for (int i = 0; i < MAX_CLIENTS; i++) {
-
-//     // اگر client وجود دارد
-//     if (clients[i]) {
-
-//       // اگر اتصال قطع شده
-//       if (!clients[i].connected()) {
-
-//         Serial.print("Slave Disconnected Slot ");
-//         Serial.println(i);
-
-//         clients[i].stop();
-//         continue;
-//       }
-
-//       // اگر دیتا رسیده
-//       if (clients[i].available()) {
-
-//         String packet = clients[i].readStringUntil('#');
-//         packet += "#";
-
-//         uint16_t seq;
-//         String type;
-//         String payload;
-
-//         if (parsePacket(packet, seq, type, payload)) {
-
-//           Serial.println("Payload:");
-//           Serial.println(payload);
-
-//           // ارسال ACK
-//           String ack = buildPacket(seq, "ACK", "OK");
-//           clients[i].println(ack);
-//         }
-//       }
-//     }
-//   }
-// }
-
-
-

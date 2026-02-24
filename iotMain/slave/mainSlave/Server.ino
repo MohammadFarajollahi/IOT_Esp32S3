@@ -26,7 +26,7 @@ void sendStateChangeToMaster2(int id, int value, int DataSend) {
     String out;
     serializeJson(doc, out);
     Serial.println(out);
-    udp.beginPacket(masterIP, masterPort);
+    udp.beginPacket(masterIPWifi, masterPort);
     udp.print(out);
     udp.endPacket();
   }

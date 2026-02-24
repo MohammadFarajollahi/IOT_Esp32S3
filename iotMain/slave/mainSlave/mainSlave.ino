@@ -5,10 +5,9 @@
 
 //*******************lan*****************
 #include <SPI.h>
-#include <Ethernet_Generic.h>
+#include <ETH.h>
 #include "TransportProtocol.h"
 
-//SPIClass SPI_LAN(HSPI);
 #define W5500_CS 36
 #define W5500_RST 37
 
@@ -16,18 +15,28 @@
 #define SPI_MISO 42
 #define SPI_MOSI 1
 
-byte mac[] = { 0x02, 0xAA, 0xBB, 0xCC, 0xDD, 0x21 };
-
 IPAddress ip(192, 168, 10, 4);
 IPAddress masterIP(192, 168, 10, 2);
-
+IPAddress masterIPWifi(192, 168, 4, 1);
 IPAddress gateway(192, 168, 10, 1);
 IPAddress subnet(255, 255, 255, 0);
 
-EthernetClient client;
+NetworkClient client;
 
 uint16_t seq = 0;
 unsigned long lastSend = 0;
+unsigned long lastReconnectAttempt = 0;
+unsigned long reconnectDelay = 3000;
+const unsigned long MAX_RECONNECT_DELAY = 60000UL;
+
+static bool eth_connected = false;
+
+unsigned long lastLinkCheck = 0;
+const unsigned long LINK_CHECK_INTERVAL = 1500;
+
+const unsigned long SEND_INTERVAL = 20000UL;  // 20 ثانیه
+unsigned long lastHeartbeat = 0;
+const unsigned long HEARTBEAT_INTERVAL = 10000;  // هر 10 ثانیه
 
 //********************tft*************
 #include <lvgl.h>
@@ -204,6 +213,7 @@ int FirstData;
 int DataRequestCount;
 int DataRequestTimer;
 int DataSendToSite;
+int LanDataTimeCheck;
 
 
 void vTimerCallback(TimerHandle_t xTimer) {
@@ -212,6 +222,7 @@ void vTimerCallback(TimerHandle_t xTimer) {
   ++TempTime;
   ++timehu;
   ++DataSendToSite;
+  ++LanDataTimeCheck;
   if (DataRequestCount == 1) ++DataRequestTimer;
   if (ResetTime > 300) {
     //ESP.restart();
@@ -223,6 +234,40 @@ int TFT_CS1 = 3;
 
 #define TFT_CS 3
 #define TOUCH_CS 9
+
+
+//**********************LAN******************
+
+// Event handler
+void onEthEvent(arduino_event_id_t event, arduino_event_info_t info) {
+  switch (event) {
+    case ARDUINO_EVENT_ETH_START:
+      Serial.println("ETH Started");
+      ETH.setHostname("esp32-slave");
+      break;
+    case ARDUINO_EVENT_ETH_CONNECTED:
+      Serial.println("ETH Connected");
+      break;
+    case ARDUINO_EVENT_ETH_GOT_IP:
+      Serial.println("ETH Got IP");
+      Serial.println(ETH.localIP());
+      eth_connected = true;
+      break;
+    case ARDUINO_EVENT_ETH_DISCONNECTED:
+      Serial.println("ETH Disconnected");
+      eth_connected = false;
+      if (client.connected()) client.stop();
+      break;
+    case ARDUINO_EVENT_ETH_STOP:
+      Serial.println("ETH Stopped");
+      eth_connected = false;
+      break;
+    default:
+      break;
+  }
+}
+
+
 
 
 void setup() {
@@ -239,9 +284,11 @@ void setup() {
     delay(200);
     digitalWrite(W5500_RST, HIGH);
     delay(500);
-    SPI.begin(SPI_SCK, SPI_MISO, SPI_MOSI, 36);
-    Ethernet.init(36);
-    Ethernet.begin(mac, ip, gateway, gateway, subnet);
+    Network.onEvent(onEthEvent);
+    SPI.begin(SPI_SCK, SPI_MISO, SPI_MOSI, W5500_CS);
+    ETH.begin(ETH_PHY_W5500, 1, W5500_CS, -1, W5500_RST, SPI);
+    ETH.config(ip, gateway, subnet, gateway);
+    Serial.println("SLAVE READY - Waiting for ETH...");
   }
 
   //***LVGL***
@@ -326,9 +373,9 @@ void setup() {
 
 
   DataRequestCount = 1;
-  DataRequestTimer = 150;
-  DataSendToSite = 50;
-  //SPI.beginTransaction(SPISettings(10000000, MSBFIRST, SPI_MODE0));
+  DataRequestTimer = 15;
+  DataSendToSite = 55;
+  
 }
 
 
@@ -345,28 +392,68 @@ void loop() {
   if (timeSend >= 3) {
     WaitSend = 0;
     timeSend = 0;
+
     if (LanMode == false) {
       sendHello();
       DataRequest();
       ensureWiFiConnected();
     }
+
     if (LanMode == true) {
-      if (!client.connected()) {
-        client.connect(masterIP, 5000);
-        delay(100);
-        Serial.println("Lan Disconected!");
-        DataRequestTimer = 25;
-        //return;
-      }
-      LanDataRequest();
       LansendHello();
-     
     }
   }
 
 
   if (GotoSetting == 0 && LanMode == false) handleUdpSlave();
-  if (GotoSetting == 0 && LanMode == true) receivePackets();
+
+  if (GotoSetting == 0 && LanMode == true) {
+    // Manual link check
+    if (millis() - lastLinkCheck > LINK_CHECK_INTERVAL) {
+      lastLinkCheck = millis();
+      if (!ETH.linkUp()) {
+        if (eth_connected) {
+          Serial.println("Manual detect: ETH link down");
+          eth_connected = false;
+          if (client.connected()) client.stop();
+        }
+      } else {
+        if (!eth_connected) {
+          Serial.println("Manual detect: ETH link up");
+          eth_connected = true;
+        }
+      }
+    }
+
+    if (!eth_connected) {
+      delay(500);
+      return;
+    }
+
+    if (!client.connected()) {
+      if (millis() - lastReconnectAttempt >= reconnectDelay) {
+        reconnect();
+      }
+      return;
+    }
+    LanDataRequest();
+    receivePackets();
+
+    // در loop() بعد از sendJson()
+    if (millis() - lastHeartbeat >= HEARTBEAT_INTERVAL) {
+      lastHeartbeat = millis();
+      //String hb = buildPacket(seq++, "DATA", "PING");
+      DynamicJsonDocument doc(1024);
+      doc["cmd"] = "PING";
+      doc["slave_id"] = slave_id;
+      String msg;
+      serializeJson(doc, msg);
+
+      String packet = buildPacket(seq++, "DATA", msg);
+
+      client.print(packet);
+    }
+  }
 
   //*****************************Data Send**********************
   if (DataSendToSite >= 60) {
@@ -454,14 +541,15 @@ void loop() {
 
 
 void DataRequest() {  // درخواست دیتا از سایت
-  if (DataRequestCount == 1 && DataRequestTimer >= 150) {
+  if (DataRequestCount == 1 && DataRequestTimer >= 20) {
+    Serial.println("Data Request...");
     DataRequestTimer = 0;
     DynamicJsonDocument doc(1024);
     doc["cmd"] = "DataRequest";
     doc["slave_id"] = slave_id;
     String msg;
     serializeJson(doc, msg);
-    udp.beginPacket(masterIP, masterPort);
+    udp.beginPacket(masterIPWifi, masterPort);
     udp.print(msg);
     udp.endPacket();
   }
